@@ -3,373 +3,236 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Рыцари Нового Года</title>
+<title>Мой Лорд</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{width:100%;height:100%;overflow:hidden;font-family:'Georgia','Times New Roman',serif}
-body{
-  background:linear-gradient(180deg,#0a1628 0%,#1a2a4a 40%,#2d4a7a 70%,#1a2a4a 100%);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-  color:#fff;
-}
-
-/* Звёзды на фоне */
+body{background:linear-gradient(180deg,#0a1628 0%,#1a2a4a 40%,#2d4a7a 70%,#1a2a4a 100%);display:flex;align-items:center;justify-content:center;position:relative;color:#fff}
 .stars{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .star{position:absolute;background:#fff;border-radius:50%;animation:twinkle 3s infinite}
 @keyframes twinkle{0%,100%{opacity:.3}50%{opacity:1}}
-
-/* Луна */
-.moon{
-  position:fixed;
-  top:40px;
-  right:60px;
-  width:80px;
-  height:80px;
-  background:radial-gradient(circle at 30% 30%,#fff9e6,#f0d98c);
-  border-radius:50%;
-  box-shadow:0 0 40px rgba(255,249,230,.6),0 0 80px rgba(255,249,230,.3);
-  z-index:1;
-}
-
-/* Снег */
+.moon{position:fixed;top:40px;right:60px;width:80px;height:80px;background:radial-gradient(circle at 30% 30%,#fff9e6,#f0d98c);border-radius:50%;box-shadow:0 0 40px rgba(255,249,230,.6),0 0 80px rgba(255,249,230,.3);z-index:1}
 .snow{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:2}
-.snowflake{
-  position:absolute;
-  top:-10px;
-  color:#fff;
-  font-size:1em;
-  animation:fall linear infinite;
-  text-shadow:0 0 5px rgba(255,255,255,.8);
-}
-@keyframes fall{
-  0%{transform:translateY(-10px) rotate(0deg);opacity:1}
-  100%{transform:translateY(100vh) rotate(360deg);opacity:.3}
-}
-
-/* Горы на фоне */
-.mountains{
-  position:fixed;
-  bottom:0;
-  left:0;
-  width:100%;
-  height:35%;
-  z-index:3;
-  pointer-events:none;
-}
-.mountain{
-  position:absolute;
-  bottom:0;
-  width:0;
-  height:0;
-  border-style:solid;
-}
-.mountain1{
-  left:-5%;
-  border-width:0 180px 220px 180px;
-  border-color:transparent transparent #0f1f3a transparent;
-}
-.mountain2{
-  left:20%;
-  border-width:0 220px 280px 220px;
-  border-color:transparent transparent #15284a transparent;
-}
-.mountain3{
-  right:-5%;
-  border-width:0 200px 250px 200px;
-  border-color:transparent transparent #0f1f3a transparent;
-}
-.snow-cap{
-  position:absolute;
-  bottom:0;
-  width:0;
-  height:0;
-  border-style:solid;
-}
-.snow-cap1{
-  left:calc(-5% + 140px);
-  bottom:220px;
-  border-width:0 40px 50px 40px;
-  border-color:transparent transparent #e8f0ff transparent;
-}
-.snow-cap2{
-  left:calc(20% + 170px);
-  bottom:280px;
-  border-width:0 50px 60px 50px;
-  border-color:transparent transparent #e8f0ff transparent;
-}
-
-/* Ёлки */
+.snowflake{position:absolute;top:-10px;color:#fff;font-size:1em;animation:fall linear infinite;text-shadow:0 0 5px rgba(255,255,255,.8)}
+@keyframes fall{0%{transform:translateY(-10px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(360deg);opacity:.3}}
+.mountains{position:fixed;bottom:0;left:0;width:100%;height:35%;z-index:3;pointer-events:none}
+.mountain{position:absolute;bottom:0;width:0;height:0;border-style:solid}
+.mountain1{left:-5%;border-width:0 180px 220px 180px;border-color:transparent transparent #0f1f3a transparent}
+.mountain2{left:20%;border-width:0 220px 280px 220px;border-color:transparent transparent #15284a transparent}
+.mountain3{right:-5%;border-width:0 200px 250px 200px;border-color:transparent transparent #0f1f3a transparent}
 .trees{position:fixed;bottom:0;left:0;width:100%;height:200px;z-index:4;pointer-events:none}
-.tree{
-  position:absolute;
-  bottom:0;
-  width:0;
-  height:0;
-  border-style:solid;
-}
+.tree{position:absolute;bottom:0;width:0;height:0;border-style:solid}
 .tree1{left:5%;border-width:0 30px 80px 30px;border-color:transparent transparent #0a3a1a transparent}
 .tree2{left:15%;border-width:0 40px 100px 40px;border-color:transparent transparent #0d4a22 transparent}
 .tree3{right:10%;border-width:0 35px 90px 35px;border-color:transparent transparent #0a3a1a transparent}
 .tree4{right:20%;border-width:0 45px 110px 45px;border-color:transparent transparent #0d4a22 transparent}
-
-/* Основной контейнер */
-.container{
-  position:relative;
-  z-index:10;
-  text-align:center;
-  padding:20px;
-  max-width:500px;
-  width:90%;
-}
-
-/* Заголовок */
-.title{
-  font-size:42px;
-  font-weight:bold;
-  margin-bottom:10px;
-  text-shadow:0 0 20px rgba(255,215,0,.8),0 0 40px rgba(255,215,0,.4),2px 2px 4px rgba(0,0,0,.8);
-  color:#ffd700;
-  letter-spacing:2px;
-  animation:titleGlow 3s ease-in-out infinite;
-}
-@keyframes titleGlow{
-  0%,100%{text-shadow:0 0 20px rgba(255,215,0,.8),0 0 40px rgba(255,215,0,.4),2px 2px 4px rgba(0,0,0,.8)}
-  50%{text-shadow:0 0 30px rgba(255,215,0,1),0 0 60px rgba(255,215,0,.6),2px 2px 4px rgba(0,0,0,.8)}
-}
-
-.subtitle{
-  font-size:18px;
-  color:#c0d8ff;
-  margin-bottom:40px;
-  font-style:italic;
-  text-shadow:1px 1px 3px rgba(0,0,0,.8);
-  letter-spacing:1px;
-}
-
-/* Декоративная линия */
-.divider{
-  width:80%;
-  height:2px;
-  background:linear-gradient(90deg,transparent,#ffd700,transparent);
-  margin:0 auto 30px;
-  position:relative;
-}
-.divider::before{
-  content:'⚔️';
-  position:absolute;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  background:#1a2a4a;
-  padding:0 10px;
-  font-size:20px;
-}
-
-/* Кнопки */
-.btn{
-  display:block;
-  width:100%;
-  max-width:320px;
-  margin:12px auto;
-  padding:16px 24px;
-  font-size:18px;
-  font-family:'Georgia',serif;
-  font-weight:bold;
-  border:2px solid #8b6914;
-  border-radius:12px;
-  cursor:pointer;
-  transition:all .3s;
-  position:relative;
-  letter-spacing:1px;
-  text-decoration:none;
-  color:#fff;
-}
-
-/* Активная кнопка - золотая */
-.btn.active{
-  background:linear-gradient(135deg,#8b6914 0%,#d4a017 50%,#8b6914 100%);
-  box-shadow:0 0 20px rgba(212,160,23,.5),inset 0 0 20px rgba(255,255,255,.2);
-  animation:btnPulse 2s ease-in-out infinite;
-}
-@keyframes btnPulse{
-  0%,100%{box-shadow:0 0 20px rgba(212,160,23,.5),inset 0 0 20px rgba(255,255,255,.2)}
-  50%{box-shadow:0 0 30px rgba(212,160,23,.8),inset 0 0 20px rgba(255,255,255,.3)}
-}
-.btn.active:hover{
-  transform:translateY(-3px);
-  box-shadow:0 5px 25px rgba(212,160,23,.7);
-}
+.container{position:relative;z-index:10;text-align:center;padding:20px;max-width:500px;width:90%}
+.title{font-size:42px;font-weight:bold;margin-bottom:10px;text-shadow:0 0 20px rgba(255,215,0,.8),0 0 40px rgba(255,215,0,.4),2px 2px 4px rgba(0,0,0,.8);color:#ffd700;letter-spacing:2px;animation:titleGlow 3s ease-in-out infinite}
+@keyframes titleGlow{0%,100%{text-shadow:0 0 20px rgba(255,215,0,.8),0 0 40px rgba(255,215,0,.4),2px 2px 4px rgba(0,0,0,.8)}50%{text-shadow:0 0 30px rgba(255,215,0,1),0 0 60px rgba(255,215,0,.6),2px 2px 4px rgba(0,0,0,.8)}}
+.subtitle{font-size:18px;color:#c0d8ff;margin-bottom:40px;font-style:italic;text-shadow:1px 1px 3px rgba(0,0,0,.8);letter-spacing:1px}
+.divider{width:80%;height:2px;background:linear-gradient(90deg,transparent,#ffd700,transparent);margin:0 auto 30px;position:relative}
+.divider::before{content:'⚔️';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#1a2a4a;padding:0 10px;font-size:20px}
+.btn{display:block;width:100%;max-width:320px;margin:12px auto;padding:16px 24px;font-size:18px;font-family:'Georgia',serif;font-weight:bold;border:2px solid #8b6914;border-radius:12px;cursor:pointer;transition:all .3s;position:relative;letter-spacing:1px;text-decoration:none;color:#fff}
+.btn.active{background:linear-gradient(135deg,#8b6914 0%,#d4a017 50%,#8b6914 100%);box-shadow:0 0 20px rgba(212,160,23,.5),inset 0 0 20px rgba(255,255,255,.2);animation:btnPulse 2s ease-in-out infinite}
+@keyframes btnPulse{0%,100%{box-shadow:0 0 20px rgba(212,160,23,.5),inset 0 0 20px rgba(255,255,255,.2)}50%{box-shadow:0 0 30px rgba(212,160,23,.8),inset 0 0 20px rgba(255,255,255,.3)}}
+.btn.active:hover{transform:translateY(-3px);box-shadow:0 5px 25px rgba(212,160,23,.7)}
 .btn.active:active{transform:translateY(0)}
-
-/* Неактивная кнопка */
-.btn.disabled{
-  background:linear-gradient(135deg,#3a3a4a 0%,#5a5a6a 100%);
-  border-color:#4a4a5a;
-  color:#8a8a9a;
-  cursor:not-allowed;
-  opacity:.6;
-}
+.btn.disabled{background:linear-gradient(135deg,#3a3a4a 0%,#5a5a6a 100%);border-color:#4a4a5a;color:#8a8a9a;cursor:not-allowed;opacity:.6}
 .btn.disabled:hover{transform:none;cursor:not-allowed}
-
-/* Кнопка "в разработке" */
-.btn.dev{
-  background:linear-gradient(135deg,#4a2040 0%,#6a3060 100%);
-  border-color:#8a4080;
-  color:#d0a0d0;
-}
-.dev-badge{
-  display:inline-block;
-  background:#ff4444;
-  color:#fff;
-  padding:2px 8px;
-  border-radius:10px;
-  font-size:11px;
-  margin-left:8px;
-  animation:blink 1.5s infinite;
-}
+.btn.dev{background:linear-gradient(135deg,#4a2040 0%,#6a3060 100%);border-color:#8a4080;color:#d0a0d0}
+.btn.back{background:linear-gradient(135deg,#8b1414 0%,#c0392b 100%);border-color:#e74c3c}
+.dev-badge{display:inline-block;background:#ff4444;color:#fff;padding:2px 8px;border-radius:10px;font-size:11px;margin-left:8px;animation:blink 1.5s infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.4}}
-
-/* Иконки кнопок */
-.btn-icon{
-  font-size:22px;
-  margin-right:8px;
-  vertical-align:middle;
-}
-
-/* Новогодние украшения */
-.ornaments{
-  position:fixed;
-  top:20px;
-  left:0;
-  width:100%;
-  display:flex;
-  justify-content:space-around;
-  z-index:5;
-  pointer-events:none;
-  font-size:30px;
-  animation:swing 3s ease-in-out infinite;
-}
-@keyframes swing{
-  0%,100%{transform:rotate(-5deg)}
-  50%{transform:rotate(5deg)}
-}
-
-/* Рыцарский щит по бокам */
-.shield{
-  position:fixed;
-  top:50%;
-  transform:translateY(-50%);
-  font-size:80px;
-  z-index:5;
-  opacity:.3;
-  pointer-events:none;
-}
-.shield-left{left:20px}
-.shield-right{right:20px}
-
-/* Мобильная адаптация */
+.btn-icon{font-size:22px;margin-right:8px;vertical-align:middle}
+.ornaments{position:fixed;top:20px;left:0;width:100%;display:flex;justify-content:space-around;z-index:5;pointer-events:none;font-size:30px;animation:swing 3s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+.shield{position:fixed;top:50%;transform:translateY(-50%);font-size:80px;z-index:5;opacity:.3;pointer-events:none}
+.shield-left{left:20px}.shield-right{right:20px}
+.screen{display:none;width:100%;height:100vh;overflow-y:auto;position:relative;z-index:10}
+.screen.active{display:flex;flex-direction:column;align-items:center;justify-content:center}
+.room-box{background:rgba(26,42,74,.9);border:3px solid #ffd700;border-radius:15px;padding:25px;max-width:450px;width:90%;box-shadow:0 0 30px rgba(255,215,0,.3)}
+.room-box h2{color:#ffd700;font-size:26px;margin-bottom:15px}
+.room-code{font-size:32px;color:#4ade80;font-weight:bold;letter-spacing:4px;background:rgba(0,0,0,.3);padding:10px 20px;border-radius:10px;margin:15px 0;display:inline-block;font-family:monospace}
+.players-list{background:rgba(0,0,0,.2);border-radius:10px;padding:15px;margin:15px 0;min-height:80px;max-height:200px;overflow-y:auto}
+.player-item{padding:8px 12px;margin:5px 0;background:rgba(255,255,255,.1);border-radius:6px;font-size:14px;display:flex;align-items:center;gap:8px}
+.player-item.me{background:rgba(74,222,128,.2);border:1px solid #4ade80}
+.player-item .icon{font-size:18px}
+input[type="text"]{width:100%;max-width:280px;padding:12px;font-size:18px;background:rgba(0,0,0,.3);border:2px solid #ffd700;color:#fff;border-radius:8px;text-align:center;margin:10px 0;font-family:'Georgia',serif;text-transform:uppercase;letter-spacing:2px}
+input[type="text"]::placeholder{color:#8a8a9a;text-transform:none;letter-spacing:0}
+input[type="text"]:focus{outline:none;border-color:#4ade80;box-shadow:0 0 10px rgba(74,222,128,.3)}
+.voting-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-height:55vh;overflow-y:auto;padding:10px;background:rgba(0,0,0,.2);border-radius:10px;max-width:550px;width:95%}
+.vote-btn{background:rgba(255,255,255,.1);color:#fff;border:2px solid #ffd700;padding:8px 4px;font-size:11px;cursor:pointer;border-radius:6px;font-family:'Georgia',serif;transition:all .2s;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center;word-wrap:break-word;hyphens:auto}
+.vote-btn:hover{background:rgba(255,215,0,.2)}
+.vote-btn:active{transform:scale(0.95)}
+.vote-btn.taken{background:rgba(231,76,60,.3);border-color:#e74c3c;color:#e74c3c;cursor:not-allowed;opacity:.6}
+.vote-btn.selected{background:rgba(74,222,128,.3);border-color:#4ade80;color:#4ade80}
+.voting-status{color:#c0d8ff;font-size:16px;margin:15px 0;min-height:24px}
+.game-started-box{background:linear-gradient(135deg,#4ade80 0%,#22c55e 100%);color:#fff;padding:30px;border-radius:15px;text-align:center;max-width:400px;box-shadow:0 0 40px rgba(74,222,128,.5)}
+.game-started-box h2{font-size:32px;margin-bottom:15px}
+.game-started-box p{font-size:18px;margin-bottom:10px}
 @media(max-width:600px){
   .title{font-size:32px}
   .subtitle{font-size:15px}
   .btn{font-size:16px;padding:14px 20px}
   .moon{width:60px;height:60px;top:20px;right:30px}
   .shield{font-size:50px;opacity:.2}
-  .shield-left{left:10px}
-  .shield-right{right:10px}
+  .shield-left{left:10px}.shield-right{right:10px}
   .ornaments{font-size:22px}
+  .voting-grid{grid-template-columns:repeat(2,1fr);gap:5px}
+  .vote-btn{font-size:10px;padding:6px 3px}
+  .room-code{font-size:24px}
 }
 </style>
 </head>
 <body>
-
-<!-- Звёзды -->
 <div class="stars" id="stars"></div>
-
-<!-- Луна -->
 <div class="moon"></div>
-
-<!-- Снег -->
 <div class="snow" id="snow"></div>
-
-<!-- Горы -->
 <div class="mountains">
   <div class="mountain mountain1"></div>
   <div class="mountain mountain2"></div>
   <div class="mountain mountain3"></div>
-  <div class="snow-cap snow-cap1"></div>
-  <div class="snow-cap snow-cap2"></div>
 </div>
-
-<!-- Ёлки -->
 <div class="trees">
   <div class="tree tree1"></div>
   <div class="tree tree2"></div>
   <div class="tree tree3"></div>
   <div class="tree tree4"></div>
 </div>
-
-<!-- Щиты -->
 <div class="shield shield-left">🛡️</div>
 <div class="shield shield-right">🛡️</div>
-
-<!-- Гирлянда -->
 <div class="ornaments">
-  <span>🎄</span>
-  <span>⭐</span>
-  <span>🎁</span>
-  <span>⭐</span>
-  <span>🎄</span>
+  <span>🎄</span><span>⭐</span><span>🎁</span><span>⭐</span><span>🎄</span>
 </div>
 
-<!-- Основной контент -->
-<div class="container">
-  <h1 class="title">⚔️ РЫЦАРИ ⚔️</h1>
-  <p class="subtitle">❄️ Новогодняя Сага ❄️</p>
-  
-  <div class="divider"></div>
-  
-  <!-- Одиночная игра (неактивна) -->
-  <button class="btn disabled" onclick="showDev()">
-    <span class="btn-icon">🎮</span>Одиночная игра
-  </button>
-  
-  <!-- Мой канал (активна) -->
-  <a href="https://max.ru/join/C3qPMbHKqsjr1BIp1aaf9jAx75848QIkxe3nynVFZ10" target="_blank" class="btn active">
-    <span class="btn-icon">📺</span>Мой канал
-  </a>
-  
-  <!-- Сервер (в разработке) -->
-  <button class="btn dev" onclick="showDev()">
-    <span class="btn-icon">🖥️</span>Сервер
-    <span class="dev-badge">В РАЗРАБОТКЕ</span>
-  </button>
-  
-  <!-- Комната (неактивна) -->
-  <button class="btn disabled" onclick="showDev()">
-    <span class="btn-icon">🏰</span>Комната
-  </button>
+<!-- Главное меню -->
+<div id="mainMenu" class="screen active">
+  <div class="container">
+    <h1 class="title">👑 МОЙ ЛОРД 👑</h1>
+    <p class="subtitle">❄️ Новогодняя Сага ❄️</p>
+    <div class="divider"></div>
+    <button class="btn disabled" onclick="showDev()"><span class="btn-icon">🎮</span>Одиночная игра</button>
+    <a href="https://max.ru/join/C3qPMbHKqsjr1BIp1aaf9jAx75848QIkxe3nynVFZ10" target="_blank" class="btn active"><span class="btn-icon">📺</span>Мой канал</a>
+    <button class="btn dev" onclick="showDev()"><span class="btn-icon">🖥️</span>Сервер<span class="dev-badge">В РАЗРАБОТКЕ</span></button>
+    <button class="btn active" onclick="showRoomMenu()"><span class="btn-icon">🏰</span>Комната</button>
+  </div>
 </div>
 
-<script>
-// Создаём звёзды
+<!-- Меню комнаты -->
+<div id="roomMenu" class="screen">
+  <div class="container">
+    <h1 class="title" style="font-size:32px">🏰 КОМНАТА</h1>
+    <p class="subtitle">Выбери действие</p>
+    <div class="divider"></div>
+    <button class="btn active" onclick="createRoom()"><span class="btn-icon">✨</span>Создать</button>
+    <button class="btn active" onclick="showJoinRoom()"><span class="btn-icon">🚪</span>Ввести код</button>
+    <button class="btn back" onclick="showScreen('mainMenu')"><span class="btn-icon">←</span>Назад</button>
+  </div>
+</div>
+
+<!-- Ввод кода комнаты -->
+<div id="joinRoomScreen" class="screen">
+  <div class="container">
+    <h1 class="title" style="font-size:32px">🚪 ВХОД В КОМНАТУ</h1>
+    <p class="subtitle">Введи код от друга</p>
+    <div class="divider"></div>
+    <input type="text" id="roomCodeInput" placeholder="Код комнаты" maxlength="6">
+    <button class="btn active" onclick="joinRoom()"><span class="btn-icon">🚪</span>Войти</button>
+    <button class="btn back" onclick="showScreen('roomMenu')"><span class="btn-icon">←</span>Назад</button>
+  </div>
+</div>
+
+<!-- Экран комнаты -->
+<div id="roomScreen" class="screen">
+  <div class="container">
+    <div class="room-box">
+      <h2>🏰 Комната</h2>
+      <p style="color:#c0d8ff;font-size:14px">Код комнаты:</p>
+      <div class="room-code" id="displayRoomCode">------</div>
+      <p style="color:#c0d8ff;font-size:14px;margin-top:15px">👥 Игроки:</p>
+      <div class="players-list" id="playersList"></div>
+      <button class="btn active" id="startVotingBtn" onclick="startVoting()" style="display:none"><span class="btn-icon">🗳️</span>Начать голосование</button>
+      <p id="waitingText" style="color:#ffd700;font-size:14px;margin-top:10px">Ожидание хоста...</p>
+      <button class="btn back" onclick="leaveRoom()" style="margin-top:15px"><span class="btn-icon">🚪</span>Покинуть</button>
+    </div>
+  </div>
+</div>
+
+<!-- Голосование -->
+<div id="votingScreen" class="screen">
+  <div class="container">
+    <h1 class="title" style="font-size:28px">🗳️ ВЫБОР ГОСУДАРСТВА</h1>
+    <p class="voting-status" id="votingStatus">Ожидаем...</p>
+    <div class="voting-grid" id="votingGrid"></div>
+    <button class="btn back" onclick="leaveRoom()" style="margin-top:15px"><span class="btn-icon">🚪</span>Покинуть</button>
+  </div>
+</div>
+
+<!-- Игра началась (заглушка без карты) -->
+<div id="gameStartedScreen" class="screen">
+  <div class="container">
+    <div class="game-started-box">
+      <h2>⚔️ Игра началась!</h2>
+      <p id="yourCountryText">Твоё государство: ...</p>
+      <p style="font-size:14px;opacity:.9">🗺️ Карта мира скоро будет добавлена</p>
+      <p style="font-size:14px;opacity:.9">Следи за обновлениями!</p>
+      <button class="btn back" onclick="leaveRoom()" style="margin-top:20px;background:#fff;color:#1a2a4a;border-color:#fff"><span class="btn-icon">🏠</span>В меню</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+import{getFirestore,doc,setDoc,getDoc,updateDoc,arrayUnion,onSnapshot}from"https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+const firebaseConfig={
+  apiKey:"AIzaSyC19fRwUg1kjBVq4jkEIGMcEDTwXz3KWtQ",
+  authDomain:"war-and-peace-game-92da8.firebaseapp.com",
+  projectId:"war-and-peace-game-92da8",
+  storageBucket:"war-and-peace-game-92da8.firebasestorage.app",
+  messagingSenderId:"1027144314039",
+  appId:"1:1027144314039:web:798fa377e658446e443132",
+  measurementId:"G-JK0PH0FCZ2"
+};
+const app=initializeApp(firebaseConfig);
+const db=getFirestore(app);
+
+// 51 древнее и средневековое государство
+const allCountries=[
+  "Древний Египет","Вавилон","Ассирия","Персия","Древняя Греция",
+  "Спарта","Афины","Македония","Римская Республика","Римская Империя",
+  "Византия","Карфаген","Древний Китай","Империя Хань","Империя Тан",
+  "Империя Мин","Япония","Корея","Индия","Империя Гупта",
+  "Делийский султанат","Империя Моголов","Османская империя","Арабский халифат","Аббасиды",
+  "Омейяды","Монгольская империя","Империя Юань","Золотая Орда","Империя Тимура",
+  "Священная Римская империя","Франкское королевство","Империя Карла Великого","Англия","Нормандия",
+  "Шотландия","Ирландия","Уэльс","Венгрия","Польша",
+  "Киевская Русь","Новгородская республика","Московское княжество","Болгарское царство","Сербия",
+  "Хорватия","Чехия","Дания","Норвегия","Швеция",
+  "Тевтонский орден"
+];
+
+let currentRoomCode=null;
+let myPlayerName="Лорд "+Math.floor(Math.random()*9000+1000);
+let myCountry=null;
+let unsubscribeRoom=null;
+let isHost=false;
+let roomPlayers=[];
+
+// Звёзды
 const starsContainer=document.getElementById('stars');
 for(let i=0;i<50;i++){
   const star=document.createElement('div');
   star.className='star';
   const size=Math.random()*2+1;
-  star.style.width=size+'px';
-  star.style.height=size+'px';
-  star.style.left=Math.random()*100+'%';
-  star.style.top=Math.random()*60+'%';
+  star.style.width=size+'px';star.style.height=size+'px';
+  star.style.left=Math.random()*100+'%';star.style.top=Math.random()*60+'%';
   star.style.animationDelay=Math.random()*3+'s';
   star.style.animationDuration=(Math.random()*2+2)+'s';
   starsContainer.appendChild(star);
 }
 
-// Создаём снежинки
+// Снег
 const snowContainer=document.getElementById('snow');
 const snowflakes=['❄','❅','❆','✻','✼'];
 for(let i=0;i<40;i++){
@@ -384,66 +247,200 @@ for(let i=0;i<40;i++){
   snowContainer.appendChild(flake);
 }
 
-// Обработчик для неактивных кнопок
-function showDev(){
-  // Создаём красивое уведомление
+// Переключение экранов
+window.showScreen=function(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+};
+
+// Показать меню комнаты
+window.showRoomMenu=function(){
+  showScreen('roomMenu');
+};
+
+// Показать ввод кода
+window.showJoinRoom=function(){
+  showScreen('joinRoomScreen');
+  document.getElementById('roomCodeInput').value='';
+  setTimeout(()=>document.getElementById('roomCodeInput').focus(),100);
+};
+
+// Заглушка для неактивных кнопок
+window.showDev=function(){
   const popup=document.createElement('div');
-  popup.style.cssText=`
-    position:fixed;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    background:linear-gradient(135deg,#1a2a4a 0%,#2d4a7a 100%);
-    border:3px solid #ffd700;
-    border-radius:15px;
-    padding:30px;
-    z-index:1000;
-    text-align:center;
-    box-shadow:0 0 50px rgba(255,215,0,.5);
-    animation:popIn .3s ease-out;
-    max-width:300px;
-  `;
-  popup.innerHTML=`
-    <div style="font-size:50px;margin-bottom:15px">🏰</div>
-    <h3 style="color:#ffd700;margin-bottom:10px;font-size:22px">Скоро!</h3>
-    <p style="color:#c0d8ff;font-size:15px;margin-bottom:20px">Эта функция находится в разработке.<br>Следи за обновлениями!</p>
-    <button onclick="this.parentElement.remove()" style="
-      background:linear-gradient(135deg,#8b6914,#d4a017);
-      color:#fff;
-      border:none;
-      padding:10px 25px;
-      border-radius:8px;
-      font-size:15px;
-      font-family:Georgia,serif;
-      font-weight:bold;
-      cursor:pointer;
-    ">Понятно ⚔️</button>
-  `;
-  
-  // Добавляем анимацию
+  popup.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg,#1a2a4a 0%,#2d4a7a 100%);border:3px solid #ffd700;border-radius:15px;padding:30px;z-index:1000;text-align:center;box-shadow:0 0 50px rgba(255,215,0,.5);animation:popIn .3s ease-out;max-width:300px';
+  popup.innerHTML='<div style="font-size:50px;margin-bottom:15px">🏰</div><h3 style="color:#ffd700;margin-bottom:10px;font-size:22px">Скоро!</h3><p style="color:#c0d8ff;font-size:15px;margin-bottom:20px">Эта функция находится в разработке.<br>Следи за обновлениями!</p><button onclick="this.parentElement.parentElement.remove()" style="background:linear-gradient(135deg,#8b6914,#d4a017);color:#fff;border:none;padding:10px 25px;border-radius:8px;font-size:15px;font-family:Georgia,serif;font-weight:bold;cursor:pointer">Понятно ⚔️</button>';
   const style=document.createElement('style');
-  style.textContent=`
-    @keyframes popIn{
-      from{transform:translate(-50%,-50%) scale(0);opacity:0}
-      to{transform:translate(-50%,-50%) scale(1);opacity:1}
-    }
-  `;
+  style.textContent='@keyframes popIn{from{transform:translate(-50%,-50%) scale(0);opacity:0}to{transform:translate(-50%,-50%) scale(1);opacity:1}}';
   document.head.appendChild(style);
-  
-  // Затемнение фона
   const overlay=document.createElement('div');
-  overlay.style.cssText=`
-    position:fixed;
-    top:0;left:0;width:100%;height:100%;
-    background:rgba(0,0,0,.7);
-    z-index:999;
-  `;
+  overlay.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:999';
   overlay.onclick=()=>{popup.remove();overlay.remove()};
-  
   document.body.appendChild(overlay);
   document.body.appendChild(popup);
-}
-</script>
+};
 
+// Создать комнату
+window.createRoom=async function(){
+  const code=Math.random().toString(36).substring(2,8).toUpperCase();
+  currentRoomCode=code;
+  isHost=true;
+  roomPlayers=[myPlayerName];
+  
+  try{
+    await setDoc(doc(db,"rooms",code),{
+      host:myPlayerName,
+      players:[myPlayerName],
+      status:"waiting",
+      choices:{},
+      notifications:[],
+      playerStats:{},
+      chat:[],
+      tradeOffers:[],
+      capturedCountries:{}
+    });
+    enterRoom(code);
+  }catch(e){
+    alert('❌ Ошибка создания комнаты: '+e.message);
+  }
+};
+
+// Войти в комнату по коду
+window.joinRoom=async function(){
+  const code=document.getElementById('roomCodeInput').value.trim().toUpperCase();
+  if(!code){alert('⚠️ Введи код комнаты!');return;}
+  
+  currentRoomCode=code;
+  isHost=false;
+  
+  try{
+    const r=doc(db,"rooms",code);
+    const snap=await getDoc(r);
+    if(!snap.exists()){
+      alert('❌ Комната не найдена! Проверь код.');
+      currentRoomCode=null;
+      return;
+    }
+    await updateDoc(r,{players:arrayUnion(myPlayerName)});
+    enterRoom(code);
+  }catch(e){
+    alert('❌ Ошибка входа: '+e.message);
+    currentRoomCode=null;
+  }
+};
+
+// Войти в комнату (показать экран)
+function enterRoom(code){
+  document.getElementById('displayRoomCode').textContent=code;
+  showScreen('roomScreen');
+  
+  if(unsubscribeRoom)unsubscribeRoom();
+  
+  unsubscribeRoom=onSnapshot(doc(db,"rooms",code),(d)=>{
+    if(!d.exists())return;
+    const x=d.data();
+    roomPlayers=x.players||[];
+    
+    // Список игроков
+    const list=document.getElementById('playersList');
+    list.innerHTML=roomPlayers.map(p=>`
+      <div class="player-item ${p===myPlayerName?'me':''}">
+        <span class="icon">${p===x.host?'👑':'👤'}</span>
+        <span>${p}${p===myPlayerName?' (ты)':''}</span>
+      </div>
+    `).join('');
+    
+    // Кнопка старта только для хоста
+    const startBtn=document.getElementById('startVotingBtn');
+    const waitText=document.getElementById('waitingText');
+    if(x.status==="waiting"){
+      if(isHost){
+        startBtn.style.display='block';
+        waitText.style.display='none';
+      }else{
+        startBtn.style.display='none';
+        waitText.style.display='block';
+        waitText.textContent='Ожидание хоста...';
+      }
+    }else if(x.status==="voting"){
+      showVotingScreen(x.players,x.choices||{});
+    }else if(x.status==="playing"){
+      showGameStarted(x.players,x.choices||{});
+    }
+  });
+}
+
+// Начать голосование
+window.startVoting=async function(){
+  if(!currentRoomCode)return;
+  await updateDoc(doc(db,"rooms",currentRoomCode),{status:"voting",choices:{}});
+};
+
+// Экран голосования
+function showVotingScreen(players,choices){
+  showScreen('votingScreen');
+  const grid=document.getElementById('votingGrid');
+  grid.innerHTML='';
+  
+  const taken=Object.values(choices);
+  const allPicked=players.every(p=>choices[p]);
+  
+  if(allPicked){
+    document.getElementById('votingStatus').textContent="✅ Все выбрали! Ждём...";
+    return;
+  }
+  
+  const myChoice=choices[myPlayerName];
+  document.getElementById('votingStatus').textContent=myChoice?`Выбрал: ${myChoice}. Ждём других...`:"Выбери своё государство:";
+  
+  allCountries.forEach(c=>{
+    const btn=document.createElement('button');
+    btn.className='vote-btn';
+    btn.textContent=c;
+    
+    if(taken.includes(c)){
+      btn.classList.add('taken');
+      btn.disabled=true;
+      const picker=Object.keys(choices).find(x=>choices[x]===c);
+      btn.textContent=`${c} (${picker})`;
+    }else if(myChoice===c){
+      btn.classList.add('selected');
+      btn.textContent=`${c} ✓`;
+    }else{
+      btn.onclick=async()=>{
+        const snap=await getDoc(doc(db,"rooms",currentRoomCode));
+        const cc=snap.data().choices||{};
+        if(Object.values(cc).includes(c)){
+          alert('⚠️ Уже занято!');
+          return;
+        }
+        await updateDoc(doc(db,"rooms",currentRoomCode),{[`choices.${myPlayerName}`]:c});
+      };
+    }
+    grid.appendChild(btn);
+  });
+}
+
+// Игра началась
+function showGameStarted(players,choices){
+  myCountry=choices[myPlayerName]||"Древний Египет";
+  document.getElementById('yourCountryText').textContent=`Твоё государство: ${myCountry}`;
+  showScreen('gameStartedScreen');
+}
+
+// Покинуть комнату
+window.leaveRoom=function(){
+  if(unsubscribeRoom){unsubscribeRoom();unsubscribeRoom=null;}
+  currentRoomCode=null;
+  isHost=false;
+  myCountry=null;
+  showScreen('mainMenu');
+};
+
+// Enter в поле ввода кода
+document.getElementById('roomCodeInput').addEventListener('keypress',function(e){
+  if(e.key==='Enter')joinRoom();
+});
+</script>
 </body>
 </html>
