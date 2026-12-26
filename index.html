@@ -111,10 +111,21 @@ input[type="text"]:focus{outline:none;border-color:#4ade80;box-shadow:0 0 10px r
     <h1 class="title">👑 МОЙ ЛОРД 👑</h1>
     <p class="subtitle">❄️ Новогодняя Сага ❄️</p>
     <div class="divider"></div>
-    <button class="btn disabled" onclick="showDev()"><span class="btn-icon">🎮</span>Одиночная игра</button>
+    <button class="btn active" onclick="showSinglePlayer()"><span class="btn-icon">🎮</span>Одиночная игра</button>
     <a href="https://max.ru/join/C3qPMbHKqsjr1BIp1aaf9jAx75848QIkxe3nynVFZ10" target="_blank" class="btn active"><span class="btn-icon">📺</span>Мой канал</a>
     <button class="btn dev" onclick="showDev()"><span class="btn-icon">🖥️</span>Сервер<span class="dev-badge">В РАЗРАБОТКЕ</span></button>
     <button class="btn active" onclick="showRoomMenu()"><span class="btn-icon">🏰</span>Комната</button>
+  </div>
+</div>
+
+<!-- Одиночная игра - выбор страны -->
+<div id="singlePlayerScreen" class="screen">
+  <div class="container">
+    <h1 class="title" style="font-size:28px">🎮 ОДИНОЧНАЯ ИГРА</h1>
+    <p class="subtitle">Выбери своё государство</p>
+    <div class="divider"></div>
+    <div class="voting-grid" id="singlePlayerGrid"></div>
+    <button class="btn back" onclick="showScreen('mainMenu')" style="margin-top:15px"><span class="btn-icon">←</span>Назад</button>
   </div>
 </div>
 
@@ -251,6 +262,25 @@ for(let i=0;i<40;i++){
 window.showScreen=function(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
+};
+
+// Одиночная игра
+window.showSinglePlayer=function(){
+  showScreen('singlePlayerScreen');
+  const grid=document.getElementById('singlePlayerGrid');
+  grid.innerHTML='';
+  
+  allCountries.forEach(c=>{
+    const btn=document.createElement('button');
+    btn.className='vote-btn';
+    btn.textContent=c;
+    btn.onclick=()=>{
+      myCountry=c;
+      alert(`✅ Ты выбрал: ${c}\n\n🗺️ Геймплей скоро будет добавлен!`);
+      showScreen('mainMenu');
+    };
+    grid.appendChild(btn);
+  });
 };
 
 // Показать меню комнаты
