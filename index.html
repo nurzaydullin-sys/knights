@@ -545,13 +545,70 @@ function buildGate(){const wood=new THREE.MeshStandardMaterial({color:0x5a3a1a,r
 function buildSnow(){const N=800,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=(Math.random()-0.5)*200;pos[i*3+1]=Math.random()*80+10;pos[i*3+2]=(Math.random()-0.5)*200;}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));snow=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:0.8,transparent:true,opacity:0.85}));scene.add(snow);}
 function buildStarField(){const N=600,pos=new Float32Array(N*3);for(let i=0;i<N;i++){const a=Math.random()*Math.PI*2,b=Math.random()*Math.PI;const r=800;pos[i*3]=Math.sin(b)*Math.cos(a)*r;pos[i*3+1]=Math.abs(Math.cos(b))*r;pos[i*3+2]=Math.sin(b)*Math.sin(a)*r;}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));starField=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:2,transparent:true,opacity:0}));scene.add(starField);}
 
-function buildTrees(){for(let i=0;i<120;i++){const x=(Math.random()-0.5)*1500;const z=(Math.random()-0.5)*1500;if(Math.abs(x)<90&&Math.abs(z)<90)continue;makeSnowTree(x,z);}}
+// === ОБЪЁМНЫЕ ЗАСНЕЖЕННЫЕ ДЕРЕВЬЯ (ШАГ 4) ===
+function buildTrees(){
+  // Создаём рощи (группы деревьев)
+  const groves=25; // количество рощ
+  for(let g=0;g<groves;g++){
+    const gx=(Math.random()-0.5)*2500;
+    const gz=(Math.random()-0.5)*2500;
+    if(Math.abs(gx)<120&&Math.abs(gz)<120)continue; // не рядом с замком
+    // В каждой роще 3-8 деревьев
+    const count=3+Math.floor(Math.random()*6);
+    for(let i=0;i<count;i++){
+      const x=gx+(Math.random()-0.5)*30;
+      const z=gz+(Math.random()-0.5)*30;
+      if(Math.abs(x)<90&&Math.abs(z)<90)continue;
+      makeSnowTree(x,z);
+    }
+  }
+}
 function makeSnowTree(x,z){
-  const g=new THREE.Group();const h=4+Math.random()*3;
-  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.6,h,6),new THREE.MeshStandardMaterial({color:0x3a2818,roughness:0.9}));
-  trunk.position.y=h/2;trunk.castShadow=true;g.add(trunk);
-  for(let i=0;i<4;i++){const r=1.6+Math.random()*1.2;const crown=new THREE.Mesh(new THREE.SphereGeometry(r,8,6),new THREE.MeshStandardMaterial({color:i%2?0xf5f8ff:0xe8eef8,roughness:0.85}));crown.position.set((Math.random()-0.5)*2,h+i*1.3,(Math.random()-0.5)*2);crown.castShadow=true;g.add(crown);}
-  g.position.set(x,0,z);scene.add(g);obstacles.push({type:'circle',x,z,r:1.3});
+  const g=new THREE.Group();
+  const h=6+Math.random()*5; // высота 6-11
+  const trunkR=0.3+Math.random()*0.2;
+  // Ствол (тёмно-коричневый)
+  const trunk=new THREE.Mesh(
+    new THREE.CylinderGeometry(trunkR*0.7,trunkR,h*0.5,8),
+    new THREE.MeshStandardMaterial({color:0x3a2818,roughness:0.95})
+  );
+  trunk.position.y=h*0.25;trunk.castShadow=true;g.add(trunk);
+  
+  // Ветки-ярусы (конусы, как на скрине)
+  const layers=3+Math.floor(Math.random()*2); // 3-4 яруса
+  const baseR=2+Math.random()*0.8;
+  for(let i=0;i<layers;i++){
+    const t=i/layers; // 0..1 снизу вверх
+    const y=h*0.45+i*(h*0.55/layers);
+    const r=baseR*(1-t*0.7); // уменьшается к верху
+    const layerH=h*0.25;
+    
+    // Ветка (тёмно-зелёная/коричневая)
+    const branch=new THREE.Mesh(
+      new THREE.ConeGeometry(r,layerH,8),
+      new THREE.MeshStandardMaterial({color:0x2a3a1a,roughness:0.9})
+    );
+    branch.position.y=y;branch.castShadow=true;g.add(branch);
+    
+    // Снег на ветке (белый конус чуть больше)
+    const snow=new THREE.Mesh(
+      new THREE.ConeGeometry(r*1.05,layerH*0.4,8),
+      new THREE.MeshStandardMaterial({color:0xf5f8ff,roughness:0.85})
+    );
+    snow.position.y=y+layerH*0.3;snow.castShadow=true;g.add(snow);
+  }
+  
+  // Снежная шапка на верхушке
+  const topSnow=new THREE.Mesh(
+    new THREE.SphereGeometry(baseR*0.3,8,6),
+    new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.9})
+  );
+  topSnow.position.y=h*0.95;g.add(topSnow);
+  
+  g.position.set(x,0,z);
+  scene.add(g);
+  // Коллизия
+  obstacles.push({type:'circle',x,z,r:baseR*0.6});
 }
 
 function buildMountains(){for(let i=0;i<24;i++){const a=(i/24)*Math.PI*2;const d=700+Math.random()*400;makeSnowMountain(Math.cos(a)*d,Math.sin(a)*d,40+Math.random()*60);}}
@@ -703,7 +760,6 @@ function resolveCollisions(pos,r){
 }
 function pushBox(pos,cx,cz,hw,hh,r){const dx=pos.x-cx,dz=pos.z-cz;const ox=(hw+r)-Math.abs(dx),oz=(hh+r)-Math.abs(dz);if(ox>0&&oz>0){if(ox<oz)pos.x=cx+Math.sign(dx)*(hw+r);else pos.z=cz+Math.sign(dz)*(hh+r);}}
 
-// === ДЕТАЛЬНЫЕ ЮНИТЫ ===
 function makeUnitMesh(type,color){
   const g=new THREE.Group();
   const size=0.7;
@@ -714,82 +770,55 @@ function makeUnitMesh(type,color){
   const mk=(w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;g.add(o);return o;};
 
   if(type==='swordsmen'){
-    // Серый нагрудник
     mk(size*0.8,size*1.2,size*0.5,0,size*1.4,0,new THREE.MeshStandardMaterial({color:0xc0c0c0}));
-    // Жёлтые штаны
     mk(size*0.7,size*0.5,size*0.45,0,size*0.75,0,new THREE.MeshStandardMaterial({color:0xd4a017}));
-    // Чёрные сапоги
     mk(0.22,0.25,0.28,-0.15,0.12,0,bootM);mk(0.22,0.25,0.28,0.15,0.12,0,bootM);
-    // Голова + шлем-каска
     const head=new THREE.Mesh(new THREE.SphereGeometry(size*0.3,8,8),skin);head.position.y=size*2.2;head.castShadow=true;g.add(head);
     const helm=new THREE.Mesh(new THREE.CylinderGeometry(size*0.32,size*0.35,size*0.3,8),metal);helm.position.y=size*2.35;helm.castShadow=true;g.add(helm);
-    // Большой круглый щит с жёлтым центром
     const shield=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.45,0.1,16),new THREE.MeshStandardMaterial({color:0x8b4513}));shield.rotation.x=Math.PI/2;shield.position.set(-0.55,1.3,0.3);shield.castShadow=true;g.add(shield);
     const shieldCenter=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.2,0.12,16),new THREE.MeshStandardMaterial({color:0xffd700}));shieldCenter.rotation.x=Math.PI/2;shieldCenter.position.set(-0.55,1.3,0.36);g.add(shieldCenter);
-    // Меч
     const sword=new THREE.Mesh(new THREE.BoxGeometry(0.08,1.1,0.03),new THREE.MeshStandardMaterial({color:0xd8d8e0,metalness:0.9}));sword.position.set(0.55,1.4,0.3);sword.rotation.z=-0.3;sword.castShadow=true;g.add(sword);
-    // Руки
     mk(0.2,0.7,0.2,-0.5,1.4,0,new THREE.MeshStandardMaterial({color:0xc0c0c0}));
     mk(0.2,0.7,0.2,0.5,1.4,0,new THREE.MeshStandardMaterial({color:0xc0c0c0}));
   }
   else if(type==='spearmen'){
-    // Зелёная туника
     mk(size*0.8,size*1.2,size*0.5,0,size*1.4,0,new THREE.MeshStandardMaterial({color:0x2e7d32}));
-    // Коричневые штаны
     mk(size*0.7,size*0.5,size*0.45,0,size*0.75,0,new THREE.MeshStandardMaterial({color:0x5c4033}));
-    // Сапоги
     mk(0.22,0.25,0.28,-0.15,0.12,0,bootM);mk(0.22,0.25,0.28,0.15,0.12,0,bootM);
-    // Голова + конический шлем
     const head=new THREE.Mesh(new THREE.SphereGeometry(size*0.3,8,8),skin);head.position.y=size*2.2;head.castShadow=true;g.add(head);
     const helm=new THREE.Mesh(new THREE.ConeGeometry(size*0.3,size*0.35,8),metal);helm.position.y=size*2.4;helm.castShadow=true;g.add(helm);
-    // Деревянный щит с зелёным центром
     const shield=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.4,0.1,16),new THREE.MeshStandardMaterial({color:0x6b4423}));shield.rotation.x=Math.PI/2;shield.position.set(-0.55,1.3,0.3);shield.castShadow=true;g.add(shield);
     const shieldCenter=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.18,0.12,16),new THREE.MeshStandardMaterial({color:0x2e7d32}));shieldCenter.rotation.x=Math.PI/2;shieldCenter.position.set(-0.55,1.3,0.36);g.add(shieldCenter);
-    // Копьё (длинное, вертикально)
     const spear=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,2.8,6),new THREE.MeshStandardMaterial({color:0x6b4423}));spear.position.set(0.5,1.8,0.2);spear.castShadow=true;g.add(spear);
     const spearTip=new THREE.Mesh(new THREE.ConeGeometry(0.1,0.3,6),new THREE.MeshStandardMaterial({color:0xc0c0c0,metalness:0.8}));spearTip.position.set(0.5,3.2,0.2);g.add(spearTip);
-    // Руки
     mk(0.2,0.7,0.2,-0.5,1.4,0,new THREE.MeshStandardMaterial({color:0x2e7d32}));
     mk(0.2,0.7,0.2,0.5,1.4,0,new THREE.MeshStandardMaterial({color:0x2e7d32}));
-    // Перчатки
     mk(0.22,0.18,0.22,-0.5,0.95,0,gloveM);mk(0.22,0.18,0.22,0.5,0.95,0,gloveM);
   }
   else if(type==='archers'){
-    // Зелёная одежда
     mk(size*0.8,size*1.2,size*0.5,0,size*1.4,0,new THREE.MeshStandardMaterial({color:0x556b2f}));
-    // Штаны
     mk(size*0.7,size*0.5,size*0.45,0,size*0.75,0,new THREE.MeshStandardMaterial({color:0x4a3728}));
-    // Сапоги
     mk(0.22,0.25,0.28,-0.15,0.12,0,bootM);mk(0.22,0.25,0.28,0.15,0.12,0,bootM);
-    // Голова + шлем
     const head=new THREE.Mesh(new THREE.SphereGeometry(size*0.3,8,8),skin);head.position.y=size*2.2;head.castShadow=true;g.add(head);
     const helm=new THREE.Mesh(new THREE.SphereGeometry(size*0.32,8,8,0,Math.PI*2,0,Math.PI/2),metal);helm.position.y=size*2.25;helm.castShadow=true;g.add(helm);
-    // Колчан за спиной
     const quiver=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.18,0.9,8),new THREE.MeshStandardMaterial({color:0x6b4423}));quiver.position.set(0,1.6,-0.35);quiver.rotation.x=0.2;quiver.castShadow=true;g.add(quiver);
-    // Стрелы в колчане
     for(let i=0;i<3;i++){const arrow=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.7,4),new THREE.MeshStandardMaterial({color:0x8b6914}));arrow.position.set(-0.08+i*0.08,2.0,-0.35);g.add(arrow);}
-    // Лук в руке
     const bow=new THREE.Mesh(new THREE.TorusGeometry(0.4,0.04,6,12,Math.PI),new THREE.MeshStandardMaterial({color:0x4a2f1a}));bow.position.set(0.55,1.4,0.3);bow.rotation.y=Math.PI/2;g.add(bow);
-    // Руки
     mk(0.2,0.7,0.2,-0.5,1.4,0,new THREE.MeshStandardMaterial({color:0x556b2f}));
     mk(0.2,0.7,0.2,0.5,1.4,0,new THREE.MeshStandardMaterial({color:0x556b2f}));
   }
   else if(type==='horsemen'){
-    // Конь (упрощённый)
     const horseMat=new THREE.MeshStandardMaterial({color:0xf5f5f5});
     const hbody=new THREE.Mesh(new THREE.BoxGeometry(0.8,0.7,1.8),horseMat);hbody.position.y=0.9;hbody.castShadow=true;g.add(hbody);
     const hneck=new THREE.Mesh(new THREE.BoxGeometry(0.4,0.8,0.5),horseMat);hneck.position.set(0,1.5,0.7);hneck.rotation.x=0.4;hneck.castShadow=true;g.add(hneck);
     const hhead=new THREE.Mesh(new THREE.BoxGeometry(0.35,0.35,0.8),horseMat);hhead.position.set(0,1.9,1.1);hhead.castShadow=true;g.add(hhead);
     const hlegMat=new THREE.MeshStandardMaterial({color:0xe8e8e8});
     [[-0.3,-0.6],[0.3,-0.6],[-0.3,0.6],[0.3,0.6]].forEach(p=>{const hl=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.9,0.2),hlegMat);hl.position.set(p[0],0.45,p[1]);hl.castShadow=true;g.add(hl);});
-    // Всадник (серебристый доспех)
     const riderBody=new THREE.Mesh(new THREE.BoxGeometry(size*0.7,size*1,size*0.45),new THREE.MeshStandardMaterial({color:0xc0c0c0,metalness:0.5}));riderBody.position.y=1.8;riderBody.castShadow=true;g.add(riderBody);
     const riderHead=new THREE.Mesh(new THREE.SphereGeometry(size*0.28,8,8),skin);riderHead.position.y=2.4;riderHead.castShadow=true;g.add(riderHead);
     const riderHelm=new THREE.Mesh(new THREE.SphereGeometry(size*0.3,8,8,0,Math.PI*2,0,Math.PI/2),metal);riderHelm.position.y=2.45;riderHelm.castShadow=true;g.add(riderHelm);
-    // Щит с цветным центром
     const shield=new THREE.Mesh(new THREE.CylinderGeometry(0.35,0.35,0.08,16),new THREE.MeshStandardMaterial({color:0x8b4513}));shield.rotation.x=Math.PI/2;shield.position.set(-0.5,1.7,0.25);shield.castShadow=true;g.add(shield);
     const shieldCenter=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.15,0.1,16),new THREE.MeshStandardMaterial({color:color}));shieldCenter.rotation.x=Math.PI/2;shieldCenter.position.set(-0.5,1.7,0.3);g.add(shieldCenter);
-    // Копьё наперевес
     const lance=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,2.2,6),new THREE.MeshStandardMaterial({color:0x6b4423}));lance.position.set(0.5,1.8,0.5);lance.rotation.x=-0.5;lance.rotation.z=0.3;lance.castShadow=true;g.add(lance);
     const lanceTip=new THREE.Mesh(new THREE.ConeGeometry(0.08,0.25,6),new THREE.MeshStandardMaterial({color:0xc0c0c0,metalness:0.8}));lanceTip.position.set(0.85,2.7,1.1);lanceTip.rotation.x=-0.5;lanceTip.rotation.z=0.3;g.add(lanceTip);
   }
