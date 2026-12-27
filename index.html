@@ -64,7 +64,6 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:Georgia,serif;backg
 .orderBtn.sel{border-color:#4ade80;background:rgba(74,222,128,.2)}
 .formationBtn .icon{font-size:16px;margin-bottom:2px}
 .orderBtn .icon{font-size:20px;margin-bottom:2px}
-/* Кнопки действий лорда */
 #actionBtns{position:absolute;right:14px;top:50%;transform:translateY(-35%);display:flex;flex-direction:column;gap:10px}
 .actBtn{width:60px;height:60px;border-radius:50%;background:rgba(30,28,40,.92);border:2px solid #6b6552;color:#e8e2d2;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 8px rgba(0,0,0,.5)}
 .actBtn:hover{background:#4a4260}
@@ -246,7 +245,6 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:Georgia,serif;backg
     </div>
   </div>
 
-  <!-- Кнопки действий лорда -->
   <div id="actionBtns">
     <div class="actBtn" id="horseBtn" onclick="toggleHorse()" title="Слезть / Сесть">🐎</div>
     <div class="actBtn" id="swordBtn" onclick="toggleSword()" title="Достать / убрать меч">🗡️</div>
@@ -335,10 +333,10 @@ const game={
   ],
   placedBuildings:[],
   recruit:[
-    {id:'swordsmen',name:'SWORDSMEN',icon:'⚔️',cost:173,time:8,hp:100,dmg:20,speed:3,color:0x4169e1},
+    {id:'swordsmen',name:'SWORDSMEN',icon:'⚔️',cost:173,time:8,hp:100,dmg:20,speed:3,color:0xffd700},
     {id:'spearmen',name:'SPEARMEN',icon:'🗡️',cost:90,time:10,hp:80,dmg:15,speed:2.5,color:0x2e7d32},
     {id:'archers',name:'ARCHERS',icon:'🏹',cost:304,time:12,hp:60,dmg:25,speed:2.5,color:0x556b2f},
-    {id:'horsemen',name:'HORSEMEN',icon:'🐎',cost:420,time:15,hp:150,dmg:30,speed:5,color:0x8b4513}
+    {id:'horsemen',name:'HORSEMEN',icon:'🐎',cost:420,time:15,hp:150,dmg:30,speed:5,color:0xc0c0c0}
   ],
   formation:'line',order:'follow',
   playerLevel:1,playerXP:0,xpToNext:100,
@@ -350,8 +348,8 @@ const game={
 
 const bots=[];
 const banditCamps=[];
-const enemies=[]; // живые враги (разбойники) {mesh,hp,x,z}
-const markers=[]; // метки {sprite,x,z,label}
+const enemies=[];
+const markers=[];
 
 function totalUnits(){return Object.values(game.units).reduce((a,b)=>a+b,0);}
 function totalWithMe(){return Object.values(game.withMe).reduce((a,b)=>a+b,0);}
@@ -451,7 +449,7 @@ window.attackBot=function(i){
   if(won){
     const reward=1000+bot.castleLevel*500;game.gold+=reward;addXP(200);
     Object.keys(bot.units).forEach(k=>{bot.units[k]=Math.floor(bot.units[k]*0.3);});
-    toast('🏆 ПОБЕда над '+bot.name+'! +'+fmt(reward)+'💰');
+    toast('🏆 ПОБЕДА над '+bot.name+'! +'+fmt(reward)+'💰');
   }else{
     const losses=Math.floor(march*0.5);let removed=0;
     unitModels.forEach(u=>{if(u.state==='follow'&&removed<losses){scene.remove(u.mesh);removed++;const idx=unitModels.indexOf(u);if(idx>-1){game.withMe[u.type]=Math.max(0,(game.withMe[u.type]||0)-1);game.units[u.type]=Math.max(0,(game.units[u.type]||0)-1);unitModels.splice(idx,1);}}});
@@ -490,12 +488,11 @@ window.sendChat=function(){const inp=document.getElementById('chatInput');const 
 document.getElementById('chatInput').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')sendChat();});
 function renderChat(){const box=document.getElementById('chatMsgs');box.innerHTML=chatMessages.map(m=>'<div class="chatMsg"><span class="'+m.who+'">'+(m.who==='me'?'Ты: ':'')+'</span>'+m.text+'</div>').join('');box.scrollTop=box.scrollHeight;}
 
-// === 3D ===
 let scene,camera,renderer,snow,starField,center=new THREE.Vector3(0,0,0);
 let orbit={theta:0.6,phi:0.9,dist:18};
 let drag=null,keys={},joyVec={x:0,y:0};
 let playerPos={x:-30,z:30},playerAngle=0;
-let playerGroup=null,lordMesh=null,horseMesh=null,swordMesh=null;
+let playerGroup=null,lordMesh=null,horseMesh=null,swordMesh=null,tailGroup=null;
 let chatFocused=false;
 const unitModels=[];
 let obstacles=[];
@@ -548,59 +545,29 @@ function buildGate(){const wood=new THREE.MeshStandardMaterial({color:0x5a3a1a,r
 function buildSnow(){const N=800,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=(Math.random()-0.5)*200;pos[i*3+1]=Math.random()*80+10;pos[i*3+2]=(Math.random()-0.5)*200;}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));snow=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:0.8,transparent:true,opacity:0.85}));scene.add(snow);}
 function buildStarField(){const N=600,pos=new Float32Array(N*3);for(let i=0;i<N;i++){const a=Math.random()*Math.PI*2,b=Math.random()*Math.PI;const r=800;pos[i*3]=Math.sin(b)*Math.cos(a)*r;pos[i*3+1]=Math.abs(Math.cos(b))*r;pos[i*3+2]=Math.sin(b)*Math.sin(a)*r;}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));starField=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:2,transparent:true,opacity:0}));scene.add(starField);}
 
-// Заснеженные деревья как на скрине
-function buildTrees(){
-  for(let i=0;i<120;i++){
-    const x=(Math.random()-0.5)*1500;const z=(Math.random()-0.5)*1500;
-    if(Math.abs(x)<90&&Math.abs(z)<90)continue;
-    makeSnowTree(x,z);
-  }
-}
+function buildTrees(){for(let i=0;i<120;i++){const x=(Math.random()-0.5)*1500;const z=(Math.random()-0.5)*1500;if(Math.abs(x)<90&&Math.abs(z)<90)continue;makeSnowTree(x,z);}}
 function makeSnowTree(x,z){
-  const g=new THREE.Group();
-  const h=4+Math.random()*3;
+  const g=new THREE.Group();const h=4+Math.random()*3;
   const trunk=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.6,h,6),new THREE.MeshStandardMaterial({color:0x3a2818,roughness:0.9}));
   trunk.position.y=h/2;trunk.castShadow=true;g.add(trunk);
-  // пышные заснеженные кроны (несколько сфер)
-  for(let i=0;i<4;i++){
-    const r=1.6+Math.random()*1.2;
-    const crown=new THREE.Mesh(new THREE.SphereGeometry(r,8,6),new THREE.MeshStandardMaterial({color:i%2?0xf5f8ff:0xe8eef8,roughness:0.85}));
-    crown.position.set((Math.random()-0.5)*2,h+i*1.3,(Math.random()-0.5)*2);crown.castShadow=true;g.add(crown);
-  }
-  g.position.set(x,0,z);scene.add(g);
+  for(let i=0;i<4;i++){const r=1.6+Math.random()*1.2;const crown=new THREE.Mesh(new THREE.SphereGeometry(r,8,6),new THREE.MeshStandardMaterial({color:i%2?0xf5f8ff:0xe8eef8,roughness:0.85}));crown.position.set((Math.random()-0.5)*2,h+i*1.3,(Math.random()-0.5)*2);crown.castShadow=true;g.add(crown);}
+  g.position.set(x,0,z);scene.add(g);obstacles.push({type:'circle',x,z,r:1.3});
 }
 
-// Снежные горы как на скрине
-function buildMountains(){
-  for(let i=0;i<24;i++){
-    const a=(i/24)*Math.PI*2;const d=700+Math.random()*400;
-    makeSnowMountain(Math.cos(a)*d,Math.sin(a)*d,40+Math.random()*60);
-  }
-}
+function buildMountains(){for(let i=0;i<24;i++){const a=(i/24)*Math.PI*2;const d=700+Math.random()*400;makeSnowMountain(Math.cos(a)*d,Math.sin(a)*d,40+Math.random()*60);}}
 function makeSnowMountain(x,z,h){
   const g=new THREE.Group();
-  const rock=new THREE.Mesh(new THREE.ConeGeometry(h*0.7,h,7),new THREE.MeshStandardMaterial({color:0x8a8290,roughness:0.95,flatShading:true}));
-  rock.position.y=h/2;rock.castShadow=true;g.add(rock);
-  const snow=new THREE.Mesh(new THREE.ConeGeometry(h*0.35,h*0.4,7),new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.9,flatShading:true}));
-  snow.position.y=h*0.8;g.add(snow);
-  g.position.set(x,0,z);scene.add(g);
+  const rock=new THREE.Mesh(new THREE.ConeGeometry(h*0.7,h,7),new THREE.MeshStandardMaterial({color:0x8a8290,roughness:0.95,flatShading:true}));rock.position.y=h/2;rock.castShadow=true;g.add(rock);
+  const snow=new THREE.Mesh(new THREE.ConeGeometry(h*0.35,h*0.4,7),new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.9,flatShading:true}));snow.position.y=h*0.8;g.add(snow);
+  g.position.set(x,0,z);scene.add(g);obstacles.push({type:'circle',x,z,r:h*0.6});
 }
 
-// === БОТЫ ===
 function createBots(){
-  const botData=[
-    {name:'DA_VRO4',color:0xe08a3c,hex:'#e08a3c',x:5000,z:-3000},
-    {name:'MHMAD',color:0x9b59b6,hex:'#9b59b6',x:-4000,z:6000},
-    {name:'AHMAD',color:0xe74c3c,hex:'#e74c3c',x:7000,z:5000}
-  ];
-  botData.forEach(b=>{
-    bots.push({name:b.name,color:b.color,hex:b.hex,x:b.x,z:b.z,gold:500+Math.random()*500,castleLevel:1,wallsLevel:1,units:{swordsmen:0,spearmen:0,archers:0,horsemen:0},aiTimer:0});
-    buildBotCastle(b.x,b.z,b.color);
-  });
+  const botData=[{name:'DA_VRO4',color:0xe08a3c,hex:'#e08a3c',x:5000,z:-3000},{name:'MHMAD',color:0x9b59b6,hex:'#9b59b6',x:-4000,z:6000},{name:'AHMAD',color:0xe74c3c,hex:'#e74c3c',x:7000,z:5000}];
+  botData.forEach(b=>{bots.push({name:b.name,color:b.color,hex:b.hex,x:b.x,z:b.z,gold:500+Math.random()*500,castleLevel:1,wallsLevel:1,units:{swordsmen:0,spearmen:0,archers:0,horsemen:0},aiTimer:0});buildBotCastle(b.x,b.z,b.color);});
 }
 function buildBotCastle(x,z,color){
-  const g=new THREE.Group();
-  const stone=new THREE.MeshStandardMaterial({color:0xb8b2a4});const roof=new THREE.MeshStandardMaterial({color:0x4a5568});
+  const g=new THREE.Group();const stone=new THREE.MeshStandardMaterial({color:0xb8b2a4});const roof=new THREE.MeshStandardMaterial({color:0x4a5568});
   const main=new THREE.Mesh(new THREE.CylinderGeometry(7,8,22,8),stone);main.position.y=11;main.castShadow=true;g.add(main);
   const mr=new THREE.Mesh(new THREE.ConeGeometry(8,9,8),roof);mr.position.y=26;mr.castShadow=true;g.add(mr);
   [[-11,-11],[11,-11],[-11,11],[11,11]].forEach(p=>{const t=new THREE.Mesh(new THREE.CylinderGeometry(3.5,4,16,8),stone);t.position.set(p[0],8,p[1]);t.castShadow=true;g.add(t);const r=new THREE.Mesh(new THREE.ConeGeometry(4.5,6,8),roof);r.position.set(p[0],19,p[1]);r.castShadow=true;g.add(r);});
@@ -609,7 +576,6 @@ function buildBotCastle(x,z,color){
   g.position.set(x,0,z);scene.add(g);obstacles.push({type:'circle',x,z,r:20});
 }
 
-// === ЛАГЕРЯ + разбойники как враги ===
 function createBanditCamps(){
   const positions=[{x:1500,z:-1500},{x:-2000,z:1000},{x:3000,z:2500},{x:-1500,z:-3000},{x:4000,z:-1000},{x:-3500,z:-2000},{x:2500,z:4000},{x:-1000,z:3500},{x:6000,z:-2000},{x:-2500,z:5000}];
   positions.forEach((p,i)=>{
@@ -620,136 +586,111 @@ function createBanditCamps(){
     const fire=new THREE.Mesh(new THREE.ConeGeometry(0.5,1,6),new THREE.MeshStandardMaterial({color:0xff6600,emissive:0xff4400,emissiveIntensity:1}));fire.position.set(4,0.5,2);g.add(fire);
     const fl=new THREE.PointLight(0xff6600,0.8,30);fl.position.set(4,2,2);g.add(fl);torchLights.push(fl);
     for(let b=0;b<strength;b++){
-      const a=(b/strength)*Math.PI*2;const r=5+Math.random()*3;
-      const bx=Math.cos(a)*r,bz=Math.sin(a)*r;
+      const a=(b/strength)*Math.PI*2;const r=5+Math.random()*3;const bx=Math.cos(a)*r,bz=Math.sin(a)*r;
       const body=new THREE.Mesh(new THREE.BoxGeometry(0.6,1.2,0.4),new THREE.MeshStandardMaterial({color:0x4a2f1a}));body.position.set(bx,0.6,bz);body.castShadow=true;g.add(body);
       const head=new THREE.Mesh(new THREE.SphereGeometry(0.25,6,6),new THREE.MeshStandardMaterial({color:0xffdbac}));head.position.set(bx,1.4,bz);g.add(head);
-      const enemy={mesh:body,hp:60,x:p.x+bx,z:p.z+bz,camp};
-      enemies.push(enemy);camp.bandits.push(enemy);
+      const enemy={mesh:body,hp:60,x:p.x+bx,z:p.z+bz,camp};enemies.push(enemy);camp.bandits.push(enemy);
     }
     g.position.set(p.x,0,p.z);scene.add(g);camp.mesh=g;banditCamps.push(camp);
   });
 }
 
-// === МЕТКИ над лагерями и замками ===
 function makeLabelSprite(text){
   const c=document.createElement('canvas');c.width=256;c.height=96;const x=c.getContext('2d');
   x.fillStyle='rgba(20,18,28,0.92)';roundRect(x,8,8,240,80,12);x.fill();
   x.strokeStyle='#ffd700';x.lineWidth=3;roundRect(x,8,8,240,80,12);x.stroke();
   x.fillStyle='#ffd700';x.font='bold 30px Georgia';x.textAlign='center';x.textBaseline='middle';
   x.fillText(text,128,48);
-  const tex=new THREE.CanvasTexture(c);
-  const mat=new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false});
-  const sp=new THREE.Sprite(mat);sp.scale.set(20,7.5,1);
-  return sp;
+  const tex=new THREE.CanvasTexture(c);const mat=new THREE.SpriteMaterial({map:tex,transparent:true,depthTest:false});
+  const sp=new THREE.Sprite(mat);sp.scale.set(20,7.5,1);return sp;
 }
 function roundRect(x,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath();}
 function createMarkers(){
   banditCamps.forEach(c=>{const sp=makeLabelSprite('🏕️ '+c.name);sp.position.set(c.x,12,c.z);sp.visible=false;scene.add(sp);markers.push({sprite:sp,x:c.x,z:c.z});});
   bots.forEach(b=>{const sp=makeLabelSprite('🏰 '+b.name);sp.position.set(b.x,16,b.z);sp.visible=false;scene.add(sp);markers.push({sprite:sp,x:b.x,z:b.z});});
 }
-function updateMarkers(){
-  markers.forEach(m=>{
-    const d=Math.hypot(playerPos.x-m.x,playerPos.z-m.z);
-    const show=d<400;
-    m.sprite.visible=show;
-    if(show){m.sprite.position.x=playerPos.x;m.sprite.position.z=playerPos.z; // метка над объектом
-      m.sprite.position.x=m.x;m.sprite.position.z=m.z;
-      m.sprite.scale.set(20,7.5,1);}
-  });
-}
+function updateMarkers(){markers.forEach(m=>{const d=Math.hypot(playerPos.x-m.x,playerPos.z-m.z);m.sprite.visible=d<400;});}
 
-// === ЛОРД (чёрный плащ, маска, волосы) + БЕЛАЯ лошадь ===
 function createPlayerKnight(){
   playerGroup=new THREE.Group();
-  // Лорд
   lordMesh=new THREE.Group();
-  const cloak=new THREE.Mesh(new THREE.BoxGeometry(0.9,1.4,0.5),new THREE.MeshStandardMaterial({color:0x15151c}));cloak.position.y=1.5;cloak.castShadow=true;lordMesh.add(cloak);
-  const torso=new THREE.Mesh(new THREE.BoxGeometry(0.7,1,0.45),new THREE.MeshStandardMaterial({color:0x202028}));torso.position.set(0,1.4,0.05);torso.castShadow=true;lordMesh.add(torso);
-  const head=new THREE.Mesh(new THREE.SphereGeometry(0.32,10,10),new THREE.MeshStandardMaterial({color:0xffdbac}));head.position.y=2.3;head.castShadow=true;lordMesh.add(head);
-  const mask=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.22,0.1),new THREE.MeshStandardMaterial({color:0x0a0a0a}));mask.position.set(0,2.28,0.28);lordMesh.add(mask); // маска
-  const hair=new THREE.Mesh(new THREE.SphereGeometry(0.36,10,8,0,Math.PI*2,0,Math.PI*0.6),new THREE.MeshStandardMaterial({color:0x0a0a0a}));hair.position.y=2.42;hair.castShadow=true;lordMesh.add(hair); // чёрные волосы
-  // ноги
-  const legMat=new THREE.MeshStandardMaterial({color:0x15151c});
-  const ll=new THREE.Mesh(new THREE.BoxGeometry(0.25,0.9,0.25),legMat);ll.position.set(-0.18,0.5,0);ll.castShadow=true;lordMesh.add(ll);
-  const rl=new THREE.Mesh(new THREE.BoxGeometry(0.25,0.9,0.25),legMat);rl.position.set(0.18,0.5,0);rl.castShadow=true;lordMesh.add(rl);
-  // руки
-  const armMat=new THREE.MeshStandardMaterial({color:0x202028});
-  const la=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.9,0.2),armMat);la.position.set(-0.5,1.4,0);la.castShadow=true;lordMesh.add(la);
-  const ra=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.9,0.2),armMat);ra.position.set(0.5,1.4,0);ra.castShadow=true;lordMesh.add(ra);
-  // меч (видимость по swordDrawn)
+  const dark=new THREE.MeshStandardMaterial({color:0x15151c,roughness:0.85});
+  const armor=new THREE.MeshStandardMaterial({color:0x202028,roughness:0.7,metalness:0.2});
+  const skin=new THREE.MeshStandardMaterial({color:0xffdbac,roughness:0.9});
+  const black=new THREE.MeshStandardMaterial({color:0x0a0a0a,roughness:0.9});
+  const beltM=new THREE.MeshStandardMaterial({color:0x3a2818,roughness:0.9});
+  const bootM=new THREE.MeshStandardMaterial({color:0x1a1208,roughness:0.9});
+  const mk=(w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;lordMesh.add(o);return o;};
+  mk(0.26,0.55,0.26,-0.18,0.275,0,dark); mk(0.26,0.55,0.26,0.18,0.275,0,dark);
+  mk(0.28,0.18,0.34,-0.18,0.09,0.04,bootM); mk(0.28,0.18,0.34,0.18,0.09,0.04,bootM);
+  mk(0.82,0.14,0.5,0,0.86,0,beltM);
+  mk(0.78,0.95,0.46,0,1.4,0,armor);
+  mk(0.6,0.5,0.1,0,1.55,0.24,dark);
+  mk(0.7,0.18,0.5,0,1.95,0,dark);
+  const cape=mk(0.95,1.5,0.12,0,1.35,-0.3,dark); cape.rotation.x=0.08;
+  mk(0.22,0.85,0.22,-0.5,1.45,0,armor); mk(0.22,0.85,0.22,0.5,1.45,0,armor);
+  mk(0.24,0.2,0.24,-0.5,0.95,0,black); mk(0.24,0.2,0.24,0.5,0.95,0,black);
+  mk(0.5,0.5,0.45,0,2.3,0,skin);
+  mk(0.08,0.08,0.04,-0.12,2.35,0.23,black); mk(0.08,0.08,0.04,0.12,2.35,0.23,black);
+  mk(0.06,0.1,0.08,0,2.25,0.25,skin);
+  mk(0.5,0.22,0.1,0,2.15,0.22,black);
+  mk(0.52,0.2,0.47,0,2.62,0,black);
+  mk(0.12,0.35,0.12,-0.1,2.85,0.1,black); mk(0.12,0.4,0.12,0.05,2.9,0,black); mk(0.12,0.3,0.12,0.15,2.8,-0.05,black);
+  mk(0.45,0.4,0.1,0,2.4,-0.25,black);
+  const sheath=mk(0.12,1.1,0.12,0.25,1.6,-0.32,beltM); sheath.rotation.z=-0.3;
   swordMesh=new THREE.Group();
-  const blade=new THREE.Mesh(new THREE.BoxGeometry(0.08,1.3,0.03),new THREE.MeshStandardMaterial({color:0xd8d8e0,metalness:0.9,roughness:0.2}));blade.position.y=0.65;blade.castShadow=true;swordMesh.add(blade);
-  const guard=new THREE.Mesh(new THREE.BoxGeometry(0.35,0.08,0.08),new THREE.MeshStandardMaterial({color:0xb8902a,metalness:0.7}));guard.position.y=0.05;swordMesh.add(guard);
-  const grip=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.25,0.08),new THREE.MeshStandardMaterial({color:0x3a2818}));grip.position.y=-0.1;swordMesh.add(grip);
-  swordMesh.position.set(0.6,1.3,0.3);swordMesh.rotation.z=-0.4;swordMesh.visible=false;lordMesh.add(swordMesh);
-  lordMesh.position.set(0,0,0);playerGroup.add(lordMesh);
+  const blade=new THREE.Mesh(new THREE.BoxGeometry(0.09,1.4,0.03),new THREE.MeshStandardMaterial({color:0xd8d8e0,metalness:0.9,roughness:0.2}));blade.position.y=0.7;blade.castShadow=true;swordMesh.add(blade);
+  const guard=new THREE.Mesh(new THREE.BoxGeometry(0.38,0.08,0.08),new THREE.MeshStandardMaterial({color:0xb8902a,metalness:0.7}));guard.position.y=0.05;swordMesh.add(guard);
+  const grip=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.28,0.08),new THREE.MeshStandardMaterial({color:0x3a2818}));grip.position.y=-0.1;swordMesh.add(grip);
+  swordMesh.position.set(0.6,1.2,0.25);swordMesh.rotation.z=-0.4;swordMesh.visible=false;lordMesh.add(swordMesh);
+  playerGroup.add(lordMesh);
 
-  // Белая лошадь с чёрной сбруей
   horseMesh=new THREE.Group();
-  const hMat=new THREE.MeshStandardMaterial({color:0xf5f5f5,roughness:0.8});
-  const hbody=new THREE.Mesh(new THREE.BoxGeometry(0.9,0.8,2.2),hMat);hbody.position.y=1.1;hbody.castShadow=true;horseMesh.add(hbody);
-  const hneck=new THREE.Mesh(new THREE.BoxGeometry(0.5,1,0.5),hMat);hneck.position.set(0,1.7,0.9);hneck.rotation.x=0.4;hneck.castShadow=true;horseMesh.add(hneck);
-  const hhead=new THREE.Mesh(new THREE.BoxGeometry(0.4,0.4,0.9),hMat);hhead.position.set(0,2.2,1.3);hhead.castShadow=true;horseMesh.add(hhead);
-  const mane=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.6,1.2),new THREE.MeshStandardMaterial({color:0x1a1a1a}));mane.position.set(0,2,0.9);mane.rotation.x=0.4;horseMesh.add(mane);
-  const bridle=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.1,0.92),new THREE.MeshStandardMaterial({color:0x0a0a0a}));bridle.position.set(0,2.15,1.3);horseMesh.add(bridle);
-  const reins=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.05,1.5),new THREE.MeshStandardMaterial({color:0x0a0a0a}));reins.position.set(0,1.8,0.4);reins.rotation.x=0.6;horseMesh.add(reins);
-  const hlegMat=new THREE.MeshStandardMaterial({color:0xe8e8e8});
-  [[-0.35,-0.8],[0.35,-0.8],[-0.35,0.8],[0.35,0.8]].forEach(p=>{const hl=new THREE.Mesh(new THREE.BoxGeometry(0.2,1.1,0.2),hlegMat);hl.position.set(p[0],0.55,p[1]);hl.castShadow=true;horseMesh.add(hl);});
-  horseMesh.position.set(0,0,0);playerGroup.add(horseMesh);
-
+  const hMat=new THREE.MeshStandardMaterial({color:0xf5f5f5,roughness:0.75});
+  const hoofM=new THREE.MeshStandardMaterial({color:0x1a1208,roughness:0.9});
+  const bridleM=new THREE.MeshStandardMaterial({color:0x2a1810,roughness:0.85});
+  const mkH=(w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;horseMesh.add(o);return o;};
+  mkH(1.1,0.9,2.4,0,1.2,0,hMat);mkH(1.2,0.7,0.6,0,1.3,1,hMat);mkH(1.1,0.85,0.7,0,1.25,-1.1,hMat);
+  const n1=mkH(0.55,0.6,0.7,0,1.7,0.9,hMat);n1.rotation.x=0.3;
+  const n2=mkH(0.5,0.6,0.7,0,2.1,1.2,hMat);n2.rotation.x=0.5;
+  const n3=mkH(0.45,0.55,0.6,0,2.5,1.4,hMat);n3.rotation.x=0.7;
+  mkH(0.45,0.5,1.1,0,2.75,1.6,hMat);mkH(0.4,0.35,0.5,0,2.65,2.15,hMat);
+  mkH(0.08,0.08,0.05,-0.1,2.7,2.4,new THREE.MeshStandardMaterial({color:0x3a2818}));
+  mkH(0.08,0.08,0.05,0.1,2.7,2.4,new THREE.MeshStandardMaterial({color:0x3a2818}));
+  mkH(0.08,0.08,0.04,-0.22,2.8,1.85,black);mkH(0.08,0.08,0.04,0.22,2.8,1.85,black);
+  const earL=mkH(0.1,0.2,0.1,-0.15,3.05,1.5,hMat);earL.rotation.z=0.3;
+  const earR=mkH(0.1,0.2,0.1,0.15,3.05,1.5,hMat);earR.rotation.z=-0.3;
+  for(let i=0;i<5;i++){const m=mkH(0.15,0.3+Math.random()*0.2,0.15,(Math.random()-0.5)*0.1,2.0+i*0.25,0.85+i*0.15,black);m.rotation.x=0.4+i*0.1;}
+  tailGroup=new THREE.Group();
+  for(let i=0;i<4;i++){const t=mkH(0.08,0.6+i*0.1,0.08,(Math.random()-0.5)*0.15,1.5-i*0.15,-1.4-i*0.1,black);t.rotation.x=0.2+i*0.15;}
+  horseMesh.add(tailGroup);
+  [[-0.4,-0.9],[0.4,-0.9],[-0.4,0.9],[0.4,0.9]].forEach(p=>{mkH(0.28,0.6,0.28,p[0],0.7,p[1],hMat);mkH(0.24,0.5,0.24,p[0],0.25,p[1],hMat);mkH(0.26,0.15,0.26,p[0],0.075,p[1],hoofM);});
+  mkH(1.15,0.08,0.08,0,1.5,0.3,bridleM);mkH(0.08,0.08,2.3,0,1.4,0,bridleM);mkH(1.15,0.08,0.08,0,1.5,-0.5,bridleM);
+  mkH(0.05,0.05,1.0,0,2.75,1.6,bridleM);mkH(0.05,0.5,0.05,-0.25,2.5,1.6,bridleM);mkH(0.05,0.5,0.05,0.25,2.5,1.6,bridleM);
+  const reinsL=mkH(0.04,0.04,0.8,-0.3,2.2,1.0,bridleM);reinsL.rotation.x=-0.5;
+  const reinsR=mkH(0.04,0.04,0.8,0.3,2.2,1.0,bridleM);reinsR.rotation.x=-0.5;
+  playerGroup.add(horseMesh);
   playerGroup.position.set(playerPos.x,0,playerPos.z);
   scene.add(playerGroup);
   applyRideState();
 }
+
 function applyRideState(){
-  if(game.playerOnHorse){
-    horseMesh.visible=true;
-    lordMesh.position.set(0,1.4,0); // сидит на лошади
-    lordMesh.scale.set(0.85,0.85,0.85);
-  }else{
-    horseMesh.visible=true;
-    horseMesh.position.set(1.5,0,0); // лошадь рядом
-    lordMesh.position.set(0,0,0);
-    lordMesh.scale.set(1,1,1);
-  }
+  if(game.playerOnHorse){horseMesh.visible=true;horseMesh.position.set(0,0,0);lordMesh.position.set(0,1.4,0);lordMesh.scale.set(0.85,0.85,0.85);}
+  else{horseMesh.visible=true;horseMesh.position.set(1.5,0,0);lordMesh.position.set(0,0,0);lordMesh.scale.set(1,1,1);}
 }
-window.toggleHorse=function(){
-  game.playerOnHorse=!game.playerOnHorse;
-  horseMesh.position.set(0,0,0);
-  applyRideState();
-  document.getElementById('horseBtn').classList.toggle('on',game.playerOnHorse);
-  toast(game.playerOnHorse?'🐎 Вы сели на коня':'🚶 Вы слезли с коня');
-};
-window.toggleSword=function(){
-  game.swordDrawn=!game.swordDrawn;
-  swordMesh.visible=game.swordDrawn;
-  document.getElementById('swordBtn').classList.toggle('on',game.swordDrawn);
-  document.getElementById('strikeBtn').disabled=!game.swordDrawn;
-  toast(game.swordDrawn?'🗡️ Меч достанут!':'🗡️ Меч убран');
-};
+window.toggleHorse=function(){game.playerOnHorse=!game.playerOnHorse;applyRideState();document.getElementById('horseBtn').classList.toggle('on',game.playerOnHorse);toast(game.playerOnHorse?'🐎 Вы сели на коня':'🚶 Вы слезли с коня');};
+window.toggleSword=function(){game.swordDrawn=!game.swordDrawn;swordMesh.visible=game.swordDrawn;document.getElementById('swordBtn').classList.toggle('on',game.swordDrawn);document.getElementById('strikeBtn').disabled=!game.swordDrawn;toast(game.swordDrawn?'🗡️ Меч достанут!':'🗡️ Меч убран');};
 window.strike=function(){
   if(!game.swordDrawn){toast('Сначала достаньте меч 🗡️');return;}
-  // анимация взмаха
-  if(swordMesh) swordMesh.rotation.z=-1.4;
-  setTimeout(()=>{if(swordMesh)swordMesh.rotation.z=-0.4;},200);
-  // найти ближайшего врага
+  if(swordMesh)swordMesh.rotation.z=-1.4;setTimeout(()=>{if(swordMesh)swordMesh.rotation.z=-0.4;},200);
   let best=null,bd=6;
   enemies.forEach(e=>{if(e.hp<=0)return;const d=Math.hypot(e.x-playerPos.x,e.z-playerPos.z);if(d<bd){bd=d;best=e;}});
   if(best){
     best.hp-=40;
-    if(best.hp<=0){
-      scene.remove(best.mesh);
-      const idx=unitModels.indexOf(best);
-      addXP(20);game.gold+=30;
-      // если это разбойник лагеря — проверить захват
-      const camp=best.camp;
-      if(camp){const alive=camp.bandits.filter(b=>b.hp>0).length;if(alive===0&&!camp.captured){camp.captured=true;game.banditIncome+=camp.income;camp.mesh.children[0].material.color.setHex(0x4ade80);toast('🏕️ '+camp.name+' зачищен! +'+camp.income+'/с');}}
-    }
+    if(best.hp<=0){scene.remove(best.mesh);const idx=enemies.indexOf(best);if(idx>-1)enemies.splice(idx,1);addXP(20);game.gold+=30;const camp=best.camp;if(camp){const alive=camp.bandits.filter(b=>b.hp>0).length;if(alive===0&&!camp.captured){camp.captured=true;game.banditIncome+=camp.income;camp.mesh.children[0].material.color.setHex(0x4ade80);toast('🏕️ '+camp.name+' зачищен! +'+camp.income+'/с');}}}
     toast('⚔️ Удар! Враг ранен');
-  }else{
-    toast('💨 Мимо — врагов рядом нет');
-  }
+  }else{toast('💨 Мимо — врагов рядом нет');}
   updateVS();
 };
 
@@ -762,17 +703,99 @@ function resolveCollisions(pos,r){
 }
 function pushBox(pos,cx,cz,hw,hh,r){const dx=pos.x-cx,dz=pos.z-cz;const ox=(hw+r)-Math.abs(dx),oz=(hh+r)-Math.abs(dz);if(ox>0&&oz>0){if(ox<oz)pos.x=cx+Math.sign(dx)*(hw+r);else pos.z=cz+Math.sign(dz)*(hh+r);}}
 
+// === ДЕТАЛЬНЫЕ ЮНИТЫ ===
 function makeUnitMesh(type,color){
-  const g=new THREE.Group();const size=0.7;
-  const body=new THREE.Mesh(new THREE.BoxGeometry(size*0.8,size*1.2,size*0.5),new THREE.MeshStandardMaterial({color}));body.position.y=size*1.4;body.castShadow=true;g.add(body);
-  const head=new THREE.Mesh(new THREE.SphereGeometry(size*0.3,8,8),new THREE.MeshStandardMaterial({color:0xffdbac}));head.position.y=size*2.2;head.castShadow=true;g.add(head);
-  const helm=new THREE.Mesh(new THREE.SphereGeometry(size*0.35,8,8,0,Math.PI*2,0,Math.PI/2),new THREE.MeshStandardMaterial({color:0x808080,metalness:0.7}));helm.position.y=size*2.25;helm.castShadow=true;g.add(helm);
-  if(type==='horsemen'){const horse=new THREE.Mesh(new THREE.BoxGeometry(size*1.2,size*0.8,size*2),new THREE.MeshStandardMaterial({color:0x6b4423}));horse.position.y=size*0.6;horse.castShadow=true;g.add(horse);}
-  if(type==='swordsmen'){const shield=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.4,0.08,8),new THREE.MeshStandardMaterial({color:0x8b4513}));shield.rotation.x=Math.PI/2;shield.position.set(-0.5,1.4,0.3);g.add(shield);}
-  if(type==='spearmen'){const spear=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,2.4,6),new THREE.MeshStandardMaterial({color:0x6b4423}));spear.position.set(0.5,1.6,0);g.add(spear);}
-  if(type==='archers'){const bow=new THREE.Mesh(new THREE.TorusGeometry(0.4,0.04,6,12,Math.PI),new THREE.MeshStandardMaterial({color:0x4a2f1a}));bow.position.set(0.5,1.4,0.2);g.add(bow);}
+  const g=new THREE.Group();
+  const size=0.7;
+  const skin=new THREE.MeshStandardMaterial({color:0xffdbac});
+  const metal=new THREE.MeshStandardMaterial({color:0x808080,metalness:0.7});
+  const bootM=new THREE.MeshStandardMaterial({color:0x1a1208});
+  const gloveM=new THREE.MeshStandardMaterial({color:0x3a2818});
+  const mk=(w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;g.add(o);return o;};
+
+  if(type==='swordsmen'){
+    // Серый нагрудник
+    mk(size*0.8,size*1.2,size*0.5,0,size*1.4,0,new THREE.MeshStandardMaterial({color:0xc0c0c0}));
+    // Жёлтые штаны
+    mk(size*0.7,size*0.5,size*0.45,0,size*0.75,0,new THREE.MeshStandardMaterial({color:0xd4a017}));
+    // Чёрные сапоги
+    mk(0.22,0.25,0.28,-0.15,0.12,0,bootM);mk(0.22,0.25,0.28,0.15,0.12,0,bootM);
+    // Голова + шлем-каска
+    const head=new THREE.Mesh(new THREE.SphereGeometry(size*0.3,8,8),skin);head.position.y=size*2.2;head.castShadow=true;g.add(head);
+    const helm=new THREE.Mesh(new THREE.CylinderGeometry(size*0.32,size*0.35,size*0.3,8),metal);helm.position.y=size*2.35;helm.castShadow=true;g.add(helm);
+    // Большой круглый щит с жёлтым центром
+    const shield=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.45,0.1,16),new THREE.MeshStandardMaterial({color:0x8b4513}));shield.rotation.x=Math.PI/2;shield.position.set(-0.55,1.3,0.3);shield.castShadow=true;g.add(shield);
+    const shieldCenter=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.2,0.12,16),new THREE.MeshStandardMaterial({color:0xffd700}));shieldCenter.rotation.x=Math.PI/2;shieldCenter.position.set(-0.55,1.3,0.36);g.add(shieldCenter);
+    // Меч
+    const sword=new THREE.Mesh(new THREE.BoxGeometry(0.08,1.1,0.03),new THREE.MeshStandardMaterial({color:0xd8d8e0,metalness:0.9}));sword.position.set(0.55,1.4,0.3);sword.rotation.z=-0.3;sword.castShadow=true;g.add(sword);
+    // Руки
+    mk(0.2,0.7,0.2,-0.5,1.4,0,new THREE.MeshStandardMaterial({color:0xc0c0c0}));
+    mk(0.2,0.7,0.2,0.5,1.4,0,new THREE.MeshStandardMaterial({color:0xc0c0c0}));
+  }
+  else if(type==='spearmen'){
+    // Зелёная туника
+    mk(size*0.8,size*1.2,size*0.5,0,size*1.4,0,new THREE.MeshStandardMaterial({color:0x2e7d32}));
+    // Коричневые штаны
+    mk(size*0.7,size*0.5,size*0.45,0,size*0.75,0,new THREE.MeshStandardMaterial({color:0x5c4033}));
+    // Сапоги
+    mk(0.22,0.25,0.28,-0.15,0.12,0,bootM);mk(0.22,0.25,0.28,0.15,0.12,0,bootM);
+    // Голова + конический шлем
+    const head=new THREE.Mesh(new THREE.SphereGeometry(size*0.3,8,8),skin);head.position.y=size*2.2;head.castShadow=true;g.add(head);
+    const helm=new THREE.Mesh(new THREE.ConeGeometry(size*0.3,size*0.35,8),metal);helm.position.y=size*2.4;helm.castShadow=true;g.add(helm);
+    // Деревянный щит с зелёным центром
+    const shield=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.4,0.1,16),new THREE.MeshStandardMaterial({color:0x6b4423}));shield.rotation.x=Math.PI/2;shield.position.set(-0.55,1.3,0.3);shield.castShadow=true;g.add(shield);
+    const shieldCenter=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.18,0.12,16),new THREE.MeshStandardMaterial({color:0x2e7d32}));shieldCenter.rotation.x=Math.PI/2;shieldCenter.position.set(-0.55,1.3,0.36);g.add(shieldCenter);
+    // Копьё (длинное, вертикально)
+    const spear=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,2.8,6),new THREE.MeshStandardMaterial({color:0x6b4423}));spear.position.set(0.5,1.8,0.2);spear.castShadow=true;g.add(spear);
+    const spearTip=new THREE.Mesh(new THREE.ConeGeometry(0.1,0.3,6),new THREE.MeshStandardMaterial({color:0xc0c0c0,metalness:0.8}));spearTip.position.set(0.5,3.2,0.2);g.add(spearTip);
+    // Руки
+    mk(0.2,0.7,0.2,-0.5,1.4,0,new THREE.MeshStandardMaterial({color:0x2e7d32}));
+    mk(0.2,0.7,0.2,0.5,1.4,0,new THREE.MeshStandardMaterial({color:0x2e7d32}));
+    // Перчатки
+    mk(0.22,0.18,0.22,-0.5,0.95,0,gloveM);mk(0.22,0.18,0.22,0.5,0.95,0,gloveM);
+  }
+  else if(type==='archers'){
+    // Зелёная одежда
+    mk(size*0.8,size*1.2,size*0.5,0,size*1.4,0,new THREE.MeshStandardMaterial({color:0x556b2f}));
+    // Штаны
+    mk(size*0.7,size*0.5,size*0.45,0,size*0.75,0,new THREE.MeshStandardMaterial({color:0x4a3728}));
+    // Сапоги
+    mk(0.22,0.25,0.28,-0.15,0.12,0,bootM);mk(0.22,0.25,0.28,0.15,0.12,0,bootM);
+    // Голова + шлем
+    const head=new THREE.Mesh(new THREE.SphereGeometry(size*0.3,8,8),skin);head.position.y=size*2.2;head.castShadow=true;g.add(head);
+    const helm=new THREE.Mesh(new THREE.SphereGeometry(size*0.32,8,8,0,Math.PI*2,0,Math.PI/2),metal);helm.position.y=size*2.25;helm.castShadow=true;g.add(helm);
+    // Колчан за спиной
+    const quiver=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.18,0.9,8),new THREE.MeshStandardMaterial({color:0x6b4423}));quiver.position.set(0,1.6,-0.35);quiver.rotation.x=0.2;quiver.castShadow=true;g.add(quiver);
+    // Стрелы в колчане
+    for(let i=0;i<3;i++){const arrow=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.7,4),new THREE.MeshStandardMaterial({color:0x8b6914}));arrow.position.set(-0.08+i*0.08,2.0,-0.35);g.add(arrow);}
+    // Лук в руке
+    const bow=new THREE.Mesh(new THREE.TorusGeometry(0.4,0.04,6,12,Math.PI),new THREE.MeshStandardMaterial({color:0x4a2f1a}));bow.position.set(0.55,1.4,0.3);bow.rotation.y=Math.PI/2;g.add(bow);
+    // Руки
+    mk(0.2,0.7,0.2,-0.5,1.4,0,new THREE.MeshStandardMaterial({color:0x556b2f}));
+    mk(0.2,0.7,0.2,0.5,1.4,0,new THREE.MeshStandardMaterial({color:0x556b2f}));
+  }
+  else if(type==='horsemen'){
+    // Конь (упрощённый)
+    const horseMat=new THREE.MeshStandardMaterial({color:0xf5f5f5});
+    const hbody=new THREE.Mesh(new THREE.BoxGeometry(0.8,0.7,1.8),horseMat);hbody.position.y=0.9;hbody.castShadow=true;g.add(hbody);
+    const hneck=new THREE.Mesh(new THREE.BoxGeometry(0.4,0.8,0.5),horseMat);hneck.position.set(0,1.5,0.7);hneck.rotation.x=0.4;hneck.castShadow=true;g.add(hneck);
+    const hhead=new THREE.Mesh(new THREE.BoxGeometry(0.35,0.35,0.8),horseMat);hhead.position.set(0,1.9,1.1);hhead.castShadow=true;g.add(hhead);
+    const hlegMat=new THREE.MeshStandardMaterial({color:0xe8e8e8});
+    [[-0.3,-0.6],[0.3,-0.6],[-0.3,0.6],[0.3,0.6]].forEach(p=>{const hl=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.9,0.2),hlegMat);hl.position.set(p[0],0.45,p[1]);hl.castShadow=true;g.add(hl);});
+    // Всадник (серебристый доспех)
+    const riderBody=new THREE.Mesh(new THREE.BoxGeometry(size*0.7,size*1,size*0.45),new THREE.MeshStandardMaterial({color:0xc0c0c0,metalness:0.5}));riderBody.position.y=1.8;riderBody.castShadow=true;g.add(riderBody);
+    const riderHead=new THREE.Mesh(new THREE.SphereGeometry(size*0.28,8,8),skin);riderHead.position.y=2.4;riderHead.castShadow=true;g.add(riderHead);
+    const riderHelm=new THREE.Mesh(new THREE.SphereGeometry(size*0.3,8,8,0,Math.PI*2,0,Math.PI/2),metal);riderHelm.position.y=2.45;riderHelm.castShadow=true;g.add(riderHelm);
+    // Щит с цветным центром
+    const shield=new THREE.Mesh(new THREE.CylinderGeometry(0.35,0.35,0.08,16),new THREE.MeshStandardMaterial({color:0x8b4513}));shield.rotation.x=Math.PI/2;shield.position.set(-0.5,1.7,0.25);shield.castShadow=true;g.add(shield);
+    const shieldCenter=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.15,0.1,16),new THREE.MeshStandardMaterial({color:color}));shieldCenter.rotation.x=Math.PI/2;shieldCenter.position.set(-0.5,1.7,0.3);g.add(shieldCenter);
+    // Копьё наперевес
+    const lance=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,2.2,6),new THREE.MeshStandardMaterial({color:0x6b4423}));lance.position.set(0.5,1.8,0.5);lance.rotation.x=-0.5;lance.rotation.z=0.3;lance.castShadow=true;g.add(lance);
+    const lanceTip=new THREE.Mesh(new THREE.ConeGeometry(0.08,0.25,6),new THREE.MeshStandardMaterial({color:0xc0c0c0,metalness:0.8}));lanceTip.position.set(0.85,2.7,1.1);lanceTip.rotation.x=-0.5;lanceTip.rotation.z=0.3;g.add(lanceTip);
+  }
   return g;
 }
+
 function spawnUnitModels(type,count){
   for(let i=0;i<count;i++){
     const r=game.recruit.find(x=>x.id===type);
@@ -814,13 +837,8 @@ function checkCampCapture(dt){
     const alive=c.bandits.filter(b=>b.hp>0);
     let nearby=0;followers.forEach(u=>{if(Math.hypot(u.mesh.position.x-c.x,u.mesh.position.z-c.z)<20)nearby++;});
     if(nearby>0&&alive.length>0){
-      // бой: юниты постепенно убивают разбойников
       c.bandits.forEach(b=>{if(b.hp>0&&Math.hypot(b.x-c.x,b.z-c.z)<25){b.hp-=nearby*8*dt;if(b.hp<=0){scene.remove(b.mesh);}}});
-      if(c.bandits.filter(b=>b.hp>0).length===0){
-        c.captured=true;game.banditIncome+=c.income;addXP(100);
-        c.mesh.children[0].material.color.setHex(0x4ade80);
-        toast('🏕️ '+c.name+' захвачен! +'+c.income+'/с');
-      }
+      if(c.bandits.filter(b=>b.hp>0).length===0){c.captured=true;game.banditIncome+=c.income;addXP(100);c.mesh.children[0].material.color.setHex(0x4ade80);toast('🏕️ '+c.name+' захвачен! +'+c.income+'/с');}
       capturing=c;
     }
   });
@@ -829,7 +847,6 @@ function checkCampCapture(dt){
   else bar.classList.remove('show');
 }
 
-// === ДИАЛОГИ ЮНИТОВ ===
 const funnyLines=['Левая нога... какая именно левая?','Они все длинные, когда ничего не происходит','Я не спал 3 дня','Щит тяжелее, чем жизнь','Куда мы идём?','Хочу домой','Это нормально?','Кто тут командир?','Солнце жжёт','А где враги?','Я забыл меч дома','Следую, но не понимаю','Холодно!','Когда обед?'];
 function showSpeech(u){
   if(u.speech)return;
@@ -843,10 +860,7 @@ function showSpeech(u){
   const sp=new THREE.Sprite(mat);sp.scale.set(8,2.5,1);sp.position.set(0,3.5,0);u.mesh.add(sp);u.speech=sp;
   setTimeout(()=>{if(u.mesh&&u.speech){u.mesh.remove(u.speech);u.speech=null;}},3500);
 }
-setInterval(()=>{
-  const followers=unitModels.filter(u=>u.state==='follow'&&u.mesh);
-  if(followers.length&&Math.random()<0.6){showSpeech(followers[Math.floor(Math.random()*followers.length)]);}
-},5000);
+setInterval(()=>{const followers=unitModels.filter(u=>u.state==='follow'&&u.mesh);if(followers.length&&Math.random()<0.6){showSpeech(followers[Math.floor(Math.random()*followers.length)]);}},5000);
 
 function updatePlayer(dt){
   if(chatFocused)return;
@@ -863,10 +877,8 @@ function updatePlayer(dt){
     playerAngle=Math.atan2(mx*c-mz*s,mx*s+mz*c);
     playerPos.x=Math.max(-MAP/2+50,Math.min(MAP/2-50,playerPos.x));
     playerPos.z=Math.max(-MAP/2+50,Math.min(MAP/2-50,playerPos.z));
-    // анимация ходьбы/бега
     const t=performance.now()*0.01;
-    if(playerGroup){playerGroup.position.x=playerPos.x;playerGroup.position.z=playerPos.z;playerGroup.rotation.y=playerAngle;}
-    if(game.playerOnHorse&&horseMesh){horseMesh.position.y=Math.abs(Math.sin(t))*0.15;}
+    if(game.playerOnHorse&&horseMesh){const bob=Math.abs(Math.sin(t*2))*0.12;horseMesh.position.y=bob;if(tailGroup)tailGroup.rotation.x=Math.sin(t*2)*0.15;}
     if(!game.playerOnHorse&&lordMesh){lordMesh.position.y=Math.abs(Math.sin(t))*0.1;}
   }
   const p={x:playerPos.x,z:playerPos.z};resolveCollisions(p,1);playerPos.x=p.x;playerPos.z=p.z;
@@ -874,7 +886,6 @@ function updatePlayer(dt){
 }
 
 function updateGateAnim(dt){gateDoors.forEach(d=>{const target=game.gateOpen?d.openX:d.homeX;d.mesh.position.x+=(target-d.mesh.position.x)*Math.min(1,dt*4);});}
-
 function updateCam(){camera.position.set(playerPos.x+orbit.dist*Math.sin(orbit.phi)*Math.sin(orbit.theta),3+orbit.dist*Math.cos(orbit.phi),playerPos.z+orbit.dist*Math.sin(orbit.phi)*Math.cos(orbit.theta));camera.lookAt(playerPos.x,2,playerPos.z);}
 
 function setupJoystick(){const w=document.getElementById('joyWrap'),k=document.getElementById('joyKnob');let a=false,sx,sy;w.addEventListener('touchstart',e=>{a=true;const r=w.getBoundingClientRect();sx=r.left+r.width/2;sy=r.top+r.height/2;});w.addEventListener('touchmove',e=>{if(!a)return;const t=e.touches[0];let dx=t.clientX-sx,dy=t.clientY-sy;const d=Math.hypot(dx,dy),m=40;if(d>m){dx=dx/d*m;dy=dy/d*m;}k.style.transform=`translate(calc(-50% + ${dx}px),calc(-50% + ${dy}px))`;joyVec.x=dx/m;joyVec.y=dy/m;},{passive:true});w.addEventListener('touchend',()=>{a=false;k.style.transform='translate(-50%,-50%)';joyVec.x=0;joyVec.y=0;});}
@@ -890,22 +901,14 @@ function updateHUD(){
 function toast(m){const e=document.createElement('div');e.textContent=m;e.style.cssText='position:fixed;top:80px;left:50%;transform:translateX(-50%);background:rgba(20,18,28,.95);border:2px solid #ffd700;color:#ffd700;padding:12px 22px;border-radius:10px;z-index:60;font-size:14px;font-family:Georgia,serif';document.body.appendChild(e);setTimeout(()=>e.remove(),2500);}
 function addXP(amount){game.playerXP+=amount;while(game.playerXP>=game.xpToNext){game.playerXP-=game.xpToNext;game.playerLevel++;game.xpToNext=Math.floor(game.xpToNext*1.5);game.buildings[0].maxHp+=200;game.buildings[0].hp=game.buildings[0].maxHp;game.cap+=50;toast('⭐ УРОВЕНЬ '+game.playerLevel+'!');}}
 
-// === ДЕНЬ / НОЧЬ ===
 const DAY_SKY=new THREE.Color(0x87ceeb),NIGHT_SKY=new THREE.Color(0x0a0a1e),DUSK_SKY=new THREE.Color(0x6a5f8a);
 function updateDayNight(dt){
-  game.timeOfDay=(game.timeOfDay+dt/90)%1; // цикл 90 сек
-  const t=game.timeOfDay;
-  // 0..0.5 день, 0.5..1 ночь (с рассветом/закатом)
+  game.timeOfDay=(game.timeOfDay+dt/90)%1;const t=game.timeOfDay;
   let sun,amb,sky,starOp;
-  if(t<0.25){ // утро->день
-    const k=t/0.25;sun=0.3+k*0.7;amb=0.4+k*0.4;sky=DUSK_SKY.clone().lerp(DAY_SKY,k);starOp=0;
-  }else if(t<0.5){ // день->вечер
-    const k=(t-0.25)/0.25;sun=1-k*0.7;amb=0.8-k*0.4;sky=DAY_SKY.clone().lerp(DUSK_SKY,k);starOp=0;
-  }else if(t<0.75){ // вечер->ночь
-    const k=(t-0.5)/0.25;sun=0.3-k*0.25;amb=0.4-k*0.25;sky=DUSK_SKY.clone().lerp(NIGHT_SKY,k);starOp=k;
-  }else{ // ночь->утро
-    const k=(t-0.75)/0.25;sun=0.05+k*0.25;amb=0.15+k*0.25;sky=NIGHT_SKY.clone().lerp(DUSK_SKY,k);starOp=1-k;
-  }
+  if(t<0.25){const k=t/0.25;sun=0.3+k*0.7;amb=0.4+k*0.4;sky=DUSK_SKY.clone().lerp(DAY_SKY,k);starOp=0;}
+  else if(t<0.5){const k=(t-0.25)/0.25;sun=1-k*0.7;amb=0.8-k*0.4;sky=DAY_SKY.clone().lerp(DUSK_SKY,k);starOp=0;}
+  else if(t<0.75){const k=(t-0.5)/0.25;sun=0.3-k*0.25;amb=0.4-k*0.25;sky=DUSK_SKY.clone().lerp(NIGHT_SKY,k);starOp=k;}
+  else{const k=(t-0.75)/0.25;sun=0.05+k*0.25;amb=0.15+k*0.25;sky=NIGHT_SKY.clone().lerp(DUSK_SKY,k);starOp=1-k;}
   sunLight.intensity=sun;ambientLight.intensity=amb;
   scene.background=sky;scene.fog.color=sky;
   if(starField)starField.material.opacity=starOp*0.9;
@@ -948,7 +951,6 @@ document.addEventListener('click',e=>{
 function showBuildWarning(msg){const w=document.getElementById('buildWarning');w.textContent=msg;w.classList.add('show');setTimeout(()=>w.classList.remove('show'),2000);}
 
 setInterval(()=>{if(game.income>0){game.gold+=game.income;updateHUD();}},1000);
-
 document.getElementById('horseBtn').classList.add('on');
 
 let lastT=performance.now();
