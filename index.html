@@ -545,15 +545,12 @@ function buildGate(){const wood=new THREE.MeshStandardMaterial({color:0x5a3a1a,r
 function buildSnow(){const N=800,pos=new Float32Array(N*3);for(let i=0;i<N;i++){pos[i*3]=(Math.random()-0.5)*200;pos[i*3+1]=Math.random()*80+10;pos[i*3+2]=(Math.random()-0.5)*200;}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));snow=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:0.8,transparent:true,opacity:0.85}));scene.add(snow);}
 function buildStarField(){const N=600,pos=new Float32Array(N*3);for(let i=0;i<N;i++){const a=Math.random()*Math.PI*2,b=Math.random()*Math.PI;const r=800;pos[i*3]=Math.sin(b)*Math.cos(a)*r;pos[i*3+1]=Math.abs(Math.cos(b))*r;pos[i*3+2]=Math.sin(b)*Math.sin(a)*r;}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));starField=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:2,transparent:true,opacity:0}));scene.add(starField);}
 
-// === ОБЪЁМНЫЕ ЗАСНЕЖЕННЫЕ ДЕРЕВЬЯ (ШАГ 4) ===
 function buildTrees(){
-  // Создаём рощи (группы деревьев)
-  const groves=25; // количество рощ
+  const groves=25;
   for(let g=0;g<groves;g++){
     const gx=(Math.random()-0.5)*2500;
     const gz=(Math.random()-0.5)*2500;
-    if(Math.abs(gx)<120&&Math.abs(gz)<120)continue; // не рядом с замком
-    // В каждой роще 3-8 деревьев
+    if(Math.abs(gx)<120&&Math.abs(gz)<120)continue;
     const count=3+Math.floor(Math.random()*6);
     for(let i=0;i<count;i++){
       const x=gx+(Math.random()-0.5)*30;
@@ -565,58 +562,90 @@ function buildTrees(){
 }
 function makeSnowTree(x,z){
   const g=new THREE.Group();
-  const h=6+Math.random()*5; // высота 6-11
+  const h=6+Math.random()*5;
   const trunkR=0.3+Math.random()*0.2;
-  // Ствол (тёмно-коричневый)
-  const trunk=new THREE.Mesh(
-    new THREE.CylinderGeometry(trunkR*0.7,trunkR,h*0.5,8),
-    new THREE.MeshStandardMaterial({color:0x3a2818,roughness:0.95})
-  );
+  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(trunkR*0.7,trunkR,h*0.5,8),new THREE.MeshStandardMaterial({color:0x3a2818,roughness:0.95}));
   trunk.position.y=h*0.25;trunk.castShadow=true;g.add(trunk);
-  
-  // Ветки-ярусы (конусы, как на скрине)
-  const layers=3+Math.floor(Math.random()*2); // 3-4 яруса
+  const layers=3+Math.floor(Math.random()*2);
   const baseR=2+Math.random()*0.8;
   for(let i=0;i<layers;i++){
-    const t=i/layers; // 0..1 снизу вверх
+    const t=i/layers;
     const y=h*0.45+i*(h*0.55/layers);
-    const r=baseR*(1-t*0.7); // уменьшается к верху
+    const r=baseR*(1-t*0.7);
     const layerH=h*0.25;
-    
-    // Ветка (тёмно-зелёная/коричневая)
-    const branch=new THREE.Mesh(
-      new THREE.ConeGeometry(r,layerH,8),
-      new THREE.MeshStandardMaterial({color:0x2a3a1a,roughness:0.9})
-    );
+    const branch=new THREE.Mesh(new THREE.ConeGeometry(r,layerH,8),new THREE.MeshStandardMaterial({color:0x2a3a1a,roughness:0.9}));
     branch.position.y=y;branch.castShadow=true;g.add(branch);
-    
-    // Снег на ветке (белый конус чуть больше)
-    const snow=new THREE.Mesh(
-      new THREE.ConeGeometry(r*1.05,layerH*0.4,8),
-      new THREE.MeshStandardMaterial({color:0xf5f8ff,roughness:0.85})
-    );
+    const snow=new THREE.Mesh(new THREE.ConeGeometry(r*1.05,layerH*0.4,8),new THREE.MeshStandardMaterial({color:0xf5f8ff,roughness:0.85}));
     snow.position.y=y+layerH*0.3;snow.castShadow=true;g.add(snow);
   }
-  
-  // Снежная шапка на верхушке
-  const topSnow=new THREE.Mesh(
-    new THREE.SphereGeometry(baseR*0.3,8,6),
-    new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.9})
-  );
+  const topSnow=new THREE.Mesh(new THREE.SphereGeometry(baseR*0.3,8,6),new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.9}));
   topSnow.position.y=h*0.95;g.add(topSnow);
-  
-  g.position.set(x,0,z);
-  scene.add(g);
-  // Коллизия
+  g.position.set(x,0,z);scene.add(g);
   obstacles.push({type:'circle',x,z,r:baseR*0.6});
 }
 
-function buildMountains(){for(let i=0;i<24;i++){const a=(i/24)*Math.PI*2;const d=700+Math.random()*400;makeSnowMountain(Math.cos(a)*d,Math.sin(a)*d,40+Math.random()*60);}}
+// === ДЕТАЛЬНЫЕ ГОРЫ (ШАГ 5) ===
+function buildMountains(){
+  // Горные хребты (группы пиков)
+  const ranges=18;
+  for(let r=0;r<ranges;r++){
+    const angle=(r/ranges)*Math.PI*2+(Math.random()-0.5)*0.3;
+    const dist=900+Math.random()*600;
+    const cx=Math.cos(angle)*dist;
+    const cz=Math.sin(angle)*dist;
+    // В каждом хребте 2-5 пиков
+    const peaks=2+Math.floor(Math.random()*4);
+    for(let p=0;p<peaks;p++){
+      const ox=(Math.random()-0.5)*120;
+      const oz=(Math.random()-0.5)*120;
+      const h=30+Math.random()*70; // высота 30-100
+      makeSnowMountain(cx+ox,cz+oz,h);
+    }
+  }
+}
 function makeSnowMountain(x,z,h){
   const g=new THREE.Group();
-  const rock=new THREE.Mesh(new THREE.ConeGeometry(h*0.7,h,7),new THREE.MeshStandardMaterial({color:0x8a8290,roughness:0.95,flatShading:true}));rock.position.y=h/2;rock.castShadow=true;g.add(rock);
-  const snow=new THREE.Mesh(new THREE.ConeGeometry(h*0.35,h*0.4,7),new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.9,flatShading:true}));snow.position.y=h*0.8;g.add(snow);
-  g.position.set(x,0,z);scene.add(g);obstacles.push({type:'circle',x,z,r:h*0.6});
+  const baseR=h*0.9;
+  
+  // Основной склон (серый камень)
+  const rockMat=new THREE.MeshStandardMaterial({color:0x7a7580,roughness:0.95,flatShading:true});
+  const rock=new THREE.Mesh(new THREE.ConeGeometry(baseR,h,8),rockMat);
+  rock.position.y=h/2;rock.castShadow=true;rock.receiveShadow=true;g.add(rock);
+  
+  // Средний склон (чуть темнее, для объёма)
+  const midR=baseR*0.75;
+  const midH=h*0.7;
+  const midRock=new THREE.Mesh(new THREE.ConeGeometry(midR,midH,8),new THREE.MeshStandardMaterial({color:0x6a6570,roughness:0.95,flatShading:true}));
+  midRock.position.y=midH/2;midRock.castShadow=true;g.add(midRock);
+  
+  // Снежная шапка (белый конус сверху)
+  const snowR=baseR*0.35;
+  const snowH=h*0.35;
+  const snow=new THREE.Mesh(new THREE.ConeGeometry(snowR,snowH,8),new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.85,flatShading:true}));
+  snow.position.y=h-snowH/2;g.add(snow);
+  
+  // Дополнительная снежная полоса ниже шапки
+  const snowBand=new THREE.Mesh(new THREE.ConeGeometry(baseR*0.5,h*0.15,8),new THREE.MeshStandardMaterial({color:0xf0f0f5,roughness:0.9}));
+  snowBand.position.y=h*0.6;g.add(snowBand);
+  
+  // Случайные камни у подножия
+  for(let i=0;i<3;i++){
+    const a=Math.random()*Math.PI*2;
+    const d=baseR*0.5+Math.random()*baseR*0.3;
+    const stone=new THREE.Mesh(
+      new THREE.DodecahedronGeometry(1+Math.random()*2,0),
+      new THREE.MeshStandardMaterial({color:0x5a5560,roughness:0.95,flatShading:true})
+    );
+    stone.position.set(Math.cos(a)*d,0.5+Math.random(),Math.sin(a)*d);
+    stone.rotation.set(Math.random(),Math.random(),Math.random());
+    stone.castShadow=true;
+    g.add(stone);
+  }
+  
+  g.position.set(x,0,z);
+  scene.add(g);
+  // Коллизия — большая, чтобы нельзя было пройти сквозь гору
+  obstacles.push({type:'circle',x,z,r:baseR*0.8});
 }
 
 function createBots(){
