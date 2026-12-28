@@ -38,7 +38,7 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:Georgia,serif;backg
 input[type="text"]{width:280px;max-width:90%;padding:12px;font-size:18px;background:rgba(0,0,0,.3);border:2px solid #ffd700;color:#fff;border-radius:8px;text-align:center;margin:15px 0;font-family:Georgia,serif;text-transform:uppercase;letter-spacing:3px;outline:none}
 input[type="text"]:focus{border-color:#4ade80}
 .room-code{font-size:42px;color:#4ade80;font-weight:bold;letter-spacing:6px;background:rgba(0,0,0,.4);padding:15px 30px;border-radius:12px;margin:15px 0;font-family:monospace;border:2px solid #4ade80}
-.players-list{background:rgba(0,0,0,.3);border-radius:10px;padding:15px;margin:15px 0;min-height:100px;max-height:200px;overflow-y:auto;width:280px;max-width:90%}
+.players-list{background:rgba(0,0,0,.3);border-radius:10px;padding:15px;margin:15px 0;min-height:100 =0;max-height:200px;overflow-y:auto;width:280px;max-width:90%}
 .player-item{padding:8px 12px;margin:5px 0;background:rgba(255,255,255,.1);border-radius:6px;font-size:14px;display:flex;align-items:center;gap:8px}
 .player-item.me{background:rgba(74,222,128,.2);border:1px solid #4ade80}
 .player-item .icon{font-size:18px}
@@ -437,16 +437,17 @@ function createBotKingdoms(){
 }
 function makeEnemyUnit(type,color,x,z,factionName){
   const mesh=makeUnitMesh(type,color);mesh.position.set(x,0,z);scene.add(mesh);
-  // Добавляем HP бар
-  const hpBar=createHPBar();
-  mesh.add(hpBar);
-  return {mesh,type,color,x,z,hp:100,maxHp:100,dmg:20,speed:3,state:'guard',target:null,attackCd:0,faction:'enemy',factionName:factionName||'enemy',walkPhase:Math.random()*Math.PI*2,hpBar:hpBar,attackAnim:0,lastAttackTime:0};
+  const hpBar=createHPBar();mesh.add(hpBar);
+  return {mesh,type,color,x,z,hp:100,maxHp:100,dmg:20,speed:3,state:'guard',target:null,attackCd:0,faction:'enemy',factionName:factionName||'enemy',walkPhase:Math.random()*Math.PI*2,hpBar:hpBar,attackAnim:0,lastAttackTime:0,knockback:{x:0,z:0}};
 }
 
 const MAP=100000;
 const BUILDING_TYPES={gold_mine:{name:'GOLD MINE',icon:'⛏️',cost:500,income:3.2,desc:'Выкапывает 3.20 золота/с'},barracks:{name:'BARRACKS',icon:'🏠',cost:800,room:60,desc:'Дома 60 пехотинцев'},archery_range:{name:'ARCHERY RANGE',icon:'🎯',cost:1200,room:38,desc:'Дома 38 лучников'},stable:{name:'STABLE',icon:'🐴',cost:1500,room:25,desc:'Дома для 25 всадников'}};
 const game={gold:5000,income:0,cap:5000,units:{swordsmen:0,spearmen:0,archers:0,horsemen:0},withMe:{swordsmen:0,spearmen:0,archers:0,horsemen:0},gateOpen:false,buildings:[{id:'castle',type:'castle',name:'CASTLE',icon:'🏰',stars:1,max:false,cost:2000,desc:'Земля 450 × 450',x:0,z:0,hp:1000,maxHp:1000},{id:'walls',type:'walls',name:'WALLS',icon:'🧱',stars:1,max:false,cost:1500,desc:'Королевские стены',x:0,z:0,hp:500,maxHp:500}],placedBuildings:[],recruit:[{id:'swordsmen',name:'SWORDSMEN',icon:'⚔️',cost:173,time:8,hp:100,dmg:20,speed:3,color:0xffd700},{id:'spearmen',name:'SPEARMEN',icon:'🗡️',cost:90,time:10,hp:80,dmg:15,speed:2.5,color:0x2e7d32},{id:'archers',name:'ARCHERS',icon:'🏹',cost:304,time:12,hp:60,dmg:25,speed:2.5,color:0x556b2f},{id:'horsemen',name:'HORSEMEN',icon:'🐎',cost:420,time:15,hp:150,dmg:30,speed:5,color:0xc0c0c0}],formation:'line',order:'follow',playerLevel:1,playerXP:0,xpToNext:100,banditIncome:0,playerOnHorse:true,swordDrawn:false,timeOfDay:0.35};
 const bots=[],banditCamps=[],enemies=[],markers=[];
+const particles=[]; // система частиц
+let audioCtx=null; // звук
+
 function totalUnits(){return Object.values(game.units).reduce((a,b)=>a+b,0);}
 function totalWithMe(){return Object.values(game.withMe).reduce((a,b)=>a+b,0);}
 function fmt(n){return n.toLocaleString('ru-RU');}
@@ -454,6 +455,99 @@ function starsStr(n){return '◆'.repeat(n)+'◇'.repeat(5-n);}
 function calcIncome(){let inc=0;game.placedBuildings.forEach(b=>{if(b.type==='gold_mine')inc+=BUILDING_TYPES.gold_mine.income*b.stars;});return inc;}
 function calcRoom(){let room=0;game.placedBuildings.forEach(b=>{if(b.type==='barracks')room+=BUILDING_TYPES.barracks.room*b.stars;if(b.type==='archery_range')room+=BUILDING_TYPES.archery_range.room*b.stars;if(b.type==='stable')room+=BUILDING_TYPES.stable.room*b.stars;});return room;}
 function getCastleBonus(){const b=game.buildings[0];return{hp:1000+(b.stars-1)*500,income:(b.stars-1)*2,cap:5000+(b.stars-1)*500};}
+
+// === ЗВУК УДАРА (Web Audio API) ===
+function playHitSound(){
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
+    osc.connect(gain);gain.connect(audioCtx.destination);
+    osc.frequency.setValueAtTime(200,audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(80,audioCtx.currentTime+0.1);
+    gain.gain.setValueAtTime(0.3,audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01,audioCtx.currentTime+0.15);
+    osc.start(audioCtx.currentTime);
+    osc.stop(audioCtx.currentTime+0.15);
+  }catch(e){}
+}
+
+function playSwordSound(){
+  try{
+    if(!audioCtx)audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+    const osc=audioCtx.createOscillator();
+    const gain=audioCtx.createGain();
+    osc.connect(gain);gain.connect(audioCtx.destination);
+    osc.type='sawtooth';
+    osc.frequency.setValueAtTime(800,audioCtx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(200,audioCtx.currentTime+0.08);
+    gain.gain.setValueAtTime(0.15,audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.01,audioCtx.currentTime+0.1);
+    osc.start(audioCtx.currentTime);
+    osc.stop(audioCtx.currentTime+0.1);
+  }catch(e){}
+}
+
+// === СИСТЕМА ЧАСТИЦ ===
+function spawnParticles(x,y,z,color,count,speed=2){
+  for(let i=0;i<count;i++){
+    const geo=new THREE.SphereGeometry(0.08+Math.random()*0.08,4,4);
+    const mat=new THREE.MeshBasicMaterial({color:color});
+    const mesh=new THREE.Mesh(geo,mat);
+    mesh.position.set(x,y,z);
+    scene.add(mesh);
+    particles.push({
+      mesh:mesh,
+      vx:(Math.random()-0.5)*speed,
+      vy:Math.random()*speed*1.5,
+      vz:(Math.random()-0.5)*speed,
+      life:1.0,
+      decay:0.02+Math.random()*0.03
+    });
+  }
+}
+
+function updateParticles(dt){
+  for(let i=particles.length-1;i>=0;i--){
+    const p=particles[i];
+    p.mesh.position.x+=p.vx*dt*5;
+    p.mesh.position.y+=p.vy*dt*5;
+    p.mesh.position.z+=p.vz*dt*5;
+    p.vy-=9.8*dt*0.5; // гравитация
+    p.life-=p.decay;
+    p.mesh.material.opacity=p.life;
+    p.mesh.material.transparent=true;
+    p.mesh.scale.setScalar(p.life);
+    if(p.life<=0){
+      scene.remove(p.mesh);
+      p.mesh.geometry.dispose();
+      p.mesh.material.dispose();
+      particles.splice(i,1);
+    }
+  }
+}
+
+// === HP БАР ===
+function createHPBar(){
+  const group=new THREE.Group();
+  const bg=new THREE.Mesh(new THREE.PlaneGeometry(1.2,0.15),new THREE.MeshBasicMaterial({color:0x000000}));
+  bg.position.y=3.2;group.add(bg);
+  const fill=new THREE.Mesh(new THREE.PlaneGeometry(1.18,0.13),new THREE.MeshBasicMaterial({color:0x4ade80}));
+  fill.position.y=3.2;fill.position.z=0.01;group.add(fill);
+  group.userData.fill=fill;group.userData.bg=bg;
+  return group;
+}
+
+function updateHPBar(unit){
+  if(!unit.hpBar)return;
+  const hpPercent=Math.max(0,unit.hp/unit.maxHp);
+  const fill=unit.hpBar.userData.fill;
+  fill.scale.x=hpPercent;
+  fill.position.x=-(1-hpPercent)*0.59;
+  if(hpPercent<0.3)fill.material.color.setHex(0xdc2626);
+  else if(hpPercent<0.6)fill.material.color.setHex(0xfbbf24);
+  else fill.material.color.setHex(0x4ade80);
+}
 
 let curTab='REALM';
 window.openKingdom=function(tab){document.getElementById('kingdomMenu').classList.add('show');switchTab(tab||'REALM');};
@@ -561,34 +655,6 @@ let torchLights=[];
 let cameraAutoFollow=true;
 let strikeAnim=0;
 let castleBasePos={x:0,z:0};
-
-// === HP БАР ===
-function createHPBar(){
-  const group=new THREE.Group();
-  // Фон (чёрный)
-  const bg=new THREE.Mesh(new THREE.PlaneGeometry(1.2,0.15),new THREE.MeshBasicMaterial({color:0x000000}));
-  bg.position.y=3.2;
-  group.add(bg);
-  // Заполнение (зелёное)
-  const fill=new THREE.Mesh(new THREE.PlaneGeometry(1.18,0.13),new THREE.MeshBasicMaterial({color:0x4ade80}));
-  fill.position.y=3.2;fill.position.z=0.01;
-  group.add(fill);
-  group.userData.fill=fill;
-  group.userData.bg=bg;
-  return group;
-}
-
-function updateHPBar(unit){
-  if(!unit.hpBar)return;
-  const hpPercent=Math.max(0,unit.hp/unit.maxHp);
-  const fill=unit.hpBar.userData.fill;
-  fill.scale.x=hpPercent;
-  fill.position.x=-(1-hpPercent)*0.59;
-  // Меняем цвет при низком HP
-  if(hpPercent<0.3)fill.material.color.setHex(0xdc2626);
-  else if(hpPercent<0.6)fill.material.color.setHex(0xfbbf24);
-  else fill.material.color.setHex(0x4ade80);
-}
 
 function init3D(){
   const canvas=document.getElementById('gameCanvas');
@@ -752,7 +818,8 @@ function createBanditCamps(){
       const a=(b/strength)*Math.PI*2;const r=5+Math.random()*3;const bx=Math.cos(a)*r,bz=Math.sin(a)*r;
       const body=new THREE.Mesh(new THREE.BoxGeometry(0.6,1.2,0.4),new THREE.MeshStandardMaterial({color:0x4a2f1a}));body.position.set(bx,0.6,bz);body.castShadow=true;g.add(body);
       const head=new THREE.Mesh(new THREE.SphereGeometry(0.25,6,6),new THREE.MeshStandardMaterial({color:0xffdbac}));head.position.set(bx,1.4,bz);g.add(head);
-      const enemy={mesh:body,hp:60,maxHp:60,x:p.x+bx,z:p.z+bz,camp,faction:'bandit',dmg:15,speed:2.5,attackCd:0,walkPhase:Math.random()*Math.PI*2,attackAnim:0,lastAttackTime:0};
+      const hpBar=createHPBar();g.add(hpBar);
+      const enemy={mesh:body,hp:60,maxHp:60,x:p.x+bx,z:p.z+bz,camp,faction:'bandit',dmg:15,speed:2.5,attackCd:0,walkPhase:Math.random()*Math.PI*2,attackAnim:0,lastAttackTime:0,hpBar:hpBar,knockback:{x:0,z:0}};
       enemies.push(enemy);camp.bandits.push(enemy);
     }
     g.position.set(p.x,0,p.z);scene.add(g);camp.mesh=g;banditCamps.push(camp);
@@ -839,13 +906,23 @@ window.toggleSword=function(){game.swordDrawn=!game.swordDrawn;swordMesh.visible
 window.strike=function(){
   if(!game.swordDrawn){toast('Сначала достаньте меч 🗡️');return;}
   strikeAnim=1.0;setTimeout(()=>{strikeAnim=0;},500);
+  playSwordSound();
   let best=null,bd=6;
   enemies.forEach(e=>{if(e.hp<=0)return;const d=Math.hypot(e.x-playerPos.x,e.z-playerPos.z);if(d<bd){bd=d;best=e;}});
   if(best){
     best.hp-=40;
+    // Эффекты удара
+    spawnParticles(best.x,1,best.z,0xffd700,8,3); // искры
+    spawnParticles(best.x,1,best.z,0xdc2626,5,2); // кровь
+    // Отбрасывание
+    const dx=best.x-playerPos.x,dz=best.z-playerPos.z;
+    const d=Math.hypot(dx,dz);
+    if(d>0){best.knockback={x:dx/d*2,z:dz/d*2};}
+    if(best.hpBar)updateHPBar(best);
     if(best.hp<=0){
       scene.remove(best.mesh);const idx=enemies.indexOf(best);if(idx>-1)enemies.splice(idx,1);
       addXP(20);game.gold+=30;
+      spawnParticles(best.x,1,best.z,0xff0000,15,4); // много крови при смерти
       if(best.camp){const alive=best.camp.bandits.filter(b=>b.hp>0).length;if(alive===0&&!best.camp.captured){best.camp.captured=true;game.banditIncome+=best.camp.income;best.camp.mesh.children[0].material.color.setHex(0x4ade80);toast('🏕️ '+best.camp.name+' зачищен! +'+best.camp.income+'/с');}}
     }
     toast('⚔️ Удар! Враг ранен');
@@ -933,9 +1010,8 @@ function spawnUnitModels(type,count){
     const angle=Math.random()*Math.PI*2;const radius=25+Math.random()*15;
     mesh.position.set(playerPos.x+Math.cos(angle)*radius,0,playerPos.z+Math.sin(angle)*radius);
     scene.add(mesh);
-    const hpBar=createHPBar();
-    mesh.add(hpBar);
-    unitModels.push({mesh,type,state:'home',target:null,walkPhase:Math.random()*Math.PI*2,homeX:playerPos.x,homeZ:playerPos.z,patrolTarget:null,hp:r.hp,maxHp:r.hp,hpBar:hpBar,attackAnim:0,lastAttackTime:0,attackCd:0,dmg:r.dmg});
+    const hpBar=createHPBar();mesh.add(hpBar);
+    unitModels.push({mesh,type,state:'home',target:null,walkPhase:Math.random()*Math.PI*2,homeX:playerPos.x,homeZ:playerPos.z,patrolTarget:null,hp:r.hp,maxHp:r.hp,hpBar:hpBar,attackAnim:0,lastAttackTime:0,attackCd:0,dmg:r.dmg,knockback:{x:0,z:0}});
   }
   syncUnitStates(type);
 }
@@ -949,13 +1025,11 @@ function formationOffset(i,n,f){
   return{ox,oz};
 }
 
-// === АНИМАЦИЯ НОГ И АТАКИ ===
 function animateUnitLimbs(u,isMoving,isAttacking){
   if(!u.mesh)return;
   const children=u.mesh.children;
   children.forEach((child)=>{
     if(child.userData.isLeg){
-      // Ноги двигаются при ходьбе
       if(isMoving){
         const phase=child.userData.side==='left'?1:-1;
         child.rotation.x=Math.sin(u.walkPhase)*0.4*phase;
@@ -964,9 +1038,7 @@ function animateUnitLimbs(u,isMoving,isAttacking){
       }
     }
     if(child.userData.isArm && child.userData.hasWeapon){
-      // Рука с оружием двигается при атаке
       if(isAttacking && u.attackAnim>0){
-        // Замах: рука поднимается вверх и вперёд
         child.rotation.x=-u.attackAnim*1.5;
         child.rotation.z=u.attackAnim*0.5;
       }else{
@@ -975,7 +1047,6 @@ function animateUnitLimbs(u,isMoving,isAttacking){
       }
     }
     if(child.userData.isWeapon){
-      // Оружие следует за рукой
       if(isAttacking && u.attackAnim>0){
         child.rotation.x=-u.attackAnim*1.5;
         child.rotation.z=u.attackAnim*0.5;
@@ -987,11 +1058,8 @@ function animateUnitLimbs(u,isMoving,isAttacking){
   });
 }
 
-// === ПОИСК БЛИЖАЙШЕГО ВРАГА ===
 function findNearestEnemy(unit,range=3){
-  let nearest=null;
-  let minDist=range;
-  // Ищем среди врагов (enemies)
+  let nearest=null;let minDist=range;
   enemies.forEach(e=>{
     if(e.hp<=0)return;
     const d=Math.hypot(e.x-unit.mesh.position.x,e.z-unit.mesh.position.z);
@@ -1000,27 +1068,35 @@ function findNearestEnemy(unit,range=3){
   return nearest;
 }
 
-// === АТАКА ЮНИТА ===
 function unitAttack(attacker,target){
   const now=performance.now()/1000;
-  if(now-attacker.lastAttackTime<1.0)return; // Кулдаун 1 секунда
+  if(now-attacker.lastAttackTime<1.0)return;
   attacker.lastAttackTime=now;
-  attacker.attackAnim=1.0; // Запуск анимации
+  attacker.attackAnim=1.0;
+  playHitSound();
+  // Искры в точке удара
+  spawnParticles(target.x||target.mesh.position.x,1.5,target.z||target.mesh.position.z,0xffd700,6,2);
+  // Кровь
+  spawnParticles(target.x||target.mesh.position.x,1.5,target.z||target.mesh.position.z,0xdc2626,4,1.5);
+  // Отбрасывание
+  const dx=(target.x||target.mesh.position.x)-(attacker.mesh?attacker.mesh.position.x:playerPos.x);
+  const dz=(target.z||target.mesh.position.z)-(attacker.mesh?attacker.mesh.position.z:playerPos.z);
+  const d=Math.hypot(dx,dz);
+  if(d>0){
+    target.knockback={x:dx/d*1.5,z:dz/d*1.5};
+  }
   target.hp-=attacker.dmg;
-  // Обновляем HP бар
   if(target.hpBar)updateHPBar(target);
   if(target.hp<=0){
-    // Враг умер
     if(target.mesh)scene.remove(target.mesh);
     const idx=enemies.indexOf(target);
     if(idx>-1)enemies.splice(idx,1);
-    addXP(10);
-    game.gold+=15;
+    spawnParticles(target.x,1,target.z,0xff0000,12,3); // много крови при смерти
+    addXP(10);game.gold+=15;
     if(target.camp){
       const alive=target.camp.bandits.filter(b=>b.hp>0).length;
       if(alive===0&&!target.camp.captured){
-        target.camp.captured=true;
-        game.banditIncome+=target.camp.income;
+        target.camp.captured=true;game.banditIncome+=target.camp.income;
         target.camp.mesh.children[0].material.color.setHex(0x4ade80);
         toast('🏕️ '+target.camp.name+' зачищен! +'+target.camp.income+'/с');
       }
@@ -1049,17 +1125,21 @@ function updateUnits(dt){
         animateUnitLimbs(u,false,false);
       }
     }
-    // === БОЙ: ищем врага рядом ===
     const enemy=findNearestEnemy(u,3);
     if(enemy){
       u.mesh.rotation.y=Math.atan2(enemy.x-u.mesh.position.x,enemy.z-u.mesh.position.z);
       unitAttack(u,enemy);
     }
-    // Обновляем анимацию атаки
     if(u.attackAnim>0){
       u.attackAnim-=dt*3;
       if(u.attackAnim<0)u.attackAnim=0;
       animateUnitLimbs(u,false,true);
+    }
+    // Применяем отбрасывание
+    if(u.knockback&&(Math.abs(u.knockback.x)>0.01||Math.abs(u.knockback.z)>0.01)){
+      u.mesh.position.x+=u.knockback.x*dt*5;
+      u.mesh.position.z+=u.knockback.z*dt*5;
+      u.knockback.x*=0.9;u.knockback.z*=0.9;
     }
     const p={x:u.mesh.position.x,z:u.mesh.position.z};resolveCollisions(p,0.6);u.mesh.position.x=p.x;u.mesh.position.z=p.z;
   });
@@ -1079,7 +1159,6 @@ function updateUnits(dt){
     }else{
       animateUnitLimbs(u,false,false);
     }
-    // Домашние юниты тоже защищают замок — атакуют врагов рядом
     const enemy=findNearestEnemy(u,3);
     if(enemy){
       u.mesh.rotation.y=Math.atan2(enemy.x-u.mesh.position.x,enemy.z-u.mesh.position.z);
@@ -1089,6 +1168,11 @@ function updateUnits(dt){
       u.attackAnim-=dt*3;
       if(u.attackAnim<0)u.attackAnim=0;
       animateUnitLimbs(u,false,true);
+    }
+    if(u.knockback&&(Math.abs(u.knockback.x)>0.01||Math.abs(u.knockback.z)>0.01)){
+      u.mesh.position.x+=u.knockback.x*dt*5;
+      u.mesh.position.z+=u.knockback.z*dt*5;
+      u.knockback.x*=0.9;u.knockback.z*=0.9;
     }
     const p={x:u.mesh.position.x,z:u.mesh.position.z};resolveCollisions(p,0.6);u.mesh.position.x=p.x;u.mesh.position.z=p.z;
   });
@@ -1102,22 +1186,27 @@ function updateEnemyAI(dt){
     const distToPlayer=Math.hypot(e.x-playerPos.x,e.z-playerPos.z);
     let isAlly=false;
     if(e.factionName){const bot=bots.find(b=>b.name===e.factionName);if(bot&&bot.alliance==='player')isAlly=true;}
-    // Ищем ближайшего юнита игрока
-    let nearestUnit=null;
-    let minUnitDist=10;
+    let nearestUnit=null;let minUnitDist=10;
     unitModels.forEach(u=>{
       const d=Math.hypot(u.mesh.position.x-e.x,u.mesh.position.z-e.z);
       if(d<minUnitDist){minUnitDist=d;nearestUnit=u;}
     });
     if(!isAlly){
-      // Атакуем юнитов игрока если они рядом
       if(nearestUnit&&minUnitDist<3){
         const now=performance.now()/1000;
         if(now-e.lastAttackTime>1.0){
           e.lastAttackTime=now;
           e.attackAnim=1.0;
+          playHitSound();
+          spawnParticles(nearestUnit.mesh.position.x,1.5,nearestUnit.mesh.position.z,0xffd700,5,2);
+          spawnParticles(nearestUnit.mesh.position.x,1.5,nearestUnit.mesh.position.z,0xdc2626,3,1.5);
           nearestUnit.hp-=e.dmg;
           if(nearestUnit.hpBar)updateHPBar(nearestUnit);
+          // Отбрасывание юнита
+          const dx=nearestUnit.mesh.position.x-e.x;
+          const dz=nearestUnit.mesh.position.z-e.z;
+          const d=Math.hypot(dx,dz);
+          if(d>0){nearestUnit.knockback={x:dx/d*1.5,z:dz/d*1.5};}
           if(nearestUnit.hp<=0){
             scene.remove(nearestUnit.mesh);
             const idx=unitModels.indexOf(nearestUnit);
@@ -1125,12 +1214,12 @@ function updateEnemyAI(dt){
               game.units[nearestUnit.type]=Math.max(0,(game.units[nearestUnit.type]||0)-1);
               if(nearestUnit.state==='follow')game.withMe[nearestUnit.type]=Math.max(0,(game.withMe[nearestUnit.type]||0)-1);
               unitModels.splice(idx,1);
+              spawnParticles(nearestUnit.mesh?nearestUnit.mesh.position.x:0,1,nearestUnit.mesh?nearestUnit.mesh.position.z:0,0xff0000,10,3);
               updateVS();
             }
           }
         }
       }
-      // Иначе идём к игроку
       else if(distToPlayer<30){
         if(distToPlayer<3&&e.attackCd<=0){e.attackCd=1;toast('⚔️ '+e.factionName+' атакует!');}
         const dx=playerPos.x-e.x,dz=playerPos.z-e.z;const d=Math.hypot(dx,dz);
@@ -1147,11 +1236,17 @@ function updateEnemyAI(dt){
     }else{
       animateUnitLimbs(e,false,false);
     }
-    // Обновляем анимацию атаки врага
     if(e.attackAnim>0){
       e.attackAnim-=dt*3;
       if(e.attackAnim<0)e.attackAnim=0;
       animateUnitLimbs(e,false,true);
+    }
+    // Отбрасывание врага
+    if(e.knockback&&(Math.abs(e.knockback.x)>0.01||Math.abs(e.knockback.z)>0.01)){
+      e.mesh.position.x+=e.knockback.x*dt*5;
+      e.mesh.position.z+=e.knockback.z*dt*5;
+      e.x=e.mesh.position.x;e.z=e.mesh.position.z;
+      e.knockback.x*=0.9;e.knockback.z*=0.9;
     }
     if(e.mesh){const bob=Math.abs(Math.sin(e.walkPhase))*0.08;e.mesh.position.y=bob;}
   });
@@ -1296,7 +1391,7 @@ let lastT=performance.now();
 function loop(){
   requestAnimationFrame(loop);
   const now=performance.now();const dt=Math.min((now-lastT)/1000,0.1);lastT=now;
-  updatePlayer(dt);updateUnits(dt);updateGateAnim(dt);updateBots(dt);updateDayNight(dt);updateMarkers();updateCam();
+  updatePlayer(dt);updateUnits(dt);updateGateAnim(dt);updateBots(dt);updateDayNight(dt);updateMarkers();updateCam();updateParticles(dt);
   if(snow){snow.position.x=playerPos.x;snow.position.z=playerPos.z;}
   const p=snow.geometry.attributes.position;for(let i=0;i<p.count;i++){let y=p.getY(i)-0.4;if(y<0)y=80;p.setY(i,y);}p.needsUpdate=true;
   if(ghostBuilding&&buildMode){ghostBuilding.position.set(playerPos.x+Math.sin(playerAngle)*6,0,playerPos.z+Math.cos(playerAngle)*6);}
