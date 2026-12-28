@@ -149,37 +149,18 @@ input[type="text"]:focus{border-color:#4ade80}
 #captureBar .fill{height:100%;background:linear-gradient(90deg,#4ade80,#22c55e);width:0%;transition:width .1s}
 #votingStatus{font-size:18px;color:#4ade80;margin:15px 0;text-align:center;min-height:24px}
 @media(max-width:768px){
-  .title{font-size:32px}
-  .btn{width:240px;font-size:16px;padding:12px 18px}
-  .grid{grid-template-columns:repeat(2,1fr);gap:5px}
-  .moon{width:60px;height:60px;top:20px;right:30px}
-  #goldVal{font-size:20px}
-  #topCenter{gap:8px;padding:6px 10px}
-  .topBtn{width:42px;height:42px;font-size:20px}
-  #vsPanel{min-width:150px}
-  #joyWrap{display:block}
-  #hint{display:none}
-  #kingdomMenu{width:100vw;max-width:100vw}
-  #kTabs{width:64px}
-  .kTab{font-size:9px;padding:10px 2px}
-  .kTab .ti{font-size:20px}
-  .kName{font-size:14px}
-  .buildBtn{width:70px;height:80px}
-  .formationBtn,.orderBtn{min-width:60px;height:45px;font-size:9px}
-  .actBtn{width:52px;height:52px;font-size:20px}
-  .room-code{font-size:32px;padding:12px 20px}
+  .title{font-size:32px}.btn{width:240px;font-size:16px;padding:12px 18px}.grid{grid-template-columns:repeat(2,1fr);gap:5px}.moon{width:60px;height:60px;top:20px;right:30px}
+  #goldVal{font-size:20px}#topCenter{gap:8px;padding:6px 10px}.topBtn{width:42px;height:42px;font-size:20px}#vsPanel{min-width:150px}#joyWrap{display:block}#hint{display:none}
+  #kingdomMenu{width:100vw;max-width:100vw}#kTabs{width:64px}.kTab{font-size:9px;padding:10px 2px}.kTab .ti{font-size:20px}.kName{font-size:14px}
+  .buildBtn{width:70px;height:80px}.formationBtn,.orderBtn{min-width:60px;height:45px;font-size:9px}.actBtn{width:52px;height:52px;font-size:20px}.room-code{font-size:32px;padding:12px 20px}
 }
 </style>
 </head>
 <body>
-<div class="stars" id="stars"></div>
-<div class="moon"></div>
-<div class="snow" id="snow"></div>
+<div class="stars" id="stars"></div><div class="moon"></div><div class="snow" id="snow"></div>
 
 <div id="mainMenu" class="screen active">
-  <h1 class="title">👑 МОЙ ЛОРД 👑</h1>
-  <p class="subtitle">❄️ Осада Королевства ❄️</p>
-  <div class="divider"></div>
+  <h1 class="title">👑 МОЙ ЛОРД 👑</h1><p class="subtitle">❄️ Осада Королевства ❄️</p><div class="divider"></div>
   <button class="btn active" onclick="showScreen('singlePlayerScreen')"><span class="btn-icon">🎮</span>Одиночная игра</button>
   <a href="https://max.ru/join/C3qPMbHKqsjr1BIp1aaf9jAx75848QIkxe3nynVFZ10" target="_blank" class="btn btn-channel"><span class="btn-icon">📺</span>Мой канал</a>
   <button class="btn dev" onclick="showDev()"><span class="btn-icon">🖥️</span>Сервер<span class="dev-badge">В РАЗРАБОТКЕ</span></button>
@@ -187,26 +168,20 @@ input[type="text"]:focus{border-color:#4ade80}
 </div>
 
 <div id="singlePlayerScreen" class="screen">
-  <h1 class="title" style="font-size:32px">🎮 Выбери государство</h1>
-  <p class="subtitle">51 древнее и средневековое королевство</p>
-  <div class="divider"></div>
+  <h1 class="title" style="font-size:32px">🎮 Выбери государство</h1><p class="subtitle">51 древнее и средневековое королевство</p><div class="divider"></div>
   <div class="grid" id="singleCountryGrid"></div>
   <button class="btn back" onclick="showScreen('mainMenu')" style="margin-top:15px"><span class="btn-icon">←</span>Назад</button>
 </div>
 
 <div id="roomMenu" class="screen">
-  <h1 class="title" style="font-size:32px">🏰 Комната</h1>
-  <p class="subtitle">Играй с друзьями</p>
-  <div class="divider"></div>
+  <h1 class="title" style="font-size:32px">🏰 Комната</h1><p class="subtitle">Играй с друзьями</p><div class="divider"></div>
   <button class="btn active" onclick="createRoom()"><span class="btn-icon">✨</span>Создать</button>
   <button class="btn active" onclick="showScreen('joinRoomScreen')"><span class="btn-icon">🚪</span>Ввести код</button>
   <button class="btn back" onclick="showScreen('mainMenu')"><span class="btn-icon">←</span>Назад</button>
 </div>
 
 <div id="joinRoomScreen" class="screen">
-  <h1 class="title" style="font-size:32px">🚪 Вход в комнату</h1>
-  <p class="subtitle">Введи код от друга</p>
-  <div class="divider"></div>
+  <h1 class="title" style="font-size:32px">🚪 Вход в комнату</h1><p class="subtitle">Введи код от друга</p><div class="divider"></div>
   <input type="text" id="roomCodeInput" placeholder="Код комнаты" maxlength="6">
   <button class="btn active" onclick="joinRoom()"><span class="btn-icon">🚪</span>Войти</button>
   <button class="btn back" onclick="showScreen('roomMenu')"><span class="btn-icon">←</span>Назад</button>
@@ -224,8 +199,7 @@ input[type="text"]:focus{border-color:#4ade80}
 
 <div id="votingScreen" class="screen">
   <h1 class="title" style="font-size:32px">🗳️ Выбери государство</h1>
-  <div id="votingStatus">Ожидаем...</div>
-  <div class="divider"></div>
+  <div id="votingStatus">Ожидаем...</div><div class="divider"></div>
   <div class="grid" id="votingCountryGrid"></div>
   <button class="btn back" onclick="leaveRoom()"><span class="btn-icon">🚪</span>Покинуть</button>
 </div>
@@ -233,10 +207,7 @@ input[type="text"]:focus{border-color:#4ade80}
 <canvas id="gameCanvas"></canvas>
 
 <div id="gameUI">
-  <div id="topLeft">
-    <div class="iconBtn" onclick="toggleChat()" title="Чат">💬</div>
-  </div>
-
+  <div id="topLeft"><div class="iconBtn" onclick="toggleChat()" title="Чат">💬</div></div>
   <div id="chatPanel">
     <div id="chatHead"><span>💬 Чат</span><button id="chatClose" onclick="toggleChat()">✕</button></div>
     <div id="chatMsgs"></div>
@@ -245,7 +216,6 @@ input[type="text"]:focus{border-color:#4ade80}
       <button id="chatSend" onclick="sendChat()">➤</button>
     </div>
   </div>
-
   <div id="topCenter" class="panel">
     <div id="goldBox"><div id="goldVal">5000</div><div id="goldRate">+0.00 /s</div><div id="incomeBonus"></div></div>
     <div id="limitVal">⭐ Ур.1 · 0/5000</div>
@@ -256,12 +226,10 @@ input[type="text"]:focus{border-color:#4ade80}
       <div class="topBtn gold" onclick="openKingdom('REALM')">👑</div>
     </div>
   </div>
-
   <div id="vsPanel" class="panel" onclick="toggleCmdPanel()">
     <div id="vsRow"><span>🚩</span><span id="vsMine" style="color:#4ade80">0</span><span style="color:#9a9488;font-size:14px">VS</span><span id="vsEnemy" style="color:#dc2626">0</span><span id="vsArrow">⌄</span></div>
     <div id="vsSub">Следовать · Линия</div>
   </div>
-
   <div id="cmdPanel">
     <div id="orders">
       <div class="orderBtn" onclick="setOrder('hold',this)"><span class="icon">🧍</span>УДЕРЖИВАТЬ</div>
@@ -276,22 +244,18 @@ input[type="text"]:focus{border-color:#4ade80}
       <div class="formationBtn" onclick="setFormation('wedge',this)"><span class="icon">▲</span>ТРЕУГОЛЬНИК</div>
     </div>
   </div>
-
   <div id="actionBtns">
-    <div class="actBtn" id="horseBtn" onclick="toggleHorse()" title="Слезть / Сесть">🐎</div>
-    <div class="actBtn" id="swordBtn" onclick="toggleSword()" title="Достать / убрать меч">🗡️</div>
-    <div class="actBtn strike" id="strikeBtn" onclick="strike()" title="Ударить ближайшего врага" disabled>⚔️</div>
+    <div class="actBtn" id="horseBtn" onclick="toggleHorse()">🐎</div>
+    <div class="actBtn" id="swordBtn" onclick="toggleSword()">🗡️</div>
+    <div class="actBtn strike" id="strikeBtn" onclick="strike()" disabled>⚔️</div>
   </div>
-
   <div id="joyWrap"><div id="joyKnob"></div></div>
   <button id="exitBtn" onclick="exitToMenu()">🏠 В меню</button>
-  <div id="hint">WASD/джойстик — движение · Мышь — осмотр · G — ворота · 🐎🗡️⚔️ справа</div>
-
+  <div id="hint">WASD/джойстик · G — ворота · VS⌄ — команды · 🐎🗡️⚔️ справа</div>
   <div id="captureBar">
     <div class="name" id="captureName">Захват лагеря...</div>
     <div class="bar"><div class="fill" id="captureFill"></div></div>
   </div>
-
   <div id="kingdomMenu">
     <div id="kTabs">
       <div class="kTab sel" data-tab="REALM" onclick="switchTab('REALM')"><span class="ti">👑</span>REALM</div>
@@ -324,15 +288,7 @@ input[type="text"]:focus{border-color:#4ade80}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
 <script>
-const firebaseConfig={
-  apiKey:"AIzaSyC19fRwUg1kjBVq4jkEIGMcEDTwXz3KWtQ",
-  authDomain:"war-and-peace-game-92da8.firebaseapp.com",
-  projectId:"war-and-peace-game-92da8",
-  storageBucket:"war-and-peace-game-92da8.firebasestorage.app",
-  messagingSenderId:"1027144314039",
-  appId:"1:1027144314039:web:798fa377e658446e443132",
-  measurementId:"G-JK0PH0FCZ2"
-};
+const firebaseConfig={apiKey:"AIzaSyC19fRwUg1kjBVq4jkEIGMcEDTwXz3KWtQ",authDomain:"war-and-peace-game-92da8.firebaseapp.com",projectId:"war-and-peace-game-92da8",storageBucket:"war-and-peace-game-92da8.firebasestorage.app",messagingSenderId:"1027144314039",appId:"1:1027144314039:web:798fa377e658446e443132",measurementId:"G-JK0PH0FCZ2"};
 firebase.initializeApp(firebaseConfig);
 const db=firebase.firestore();
 
@@ -343,81 +299,39 @@ const snowflakes=['❄','❅','❆','✻','✼'];
 for(let i=0;i<40;i++){const flake=document.createElement('div');flake.className='snowflake';flake.textContent=snowflakes[Math.floor(Math.random()*snowflakes.length)];flake.style.left=Math.random()*100+'%';flake.style.fontSize=(Math.random()*15+8)+'px';flake.style.opacity=Math.random()*.7+.3;flake.style.animationDuration=(Math.random()*8+5)+'s';flake.style.animationDelay=Math.random()*5+'s';snowContainer.appendChild(flake);}
 
 const countries=["Древний Египет","Вавилон","Ассирия","Персия","Древняя Греция","Спарта","Афины","Македония","Римская Республика","Римская Империя","Византия","Карфаген","Древний Китай","Империя Хань","Империя Тан","Империя Мин","Япония","Корея","Индия","Империя Гупта","Делийский султанат","Империя Моголов","Османская империя","Арабский халифат","Аббасиды","Омейяды","Монгольская империя","Империя Юань","Золотая Орда","Империя Тимура","Священная Римская империя","Франкское королевство","Империя Карла Великого","Англия","Нормандия","Шотландия","Ирландия","Уэльс","Венгрия","Польша","Киевская Русь","Новгородская республика","Московское княжество","Болгарское царство","Сербия","Хорватия","Чехия","Дания","Норвегия","Швеция","Тевтонский орден"];
-
 const playerColors=[0x4169e1,0xdc143c,0x22c55e,0xfbbf24,0x9333ea,0xec4899,0x14b8a6,0xf97316];
-
 const myPlayerName="Лорд_"+Math.floor(Math.random()*9000+1000);
-let myCountry=null;
-let currentRoomCode=null;
-let isHost=false;
-let unsubscribeRoom=null;
+let myCountry=null,currentRoomCode=null,isHost=false,unsubscribeRoom=null;
 
 window.showScreen=function(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
   if(id==='singlePlayerScreen'){
-    const grid=document.getElementById('singleCountryGrid');
-    grid.innerHTML='';
-    countries.forEach(c=>{
-      const b=document.createElement('button');
-      b.className='grid-btn';
-      b.textContent=c;
-      b.onclick=()=>startSinglePlayer(c);
-      grid.appendChild(b);
-    });
+    const grid=document.getElementById('singleCountryGrid');grid.innerHTML='';
+    countries.forEach(c=>{const b=document.createElement('button');b.className='grid-btn';b.textContent=c;b.onclick=()=>startSinglePlayer(c);grid.appendChild(b);});
   }
 };
-
 window.showDev=function(){
-  const popup=document.createElement('div');
-  popup.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg,#1a2a4a,#2d4a7a);border:3px solid #ffd700;border-radius:15px;padding:30px;z-index:1000;text-align:center;max-width:300px';
+  const popup=document.createElement('div');popup.style.cssText='position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:linear-gradient(135deg,#1a2a4a,#2d4a7a);border:3px solid #ffd700;border-radius:15px;padding:30px;z-index:1000;text-align:center;max-width:300px';
   popup.innerHTML='<div style="font-size:50px;margin-bottom:15px">🏰</div><h3 style="color:#ffd700;margin-bottom:10px;font-size:22px">Скоро!</h3><p style="color:#c0d8ff;font-size:15px;margin-bottom:20px">Сервер в разработке.</p><button onclick="this.parentElement.parentElement.remove()" style="background:linear-gradient(135deg,#8b6914,#d4a017);color:#fff;border:none;padding:10px 25px;border-radius:8px;font-size:15px;font-family:Georgia,serif;font-weight:bold;cursor:pointer">Понятно ⚔️</button>';
-  const overlay=document.createElement('div');
-  overlay.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:999';
-  overlay.onclick=()=>{popup.remove();overlay.remove();};
-  document.body.appendChild(overlay);
-  document.body.appendChild(popup);
+  const overlay=document.createElement('div');overlay.style.cssText='position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:999';overlay.onclick=()=>{popup.remove();overlay.remove();};document.body.appendChild(overlay);document.body.appendChild(popup);
 };
-
 window.createRoom=async function(){
   const code=Math.random().toString(36).substring(2,8).toUpperCase();
-  currentRoomCode=code;
-  isHost=true;
-  myCountry=null;
-  try{
-    await db.collection('rooms').doc(code).set({
-      host:myPlayerName,
-      players:[myPlayerName],
-      status:'waiting',
-      choices:{},
-      positions:{}
-    });
-    enterLobby(code);
-  }catch(e){
-    alert('❌ Ошибка создания: '+e.message);
-  }
+  currentRoomCode=code;isHost=true;myCountry=null;
+  try{await db.collection('rooms').doc(code).set({host:myPlayerName,players:[myPlayerName],status:'waiting',choices:{},positions:{}});enterLobby(code);}catch(e){alert('❌ Ошибка: '+e.message);}
 };
-
 window.joinRoom=async function(){
   const code=document.getElementById('roomCodeInput').value.trim().toUpperCase();
   if(!code){alert('⚠️ Введи код!');return;}
   try{
     const doc=await db.collection('rooms').doc(code).get();
     if(!doc.exists){alert('❌ Комната не найдена!');return;}
-    const data=doc.data();
-    if(data.status!=='waiting'){alert('❌ Игра уже началась!');return;}
-    await db.collection('rooms').doc(code).update({
-      players:firebase.firestore.FieldValue.arrayUnion(myPlayerName)
-    });
-    currentRoomCode=code;
-    isHost=false;
-    myCountry=null;
-    enterLobby(code);
-  }catch(e){
-    alert('❌ Ошибка входа: '+e.message);
-  }
+    if(doc.data().status!=='waiting'){alert('❌ Игра уже началась!');return;}
+    await db.collection('rooms').doc(code).update({players:firebase.firestore.FieldValue.arrayUnion(myPlayerName)});
+    currentRoomCode=code;isHost=false;myCountry=null;enterLobby(code);
+  }catch(e){alert('❌ Ошибка: '+e.message);}
 };
-
 function enterLobby(code){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById('lobbyScreen').classList.add('active');
@@ -425,158 +339,85 @@ function enterLobby(code){
   if(unsubscribeRoom)unsubscribeRoom();
   unsubscribeRoom=db.collection('rooms').doc(code).onSnapshot(doc=>{
     if(!doc.exists)return;
-    const data=doc.data();
-    const players=data.players||[];
-    const list=document.getElementById('lobbyPlayersList');
-    list.innerHTML=players.map(p=>`
-      <div class="player-item ${p===myPlayerName?'me':''}">
-        <span class="icon">${p===data.host?'👑':'👤'}</span>
-        <span>${p}${p===myPlayerName?' (ты)':''}</span>
-        ${data.choices[p]?'<span style="margin-left:auto;color:#4ade80">✓ '+data.choices[p]+'</span>':''}
-      </div>
-    `).join('');
-    const startBtn=document.getElementById('startVotingBtn');
-    const status=document.getElementById('lobbyStatus');
-    if(data.status==='waiting'){
-      if(isHost){startBtn.style.display='block';status.textContent='Ты хост. Нажми "Начать голосование" когда все зайдут.';}
-      else{startBtn.style.display='none';status.textContent='Ожидание хоста...';}
-    }else if(data.status==='voting'){
-      startBtn.style.display='none';status.style.display='none';showVotingScreen(data);
-    }else if(data.status==='playing'){
-      startBtn.style.display='none';status.style.display='none';start3DGameMultiplayer(data);
-    }
+    const data=doc.data();const players=data.players||[];
+    document.getElementById('lobbyPlayersList').innerHTML=players.map(p=>`<div class="player-item ${p===myPlayerName?'me':''}"><span class="icon">${p===data.host?'👑':'👤'}</span><span>${p}${p===myPlayerName?' (ты)':''}</span>${data.choices[p]?'<span style="margin-left:auto;color:#4ade80">✓ '+data.choices[p]+'</span>':''}</div>`).join('');
+    const startBtn=document.getElementById('startVotingBtn');const status=document.getElementById('lobbyStatus');
+    if(data.status==='waiting'){if(isHost){startBtn.style.display='block';status.textContent='Ты хост. Нажми "Начать голосование".';}else{startBtn.style.display='none';status.textContent='Ожидание хоста...';}}
+    else if(data.status==='voting'){startBtn.style.display='none';status.style.display='none';showVotingScreen(data);}
+    else if(data.status==='playing'){startBtn.style.display='none';status.style.display='none';start3DGameMultiplayer(data);}
   });
 }
-
-window.startVoting=async function(){
-  if(!currentRoomCode||!isHost)return;
-  await db.collection('rooms').doc(currentRoomCode).update({status:'voting'});
-};
-
+window.startVoting=async function(){if(!currentRoomCode||!isHost)return;await db.collection('rooms').doc(currentRoomCode).update({status:'voting'});};
 function showVotingScreen(roomData){
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById('votingScreen').classList.add('active');
-  const grid=document.getElementById('votingCountryGrid');
-  grid.innerHTML='';
+  const grid=document.getElementById('votingCountryGrid');grid.innerHTML='';
   const taken=Object.values(roomData.choices||{});
   countries.forEach(c=>{
-    const b=document.createElement('button');
-    b.className='grid-btn';
-    b.textContent=c;
-    if(taken.includes(c)){
-      b.classList.add('taken');
-      const picker=Object.keys(roomData.choices).find(k=>roomData.choices[k]===c);
-      b.textContent=c+' ('+picker+')';
-    }else if(roomData.choices[myPlayerName]===c){
-      b.classList.add('selected');
-      b.textContent=c+' ✓';
-    }else{
-      b.onclick=async()=>{
-        const doc=await db.collection('rooms').doc(currentRoomCode).get();
-        const cc=doc.data().choices||{};
-        if(Object.values(cc).includes(c)){alert('⚠️ Уже занято!');return;}
-        await db.collection('rooms').doc(currentRoomCode).update({['choices.'+myPlayerName]:c});
-      };
-    }
+    const b=document.createElement('button');b.className='grid-btn';b.textContent=c;
+    if(taken.includes(c)){b.classList.add('taken');const picker=Object.keys(roomData.choices).find(k=>roomData.choices[k]===c);b.textContent=c+' ('+picker+')';}
+    else if(roomData.choices[myPlayerName]===c){b.classList.add('selected');b.textContent=c+' ✓';}
+    else{b.onclick=async()=>{const doc=await db.collection('rooms').doc(currentRoomCode).get();const cc=doc.data().choices||{};if(Object.values(cc).includes(c)){alert('⚠️ Уже занято!');return;}await db.collection('rooms').doc(currentRoomCode).update({['choices.'+myPlayerName]:c});};}
     grid.appendChild(b);
   });
-  const players=roomData.players||[];
-  const allPicked=players.every(p=>roomData.choices&&roomData.choices[p]);
+  const players=roomData.players||[];const allPicked=players.every(p=>roomData.choices&&roomData.choices[p]);
   const statusEl=document.getElementById('votingStatus');
   if(allPicked)statusEl.textContent='✅ Все выбрали! Ждём хоста...';
   else if(roomData.choices[myPlayerName])statusEl.textContent='Ты выбрал: '+roomData.choices[myPlayerName]+'. Ждём других...';
   else statusEl.textContent='Выбери своё государство:';
   if(isHost&&allPicked)setTimeout(()=>{startMultiplayerGame();},2000);
 }
-
 function generatePositions(count,minDist=2000){
   const positions=[];let attempts=0;
-  while(positions.length<count&&attempts<1000){
-    attempts++;
-    const x=(Math.random()-0.5)*6000;const z=(Math.random()-0.5)*6000;
-    let ok=true;
-    for(const p of positions){if(Math.hypot(p.x-x,p.z-z)<minDist){ok=false;break;}}
-    if(ok)positions.push({x,z});
-  }
+  while(positions.length<count&&attempts<1000){attempts++;const x=(Math.random()-0.5)*6000;const z=(Math.random()-0.5)*6000;let ok=true;for(const p of positions){if(Math.hypot(p.x-x,p.z-z)<minDist){ok=false;break;}}if(ok)positions.push({x,z});}
   return positions;
 }
-
 async function startMultiplayerGame(){
-  const doc=await db.collection('rooms').doc(currentRoomCode).get();
-  const data=doc.data();
-  const players=data.players||[];
-  const positions=generatePositions(players.length,2000);
-  const positionsObj={};
-  players.forEach((p,i)=>{positionsObj[p]=positions[i];});
+  const doc=await db.collection('rooms').doc(currentRoomCode).get();const data=doc.data();const players=data.players||[];
+  const positions=generatePositions(players.length,2000);const positionsObj={};players.forEach((p,i)=>{positionsObj[p]=positions[i];});
   await db.collection('rooms').doc(currentRoomCode).update({status:'playing',positions:positionsObj});
 }
-
 function start3DGameMultiplayer(roomData){
   const myPos=roomData.positions[myPlayerName]||{x:0,z:0};
-  playerPos={x:myPos.x,z:myPos.z};
-  myCountry=roomData.choices[myPlayerName]||'Рим';
+  playerPos={x:myPos.x,z:myPos.z};myCountry=roomData.choices[myPlayerName]||'Рим';
   if(scene){while(scene.children.length>0){const obj=scene.children[0];scene.remove(obj);}obstacles=[];markers.length=0;}
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById('gameCanvas').style.display='block';
-  document.getElementById('gameUI').style.display='block';
-  if(!renderer){
-    init3D();createPlayerKnight();createBanditCamps();createBotKingdoms();createMarkers();loop();
-  }else{
-    buildGround();buildCastle(playerPos.x,playerPos.z);buildWoodenWalls();buildGate();buildSnow();buildStarField();buildTrees();buildMountains();
-    createPlayerKnight();createBanditCamps();createBotKingdoms();createMarkers();
-  }
+  document.getElementById('gameCanvas').style.display='block';document.getElementById('gameUI').style.display='block';
+  if(!renderer){init3D();createPlayerKnight();createBanditCamps();createBotKingdoms();createMarkers();loop();}
+  else{buildGround();buildCastle(playerPos.x,playerPos.z);buildWoodenWalls();buildGate();buildSnow();buildStarField();buildTrees();buildMountains();buildRivers();buildHills();createPlayerKnight();createBanditCamps();createBotKingdoms();createMarkers();}
   updateHUD();updateVS();
   toast('⚔️ '+myCountry+' — твоя крепость в ('+Math.floor(playerPos.x)+', '+Math.floor(playerPos.z)+')');
 }
-
 function buildPlayerCastle(x,z,color,name){
-  const g=new THREE.Group();
-  const stone=new THREE.MeshStandardMaterial({color:0xb8b2a4});const roof=new THREE.MeshStandardMaterial({color:0x4a5568});
+  const g=new THREE.Group();const stone=new THREE.MeshStandardMaterial({color:0xb8b2a4});const roof=new THREE.MeshStandardMaterial({color:0x4a5568});
   const main=new THREE.Mesh(new THREE.CylinderGeometry(7,8,22,8),stone);main.position.y=11;main.castShadow=true;g.add(main);
   const mr=new THREE.Mesh(new THREE.ConeGeometry(8,9,8),roof);mr.position.y=26;mr.castShadow=true;g.add(mr);
-  [[-11,-11],[11,-11],[-11,11],[11,11]].forEach(p=>{
-    const t=new THREE.Mesh(new THREE.CylinderGeometry(3.5,4,16,8),stone);t.position.set(p[0],8,p[1]);t.castShadow=true;g.add(t);
-    const r=new THREE.Mesh(new THREE.ConeGeometry(4.5,6,8),roof);r.position.set(p[0],19,p[1]);r.castShadow=true;g.add(r);
-  });
+  [[-11,-11],[11,-11],[-11,11],[11,11]].forEach(p=>{const t=new THREE.Mesh(new THREE.CylinderGeometry(3.5,4,16,8),stone);t.position.set(p[0],8,p[1]);t.castShadow=true;g.add(t);const r=new THREE.Mesh(new THREE.ConeGeometry(4.5,6,8),roof);r.position.set(p[0],19,p[1]);r.castShadow=true;g.add(r);});
   const pole=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.1,5,8),new THREE.MeshStandardMaterial({color:0x4a2f1a}));pole.position.y=31;g.add(pole);
   const flag=new THREE.Mesh(new THREE.PlaneGeometry(3,2),new THREE.MeshStandardMaterial({color:color,side:THREE.DoubleSide}));flag.position.set(1.5,32,0);g.add(flag);
   g.position.set(x,0,z);scene.add(g);obstacles.push({type:'circle',x,z,r:20});
   const sp=makeLabelSprite('🏰 '+name);sp.position.set(x,20,z);scene.add(sp);markers.push({sprite:sp,x,z});
 }
-
 function buildBotWalls(x,z,color){
-  const wood=new THREE.MeshStandardMaterial({color:color||0x6a4a2a,roughness:0.9});
-  const S=60,wallH=5,wallT=2;
+  const wood=new THREE.MeshStandardMaterial({color:color||0x6a4a2a,roughness:0.9});const S=60,wallH=5,wallT=2;
   const mk=(w,h,d,px,py,pz)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),wood);m.position.set(px,py,pz);m.castShadow=true;m.receiveShadow=true;scene.add(m);};
   mk(2*S,wallH,wallT,x,wallH/2,z-S);obstacles.push({type:'box',x:x,z:z-S,hw:S,hh:wallT});
   mk(2*S,wallH,wallT,x,wallH/2,z+S);obstacles.push({type:'box',x:x,z:z+S,hw:S,hh:wallT});
   mk(wallT,wallH,2*S,x-S,wallH/2,z);obstacles.push({type:'box',x:x-S,z:z,hw:wallT,hh:S});
   mk(wallT,wallH,2*S,x+S,wallH/2,z);obstacles.push({type:'box',x:x+S,z:z,hw:wallT,hh:S});
 }
-
 window.leaveRoom=async function(){
-  if(currentRoomCode){
-    try{await db.collection('rooms').doc(currentRoomCode).update({players:firebase.firestore.FieldValue.arrayRemove(myPlayerName)});}catch(e){}
-    if(unsubscribeRoom){unsubscribeRoom();unsubscribeRoom=null;}
-    currentRoomCode=null;isHost=false;myCountry=null;
-  }
+  if(currentRoomCode){try{await db.collection('rooms').doc(currentRoomCode).update({players:firebase.firestore.FieldValue.arrayRemove(myPlayerName)});}catch(e){}if(unsubscribeRoom){unsubscribeRoom();unsubscribeRoom=null;}currentRoomCode=null;isHost=false;myCountry=null;}
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
   document.getElementById('mainMenu').classList.add('active');
 };
-
 function startSinglePlayer(country){
-  myCountry=country;
-  playerPos={x:0,z:0};
+  myCountry=country;playerPos={x:0,z:0};
   document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
-  document.getElementById('gameCanvas').style.display='block';
-  document.getElementById('gameUI').style.display='block';
-  if(!renderer){
-    init3D();createPlayerKnight();createBanditCamps();createBotKingdoms();createMarkers();loop();
-  }
-  updateHUD();updateVS();
-  toast('⚔️ '+country+' — вперёд!');
+  document.getElementById('gameCanvas').style.display='block';document.getElementById('gameUI').style.display='block';
+  if(!renderer){init3D();createPlayerKnight();createBanditCamps();createBotKingdoms();createMarkers();loop();}
+  updateHUD();updateVS();toast('⚔️ '+country+' — вперёд!');
 }
-
 function createBotKingdoms(){
   const botNames=['Королевство Севера','Империя Востока','Княжество Запада','Республика Юга','Орда Степи'];
   const positions=generatePositions(botNames.length,1500);
@@ -586,78 +427,26 @@ function createBotKingdoms(){
     buildBotWalls(pos.x,pos.z,color);
     const guardCount=4+Math.floor(Math.random()*4);
     for(let g=0;g<guardCount;g++){
-      const angle=Math.random()*Math.PI*2;
-      const radius=20+Math.random()*15;
-      const gx=pos.x+Math.cos(angle)*radius;
-      const gz=pos.z+Math.sin(angle)*radius;
-      const types=['swordsmen','spearmen','archers','horsemen'];
-      const type=types[Math.floor(Math.random()*types.length)];
-      const enemy=makeEnemyUnit(type,color,gx,gz,botNames[i]);
-      enemies.push(enemy);
+      const angle=Math.random()*Math.PI*2;const radius=20+Math.random()*15;
+      const gx=pos.x+Math.cos(angle)*radius;const gz=pos.z+Math.sin(angle)*radius;
+      const types=['swordsmen','spearmen','archers','horsemen'];const type=types[Math.floor(Math.random()*types.length)];
+      enemies.push(makeEnemyUnit(type,color,gx,gz,botNames[i]));
     }
-    bots.push({
-      name:botNames[i],color:color,hex:'#'+color.toString(16).padStart(6,'0'),
-      x:pos.x,z:pos.z,
-      gold:5000,castleLevel:1,wallsLevel:1,
-      units:{swordsmen:guardCount,spearmen:0,archers:0,horsemen:0},
-      buildings:{gold_mine:1,barracks:1,archery_range:0,stable:0},
-      aiTimer:0,alliance:null,
-      placedBuildings:[],
-      income:0
-    });
+    bots.push({name:botNames[i],color:color,hex:'#'+color.toString(16).padStart(6,'0'),x:pos.x,z:pos.z,gold:5000,castleLevel:1,wallsLevel:1,units:{swordsmen:guardCount,spearmen:0,archers:0,horsemen:0},buildings:{gold_mine:1,barracks:1,archery_range:0,stable:0},aiTimer:0,alliance:null,placedBuildings:[],income:0});
   });
 }
-
 function makeEnemyUnit(type,color,x,z,factionName){
-  const mesh=makeUnitMesh(type,color);
-  mesh.position.set(x,0,z);
-  scene.add(mesh);
-  return {
-    mesh,type,color,x,z,
-    hp:100,maxHp:100,dmg:20,speed:3,
-    state:'guard',target:null,attackCd:0,
-    faction:'enemy',factionName:factionName||'enemy',
-    walkPhase:Math.random()*Math.PI*2
-  };
+  const mesh=makeUnitMesh(type,color);mesh.position.set(x,0,z);scene.add(mesh);
+  // Добавляем HP бар
+  const hpBar=createHPBar();
+  mesh.add(hpBar);
+  return {mesh,type,color,x,z,hp:100,maxHp:100,dmg:20,speed:3,state:'guard',target:null,attackCd:0,faction:'enemy',factionName:factionName||'enemy',walkPhase:Math.random()*Math.PI*2,hpBar:hpBar,attackAnim:0,lastAttackTime:0};
 }
 
 const MAP=100000;
-const BUILDING_TYPES={
-  gold_mine:{name:'GOLD MINE',icon:'⛏️',cost:500,income:3.2,desc:'Выкапывает 3.20 золота/с'},
-  barracks:{name:'BARRACKS',icon:'🏠',cost:800,room:60,desc:'Дома 60 пехотинцев'},
-  archery_range:{name:'ARCHERY RANGE',icon:'🎯',cost:1200,room:38,desc:'Дома 38 лучников'},
-  stable:{name:'STABLE',icon:'🐴',cost:1500,room:25,desc:'Дома для 25 всадников'}
-};
-
-const game={
-  gold:5000,income:0,cap:5000,
-  units:{swordsmen:0,spearmen:0,archers:0,horsemen:0},
-  withMe:{swordsmen:0,spearmen:0,archers:0,horsemen:0},
-  gateOpen:false,
-  buildings:[
-    {id:'castle',type:'castle',name:'CASTLE',icon:'🏰',stars:1,max:false,cost:2000,desc:'Земля 450 × 450',x:0,z:0,hp:1000,maxHp:1000},
-    {id:'walls',type:'walls',name:'WALLS',icon:'🧱',stars:1,max:false,cost:1500,desc:'Королевские стены',x:0,z:0,hp:500,maxHp:500}
-  ],
-  placedBuildings:[],
-  recruit:[
-    {id:'swordsmen',name:'SWORDSMEN',icon:'⚔️',cost:173,time:8,hp:100,dmg:20,speed:3,color:0xffd700},
-    {id:'spearmen',name:'SPEARMEN',icon:'🗡️',cost:90,time:10,hp:80,dmg:15,speed:2.5,color:0x2e7d32},
-    {id:'archers',name:'ARCHERS',icon:'🏹',cost:304,time:12,hp:60,dmg:25,speed:2.5,color:0x556b2f},
-    {id:'horsemen',name:'HORSEMEN',icon:'🐎',cost:420,time:15,hp:150,dmg:30,speed:5,color:0xc0c0c0}
-  ],
-  formation:'line',order:'follow',
-  playerLevel:1,playerXP:0,xpToNext:100,
-  banditIncome:0,
-  playerOnHorse:true,
-  swordDrawn:false,
-  timeOfDay:0.35
-};
-
-const bots=[];
-const banditCamps=[];
-const enemies=[];
-const markers=[];
-
+const BUILDING_TYPES={gold_mine:{name:'GOLD MINE',icon:'⛏️',cost:500,income:3.2,desc:'Выкапывает 3.20 золота/с'},barracks:{name:'BARRACKS',icon:'🏠',cost:800,room:60,desc:'Дома 60 пехотинцев'},archery_range:{name:'ARCHERY RANGE',icon:'🎯',cost:1200,room:38,desc:'Дома 38 лучников'},stable:{name:'STABLE',icon:'🐴',cost:1500,room:25,desc:'Дома для 25 всадников'}};
+const game={gold:5000,income:0,cap:5000,units:{swordsmen:0,spearmen:0,archers:0,horsemen:0},withMe:{swordsmen:0,spearmen:0,archers:0,horsemen:0},gateOpen:false,buildings:[{id:'castle',type:'castle',name:'CASTLE',icon:'🏰',stars:1,max:false,cost:2000,desc:'Земля 450 × 450',x:0,z:0,hp:1000,maxHp:1000},{id:'walls',type:'walls',name:'WALLS',icon:'🧱',stars:1,max:false,cost:1500,desc:'Королевские стены',x:0,z:0,hp:500,maxHp:500}],placedBuildings:[],recruit:[{id:'swordsmen',name:'SWORDSMEN',icon:'⚔️',cost:173,time:8,hp:100,dmg:20,speed:3,color:0xffd700},{id:'spearmen',name:'SPEARMEN',icon:'🗡️',cost:90,time:10,hp:80,dmg:15,speed:2.5,color:0x2e7d32},{id:'archers',name:'ARCHERS',icon:'🏹',cost:304,time:12,hp:60,dmg:25,speed:2.5,color:0x556b2f},{id:'horsemen',name:'HORSEMEN',icon:'🐎',cost:420,time:15,hp:150,dmg:30,speed:5,color:0xc0c0c0}],formation:'line',order:'follow',playerLevel:1,playerXP:0,xpToNext:100,banditIncome:0,playerOnHorse:true,swordDrawn:false,timeOfDay:0.35};
+const bots=[],banditCamps=[],enemies=[],markers=[];
 function totalUnits(){return Object.values(game.units).reduce((a,b)=>a+b,0);}
 function totalWithMe(){return Object.values(game.withMe).reduce((a,b)=>a+b,0);}
 function fmt(n){return n.toLocaleString('ru-RU');}
@@ -670,85 +459,47 @@ let curTab='REALM';
 window.openKingdom=function(tab){document.getElementById('kingdomMenu').classList.add('show');switchTab(tab||'REALM');};
 window.closeKingdom=function(){document.getElementById('kingdomMenu').classList.remove('show');};
 window.switchTab=function(tab){curTab=tab;document.querySelectorAll('.kTab').forEach(t=>t.classList.toggle('sel',t.dataset.tab===tab));renderTab();};
-
 function renderTab(){
   const sub=document.getElementById('kSub');const title=document.getElementById('kTitle');const content=document.getElementById('kContent');
   if(curTab==='REALM'){
     title.textContent='THE KINGDOM';const bonus=getCastleBonus();
     sub.textContent='Уровень замка '+game.buildings[0].stars+' · '+(2+game.placedBuildings.length)+' здания · +'+bonus.income+'/с';
-    let html=game.buildings.map(b=>{
-      const btn=b.max?'<button class="kBtn max">MAX LEVEL</button>':'<button class="kBtn up" onclick="upgradeBuilding(\''+b.id+'\')">UPGRADE<br>'+fmt(b.cost)+'</button>';
-      return '<div class="kRow"><div class="kIcon">'+b.icon+'</div><div class="kInfo"><div class="kName">'+b.name+'</div><div class="kStars">'+starsStr(b.stars)+'</div><div class="kDesc">'+b.desc+'<br>HP: '+b.hp+'/'+b.maxHp+'</div></div><div class="kBtns"><button class="kBtn up" onclick="upgradeBuilding(\''+b.id+'\')" style="min-width:42px;width:42px" '+(b.max?'disabled':'')+'>🎯</button>'+btn+'</div></div>';
-    }).join('');
-    html+=game.placedBuildings.map((b,i)=>{
-      const bt=BUILDING_TYPES[b.type];const cost=Math.round(bt.cost*Math.pow(1.5,b.stars-1));
-      const btn=b.stars>=5?'<button class="kBtn max">MAX</button>':'<button class="kBtn up" onclick="upgradePlaced('+i+')">'+fmt(cost)+'</button>';
-      return '<div class="kRow"><div class="kIcon">'+bt.icon+'</div><div class="kInfo"><div class="kName">'+bt.name+' '+(i+1)+'</div><div class="kStars">'+starsStr(b.stars)+'</div><div class="kDesc">'+bt.desc+'</div></div><div class="kBtns"><button class="kBtn up" onclick="focusPlaced('+i+')">🎯</button>'+btn+'</div></div>';
-    }).join('');
+    let html=game.buildings.map(b=>{const btn=b.max?'<button class="kBtn max">MAX LEVEL</button>':'<button class="kBtn up" onclick="upgradeBuilding(\''+b.id+'\')">UPGRADE<br>'+fmt(b.cost)+'</button>';return '<div class="kRow"><div class="kIcon">'+b.icon+'</div><div class="kInfo"><div class="kName">'+b.name+'</div><div class="kStars">'+starsStr(b.stars)+'</div><div class="kDesc">'+b.desc+'<br>HP: '+b.hp+'/'+b.maxHp+'</div></div><div class="kBtns"><button class="kBtn up" onclick="upgradeBuilding(\''+b.id+'\')" style="min-width:42px;width:42px" '+(b.max?'disabled':'')+'>🎯</button>'+btn+'</div></div>';}).join('');
+    html+=game.placedBuildings.map((b,i)=>{const bt=BUILDING_TYPES[b.type];const cost=Math.round(bt.cost*Math.pow(1.5,b.stars-1));const btn=b.stars>=5?'<button class="kBtn max">MAX</button>':'<button class="kBtn up" onclick="upgradePlaced('+i+')">'+fmt(cost)+'</button>';return '<div class="kRow"><div class="kIcon">'+bt.icon+'</div><div class="kInfo"><div class="kName">'+bt.name+' '+(i+1)+'</div><div class="kStars">'+starsStr(b.stars)+'</div><div class="kDesc">'+bt.desc+'</div></div><div class="kBtns"><button class="kBtn up" onclick="focusPlaced('+i+')">🎯</button>'+btn+'</div></div>';}).join('');
     html+='<button class="kBtn big" onclick="openBuildMode()">🔨 OPEN THE BUILD MODE</button>';
     content.innerHTML=html;
   }
   else if(curTab==='RECRUIT'){
-    title.textContent='THE KINGDOM';sub.textContent=fmt(game.gold)+' золота для трат';
-    const room=calcRoom();
-    content.innerHTML=game.recruit.map(r=>{
-      const have=game.units[r.id]||0;const dis=game.gold<r.cost||room===0;
-      return '<div class="kRow"><div class="kIcon">'+r.icon+'</div><div class="kInfo"><div class="kName">'+r.name+'</div><div class="kDesc">'+have+' в эксплуатации</div><div class="kDesc">'+r.time+' сек · комната '+have+'/'+room+'</div></div><div class="kBtns" style="flex-direction:column"><button class="kBtn up" '+(dis?'style="opacity:.4"':'')+' onclick="hire(\''+r.id+'\',1)">HIRE '+fmt(r.cost)+'</button><button class="kBtn up" '+(dis?'style="opacity:.4"':'')+' onclick="hire(\''+r.id+'\',5)">HIRE 5</button></div></div>';
-    }).join('');
+    title.textContent='THE KINGDOM';sub.textContent=fmt(game.gold)+' золота для трат';const room=calcRoom();
+    content.innerHTML=game.recruit.map(r=>{const have=game.units[r.id]||0;const dis=game.gold<r.cost||room===0;return '<div class="kRow"><div class="kIcon">'+r.icon+'</div><div class="kInfo"><div class="kName">'+r.name+'</div><div class="kDesc">'+have+' в эксплуатации</div><div class="kDesc">'+r.time+' сек · комната '+have+'/'+room+'</div></div><div class="kBtns" style="flex-direction:column"><button class="kBtn up" '+(dis?'style="opacity:.4"':'')+' onclick="hire(\''+r.id+'\',1)">HIRE '+fmt(r.cost)+'</button><button class="kBtn up" '+(dis?'style="opacity:.4"':'')+' onclick="hire(\''+r.id+'\',5)">HIRE 5</button></div></div>';}).join('');
   }
   else if(curTab==='ARMY'){
     title.textContent='THE KINGDOM';sub.textContent=totalUnits()+' человек';
     let h='<div class="kRow"><div class="kIcon">🚪</div><div class="kInfo"><div class="kName">THE GATE</div><div class="kDesc">'+(game.gateOpen?'Открыты — все проходят.':'Закрыты — никто не пройдёт.')+'</div></div><button class="kBtn up" onclick="toggleGate()">'+(game.gateOpen?'SHUT':'OPEN')+'</button></div>';
     h+='<div style="font-size:13px;color:#9a9488;margin:14px 0 4px">MARCHING WITH YOU — '+totalWithMe()+' OF '+totalUnits()+'</div>';
-    game.recruit.forEach(r=>{
-      const tot=game.units[r.id]||0,wm=game.withMe[r.id]||0;
-      h+='<div class="kRow"><div class="kIcon">'+r.icon+'</div><div class="kInfo"><div class="kName">'+r.name+'</div><div class="kDesc">'+tot+' мужчин</div><div class="kStepper"><span style="font-size:12px;color:#9a9488">СО МНОЙ</span><button onclick="stepWith(\''+r.id+'\',-1)">−</button><span class="num">'+wm+'</span><button onclick="stepWith(\''+r.id+'\',1)">+</button><span style="font-size:12px;color:#9a9488;margin-left:8px">ДОМА</span><span class="num">'+(tot-wm)+'</span></div></div><div class="kBtns" style="flex-direction:column"><button class="kBtn" onclick="allWith(\''+r.id+'\',true)">ALL</button><button class="kBtn" onclick="allWith(\''+r.id+'\',false)">NONE</button></div></div>';
-    });
+    game.recruit.forEach(r=>{const tot=game.units[r.id]||0,wm=game.withMe[r.id]||0;h+='<div class="kRow"><div class="kIcon">'+r.icon+'</div><div class="kInfo"><div class="kName">'+r.name+'</div><div class="kDesc">'+tot+' мужчин</div><div class="kStepper"><span style="font-size:12px;color:#9a9488">СО МНОЙ</span><button onclick="stepWith(\''+r.id+'\',-1)">−</button><span class="num">'+wm+'</span><button onclick="stepWith(\''+r.id+'\',1)">+</button><span style="font-size:12px;color:#9a9488;margin-left:8px">ДОМА</span><span class="num">'+(tot-wm)+'</span></div></div><div class="kBtns" style="flex-direction:column"><button class="kBtn" onclick="allWith(\''+r.id+'\',true)">ALL</button><button class="kBtn" onclick="allWith(\''+r.id+'\',false)">NONE</button></div></div>';});
     content.innerHTML=h;
   }
   else if(curTab==='WAR'){
     title.textContent='THE KINGDOM';sub.textContent='Королевства и лагеря';
     let h='<div style="font-size:14px;color:#ffd700;margin-bottom:10px">🏰 КОРОЛЕВСТВА (мирные)</div>';
-    bots.forEach((b,i)=>{
-      const armyTotal=Object.values(b.units).reduce((s,v)=>s+v,0);
-      const allianceInfo=b.alliance?'<span style="color:#4ade80"> 🤝 '+b.alliance+'</span>':'';
-      h+='<div class="botRow" style="border-left-color:'+b.hex+'"><div><div class="nm">'+b.name+allianceInfo+'</div><div class="st">Замок ур.'+b.castleLevel+' · Армия: '+armyTotal+' · 💰'+fmt(b.gold)+'</div></div><button class="besBtn" onclick="focusBot('+i+')">🎯</button></div>';
-    });
+    bots.forEach((b,i)=>{const armyTotal=Object.values(b.units).reduce((s,v)=>s+v,0);const allianceInfo=b.alliance?'<span style="color:#4ade80"> 🤝 '+b.alliance+'</span>':'';h+='<div class="botRow" style="border-left-color:'+b.hex+'"><div><div class="nm">'+b.name+allianceInfo+'</div><div class="st">Замок ур.'+b.castleLevel+' · Армия: '+armyTotal+' · 💰'+fmt(b.gold)+'</div></div></div>';});
     h+='<div style="font-size:14px;color:#ffd700;margin:15px 0 10px">🏕️ ЛАГЕРЯ РАЗБОЙНИКОВ ('+banditCamps.filter(c=>c.captured).length+'/'+banditCamps.length+')</div>';
-    banditCamps.forEach((c,i)=>{
-      const alive=c.bandits?c.bandits.filter(b=>b.hp>0).length:0;
-      const status=c.captured?'<span style="color:#4ade80">✓ +'+c.income+'/с</span>':'<span style="color:#d8c98a">Охрана: '+alive+'/'+c.strength+' · +'+c.income+'/с</span>';
-      h+='<div class="campRow '+(c.captured?'captured':'')+'"><div><div class="nm">'+c.name+'</div><div class="st">'+status+'</div></div><button class="besBtn" onclick="focusCamp('+i+')" '+(c.captured?'disabled style="opacity:.4"':'')+'>🎯</button></div>';
-    });
+    banditCamps.forEach((c,i)=>{const alive=c.bandits?c.bandits.filter(b=>b.hp>0).length:0;const status=c.captured?'<span style="color:#4ade80">✓ +'+c.income+'/с</span>':'<span style="color:#d8c98a">Охрана: '+alive+'/'+c.strength+' · +'+c.income+'/с</span>';h+='<div class="campRow '+(c.captured?'captured':'')+'"><div><div class="nm">'+c.name+'</div><div class="st">'+status+'</div></div></div>';});
     content.innerHTML=h;
   }
   else if(curTab==='ALLIANCE'){
     title.textContent='THE KINGDOM';sub.textContent='Ваши союзники';
     let h='<div style="font-size:14px;color:#ffd700;margin-bottom:10px">🤝 СОЮЗНИКИ</div>';
     const allies=bots.filter(b=>b.alliance==='player');
-    if(allies.length===0){
-      h+='<div class="emptyMsg">У вас пока нет союзников.<br>Пригласите бота в альянс — и он перестанет быть нейтральным.</div>';
-    }else{
-      allies.forEach(b=>{
-        h+='<div class="botRow" style="border-left-color:#4ade80"><div><div class="nm">'+b.name+'</div><div class="st">Союзник · Армия: '+Object.values(b.units).reduce((s,v)=>s+v,0)+'</div></div></div>';
-      });
-    }
+    if(allies.length===0)h+='<div class="emptyMsg">У вас пока нет союзников.</div>';
+    else allies.forEach(b=>{h+='<div class="botRow" style="border-left-color:#4ade80"><div><div class="nm">'+b.name+'</div><div class="st">Союзник · Армия: '+Object.values(b.units).reduce((s,v)=>s+v,0)+'</div></div></div>';});
     h+='<div style="font-size:14px;color:#ffd700;margin:15px 0 10px">ПРИГЛАСИТЬ В АЛЬЯНС</div>';
-    bots.filter(b=>!b.alliance).forEach((b,i)=>{
-      h+='<div class="botRow" style="border-left-color:'+b.hex+'"><div><div class="nm">'+b.name+'</div><div class="st">💰'+fmt(b.gold)+' · Нейтральный</div></div><button class="besBtn" onclick="inviteAlly(\''+b.name+'\')">🤝 Пригласить</button></div>';
-    });
+    bots.filter(b=>!b.alliance).forEach((b,i)=>{h+='<div class="botRow" style="border-left-color:'+b.hex+'"><div><div class="nm">'+b.name+'</div><div class="st">💰'+fmt(b.gold)+' · Нейтральный</div></div><button class="besBtn" onclick="inviteAlly(\''+b.name+'\')">🤝 Пригласить</button></div>';});
     content.innerHTML=h;
   }
 }
-
-window.inviteAlly=function(name){
-  const bot=bots.find(b=>b.name===name);
-  if(!bot)return;
-  bot.alliance='player';
-  toast('🤝 '+name+' вступил в ваш альянс!');
-  renderTab();
-};
-
+window.inviteAlly=function(name){const bot=bots.find(b=>b.name===name);if(!bot)return;bot.alliance='player';toast('🤝 '+name+' вступил в ваш альянс!');renderTab();};
 window.upgradeBuilding=function(id){const b=game.buildings.find(x=>x.id===id);if(!b||b.max)return;if(game.gold<b.cost){toast('Нужно '+fmt(b.cost)+' золота');return;}game.gold-=b.cost;b.stars++;b.cost=Math.round(b.cost*1.8);b.maxHp+=500;b.hp=b.maxHp;if(b.stars>=5)b.max=true;renderTab();updateHUD();toast('🏰 Улучшено до ур. '+b.stars);};
 window.upgradePlaced=function(idx){const b=game.placedBuildings[idx];const bt=BUILDING_TYPES[b.type];const cost=Math.round(bt.cost*Math.pow(1.5,b.stars-1));if(game.gold<cost){toast('Нужно '+fmt(cost)+' золота');return;}game.gold-=cost;b.stars++;renderTab();updateHUD();toast(bt.name+' ур. '+b.stars);};
 window.hire=function(id,n){
@@ -769,56 +520,27 @@ window.focusBuildingById=function(id){const b=game.buildings.find(x=>x.id===id);
 window.focusPlaced=function(idx){const b=game.placedBuildings[idx];if(b){center.set(b.x,0,b.z);toast('Здание найдено');}};
 window.focusCamp=function(i){const c=banditCamps[i];if(c){playerPos.x=c.x+15;playerPos.z=c.z+15;center.set(c.x,0,c.z);toast('К лагерю: '+c.name);}};
 window.focusBot=function(i){const b=bots[i];if(b){playerPos.x=b.x+25;playerPos.z=b.z+25;center.set(b.x,0,b.z);toast('К замку: '+b.name);}};
-
 function updateBots(dt){
-  bots.forEach(b=>{
-    b.aiTimer+=dt;
-    if(b.aiTimer<3)return;
-    b.aiTimer=0;
-    const mineIncome=(b.buildings.gold_mine||0)*3.2;
-    b.gold+=mineIncome*3;
-    if((b.buildings.gold_mine||0)<3&&b.gold>=500){
-      b.gold-=500;b.buildings.gold_mine=(b.buildings.gold_mine||0)+1;
-      b.income+=3.2;
-    }
-    else if((b.buildings.barracks||0)<2&&b.gold>=800){
-      b.gold-=800;b.buildings.barracks=(b.buildings.barracks||0)+1;
-    }
-    else if((b.buildings.barracks||0)>0&&b.gold>=173){
-      const types=['swordsmen','spearmen','archers','horsemen'];
-      const t=types[Math.floor(Math.random()*types.length)];
-      const cost=game.recruit.find(r=>r.id===t).cost;
-      const totalArmy=Object.values(b.units).reduce((s,v)=>s+v,0);
-      if(b.gold>=cost&&totalArmy<20){
-        b.gold-=cost;b.units[t]=(b.units[t]||0)+1;
-      }
-    }
-    else if(b.gold>=2000&&b.castleLevel<5){
-      b.gold-=2000;b.castleLevel++;
-    }
-    else if((b.buildings.archery_range||0)<1&&b.gold>=1200){
-      b.gold-=1200;b.buildings.archery_range=(b.buildings.archery_range||0)+1;
-    }
-    else if((b.buildings.stable||0)<1&&b.gold>=1500){
-      b.gold-=1500;b.buildings.stable=(b.buildings.stable||0)+1;
-    }
+  bots.forEach(b=>{b.aiTimer+=dt;if(b.aiTimer<3)return;b.aiTimer=0;const mineIncome=(b.buildings.gold_mine||0)*3.2;b.gold+=mineIncome*3;
+    if((b.buildings.gold_mine||0)<3&&b.gold>=500){b.gold-=500;b.buildings.gold_mine=(b.buildings.gold_mine||0)+1;b.income+=3.2;}
+    else if((b.buildings.barracks||0)<2&&b.gold>=800){b.gold-=800;b.buildings.barracks=(b.buildings.barracks||0)+1;}
+    else if((b.buildings.barracks||0)>0&&b.gold>=173){const types=['swordsmen','spearmen','archers','horsemen'];const t=types[Math.floor(Math.random()*types.length)];const cost=game.recruit.find(r=>r.id===t).cost;const totalArmy=Object.values(b.units).reduce((s,v)=>s+v,0);if(b.gold>=cost&&totalArmy<20){b.gold-=cost;b.units[t]=(b.units[t]||0)+1;}}
+    else if(b.gold>=2000&&b.castleLevel<5){b.gold-=2000;b.castleLevel++;}
+    else if((b.buildings.archery_range||0)<1&&b.gold>=1200){b.gold-=1200;b.buildings.archery_range=(b.buildings.archery_range||0)+1;}
+    else if((b.buildings.stable||0)<1&&b.gold>=1500){b.gold-=1500;b.buildings.stable=(b.buildings.stable||0)+1;}
   });
 }
-
 window.toggleCmdPanel=function(){document.getElementById('cmdPanel').classList.toggle('show');document.getElementById('vsPanel').classList.toggle('open');const open=document.getElementById('cmdPanel').classList.contains('show');document.getElementById('vsArrow').textContent=open?'⌃':'⌄';};
 window.setFormation=function(f,el){game.formation=f;document.querySelectorAll('.formationBtn').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');document.getElementById('vsSub').textContent=orderName()+' · '+formName(f);};
 window.setOrder=function(o,el){game.order=o;document.querySelectorAll('.orderBtn').forEach(b=>b.classList.remove('sel'));el.classList.add('sel');document.getElementById('vsSub').textContent=orderName()+' · '+formName(game.formation);toast('Приказ: '+orderName());};
 function orderName(){return {hold:'Удерживать',attack:'Атака',follow:'Следовать',defend:'Защита'}[game.order];}
 function formName(f){return {line:'Линия',column:'Строка',square:'Квадрат',wedge:'Треугольник'}[f];}
-
 function updateVS(){
   document.getElementById('vsMine').textContent=totalWithMe();
-  const enemyTotal=enemies.filter(e=>e.hp>0).length;
-  document.getElementById('vsEnemy').textContent=enemyTotal;
+  document.getElementById('vsEnemy').textContent=enemies.filter(e=>e.hp>0).length;
   const bonus=getCastleBonus();
   document.getElementById('limitVal').textContent='⭐ Ур.'+game.playerLevel+' · '+totalUnits()+'/'+bonus.cap;
 }
-
 let chatMessages=[{who:'sys',text:'Добро пожаловать! ⚔️'}];
 window.toggleChat=function(){const p=document.getElementById('chatPanel');p.classList.toggle('show');if(p.classList.contains('show')){renderChat();document.getElementById('chatInput').focus();}};
 window.sendChat=function(){const inp=document.getElementById('chatInput');const t=inp.value.trim();if(!t)return;chatMessages.push({who:'me',text:t});inp.value='';renderChat();};
@@ -838,6 +560,35 @@ let sunLight,ambientLight,hemiLight;
 let torchLights=[];
 let cameraAutoFollow=true;
 let strikeAnim=0;
+let castleBasePos={x:0,z:0};
+
+// === HP БАР ===
+function createHPBar(){
+  const group=new THREE.Group();
+  // Фон (чёрный)
+  const bg=new THREE.Mesh(new THREE.PlaneGeometry(1.2,0.15),new THREE.MeshBasicMaterial({color:0x000000}));
+  bg.position.y=3.2;
+  group.add(bg);
+  // Заполнение (зелёное)
+  const fill=new THREE.Mesh(new THREE.PlaneGeometry(1.18,0.13),new THREE.MeshBasicMaterial({color:0x4ade80}));
+  fill.position.y=3.2;fill.position.z=0.01;
+  group.add(fill);
+  group.userData.fill=fill;
+  group.userData.bg=bg;
+  return group;
+}
+
+function updateHPBar(unit){
+  if(!unit.hpBar)return;
+  const hpPercent=Math.max(0,unit.hp/unit.maxHp);
+  const fill=unit.hpBar.userData.fill;
+  fill.scale.x=hpPercent;
+  fill.position.x=-(1-hpPercent)*0.59;
+  // Меняем цвет при низком HP
+  if(hpPercent<0.3)fill.material.color.setHex(0xdc2626);
+  else if(hpPercent<0.6)fill.material.color.setHex(0xfbbf24);
+  else fill.material.color.setHex(0x4ade80);
+}
 
 function init3D(){
   const canvas=document.getElementById('gameCanvas');
@@ -851,23 +602,18 @@ function init3D(){
   sunLight=new THREE.DirectionalLight(0xffe6c0,0.9);sunLight.position.set(60,120,40);sunLight.castShadow=true;
   sunLight.shadow.camera.left=-120;sunLight.shadow.camera.right=120;sunLight.shadow.camera.top=120;sunLight.shadow.camera.bottom=-120;sunLight.shadow.mapSize.set(1024,1024);scene.add(sunLight);
   hemiLight=new THREE.HemisphereLight(0x87ceeb,0x362907,0.4);scene.add(hemiLight);
-  buildGround();buildCastle(playerPos.x,playerPos.z);buildWoodenWalls();buildGate();buildSnow();buildStarField();buildTrees();buildMountains();
+  buildGround();buildCastle(playerPos.x,playerPos.z);buildWoodenWalls();buildGate();buildSnow();buildStarField();buildTrees();buildMountains();buildRivers();buildHills();
+  castleBasePos={x:playerPos.x,z:playerPos.z};
   canvas.addEventListener('mousedown',e=>drag={x:e.clientX,y:e.clientY});
   addEventListener('mouseup',()=>drag=null);
-  addEventListener('mousemove',e=>{
-    if(drag){cameraAutoFollow=false;orbit.theta-=(e.clientX-drag.x)*0.005;orbit.phi=Math.max(0.3,Math.min(1.4,orbit.phi-(e.clientY-drag.y)*0.005));drag={x:e.clientX,y:e.clientY};}
-  });
+  addEventListener('mousemove',e=>{if(drag){cameraAutoFollow=false;orbit.theta-=(e.clientX-drag.x)*0.005;orbit.phi=Math.max(0.3,Math.min(1.4,orbit.phi-(e.clientY-drag.y)*0.005));drag={x:e.clientX,y:e.clientY};}});
   canvas.addEventListener('wheel',e=>{orbit.dist=Math.max(8,Math.min(80,orbit.dist+e.deltaY*0.05));},{passive:true});
   let tDist=0;
   canvas.addEventListener('touchstart',e=>{if(e.touches.length===1)drag={x:e.touches[0].clientX,y:e.touches[0].clientY};else if(e.touches.length===2){drag=null;tDist=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);}},{passive:true});
-  canvas.addEventListener('touchmove',e=>{
-    if(e.touches.length===1&&drag){cameraAutoFollow=false;orbit.theta-=(e.touches[0].clientX-drag.x)*0.006;orbit.phi=Math.max(0.3,Math.min(1.4,orbit.phi-(e.touches[0].clientY-drag.y)*0.006));drag={x:e.touches[0].clientX,y:e.touches[0].clientY};}
-    else if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);orbit.dist=Math.max(8,Math.min(80,orbit.dist-(d-tDist)*0.2));tDist=d;}
-  },{passive:true});
+  canvas.addEventListener('touchmove',e=>{if(e.touches.length===1&&drag){cameraAutoFollow=false;orbit.theta-=(e.touches[0].clientX-drag.x)*0.006;orbit.phi=Math.max(0.3,Math.min(1.4,orbit.phi-(e.touches[0].clientY-drag.y)*0.006));drag={x:e.touches[0].clientX,y:e.touches[0].clientY};}else if(e.touches.length===2){const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);orbit.dist=Math.max(8,Math.min(80,orbit.dist-(d-tDist)*0.2));tDist=d;}},{passive:true});
   canvas.addEventListener('touchend',()=>drag=null);
   addEventListener('keydown',e=>{if(document.activeElement&&document.activeElement.id==='chatInput')return;keys[e.code]=true;if(e.code==='KeyG')toggleGate();if(e.code==='KeyH')toggleHorse();if(e.code==='KeyM')toggleSword();if(e.code==='Space'){e.preventDefault();strike();}});
   addEventListener('keyup',e=>keys[e.code]=false);
-  // ИСПРАВЛЕНИЕ: сброс клавиш при потере фокуса
   addEventListener('blur',()=>{keys={};joyVec={x:0,y:0};});
   const ci=document.getElementById('chatInput');ci.addEventListener('focus',()=>chatFocused=true);ci.addEventListener('blur',()=>chatFocused=false);
   setupJoystick();
@@ -883,66 +629,114 @@ function buildSnow(){const N=800,pos=new Float32Array(N*3);for(let i=0;i<N;i++){
 function buildStarField(){const N=600,pos=new Float32Array(N*3);for(let i=0;i<N;i++){const a=Math.random()*Math.PI*2,b=Math.random()*Math.PI;const r=800;pos[i*3]=Math.sin(b)*Math.cos(a)*r;pos[i*3+1]=Math.abs(Math.cos(b))*r;pos[i*3+2]=Math.sin(b)*Math.sin(a)*r;}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));starField=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:2,transparent:true,opacity:0}));scene.add(starField);}
 
 function buildTrees(){
-  const groves=25;
-  for(let g=0;g<groves;g++){
-    const gx=(Math.random()-0.5)*2500;const gz=(Math.random()-0.5)*2500;
-    if(Math.abs(gx-playerPos.x)<200&&Math.abs(gz-playerPos.z)<200)continue;
-    const count=3+Math.floor(Math.random()*6);
+  const groveCount=8;
+  for(let g=0;g<groveCount;g++){
+    const gx=(Math.random()-0.5)*3000;const gz=(Math.random()-0.5)*3000;
+    if(Math.abs(gx-playerPos.x)<250&&Math.abs(gz-playerPos.z)<250)continue;
+    const count=50+Math.floor(Math.random()*30);
     for(let i=0;i<count;i++){
-      const x=gx+(Math.random()-0.5)*30;const z=gz+(Math.random()-0.5)*30;
+      const angle=Math.random()*Math.PI*2;const radius=Math.random()*50;
+      const x=gx+Math.cos(angle)*radius;const z=gz+Math.sin(angle)*radius;
       if(Math.abs(x-playerPos.x)<100&&Math.abs(z-playerPos.z)<100)continue;
       makeSnowTree(x,z);
     }
   }
 }
 function makeSnowTree(x,z){
-  const g=new THREE.Group();const h=6+Math.random()*5;const trunkR=0.3+Math.random()*0.2;
-  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(trunkR*0.7,trunkR,h*0.5,8),new THREE.MeshStandardMaterial({color:0x3a2818,roughness:0.95}));
+  const g=new THREE.Group();const h=5+Math.random()*4;const trunkR=0.25+Math.random()*0.15;
+  const trunk=new THREE.Mesh(new THREE.CylinderGeometry(trunkR*0.7,trunkR,h*0.5,6),new THREE.MeshStandardMaterial({color:0x3a2818,roughness:0.95}));
   trunk.position.y=h*0.25;trunk.castShadow=true;g.add(trunk);
-  const layers=3+Math.floor(Math.random()*2);const baseR=2+Math.random()*0.8;
+  const layers=3+Math.floor(Math.random()*2);const baseR=1.5+Math.random()*0.6;
   for(let i=0;i<layers;i++){
-    const t=i/layers;const y=h*0.45+i*(h*0.55/layers);const r=baseR*(1-t*0.7);const layerH=h*0.25;
-    const branch=new THREE.Mesh(new THREE.ConeGeometry(r,layerH,8),new THREE.MeshStandardMaterial({color:0x2a3a1a,roughness:0.9}));
+    const t=i/layers;const y=h*0.45+i*(h*0.55/layers);const r=baseR*(1-t*0.7);const layerH=h*0.22;
+    const branch=new THREE.Mesh(new THREE.ConeGeometry(r,layerH,6),new THREE.MeshStandardMaterial({color:0x2a3a1a,roughness:0.9}));
     branch.position.y=y;branch.castShadow=true;g.add(branch);
-    const snow=new THREE.Mesh(new THREE.ConeGeometry(r*1.05,layerH*0.4,8),new THREE.MeshStandardMaterial({color:0xf5f8ff,roughness:0.85}));
+    const snow=new THREE.Mesh(new THREE.ConeGeometry(r*1.05,layerH*0.35,6),new THREE.MeshStandardMaterial({color:0xf5f8ff,roughness:0.85}));
     snow.position.y=y+layerH*0.3;snow.castShadow=true;g.add(snow);
   }
-  const topSnow=new THREE.Mesh(new THREE.SphereGeometry(baseR*0.3,8,6),new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.9}));
+  const topSnow=new THREE.Mesh(new THREE.SphereGeometry(baseR*0.25,6,5),new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.9}));
   topSnow.position.y=h*0.95;g.add(topSnow);
   g.position.set(x,0,z);scene.add(g);
-  obstacles.push({type:'circle',x,z,r:baseR*0.6});
+  obstacles.push({type:'circle',x,z,r:baseR*0.5});
 }
 
 function buildMountains(){
-  const ranges=18;
+  const ranges=20;
   for(let r=0;r<ranges;r++){
-    const angle=(r/ranges)*Math.PI*2+(Math.random()-0.5)*0.3;const dist=900+Math.random()*600;
+    const angle=(r/ranges)*Math.PI*2+(Math.random()-0.5)*0.3;const dist=1000+Math.random()*1500;
     const cx=Math.cos(angle)*dist;const cz=Math.sin(angle)*dist;
     const peaks=2+Math.floor(Math.random()*4);
     for(let p=0;p<peaks;p++){
-      const ox=(Math.random()-0.5)*120;const oz=(Math.random()-0.5)*120;
-      const h=30+Math.random()*70;makeSnowMountain(cx+ox,cz+oz,h);
+      const ox=(Math.random()-0.5)*150;const oz=(Math.random()-0.5)*150;
+      const h=30+Math.random()*80;makeSnowMountain(cx+ox,cz+oz,h);
     }
   }
 }
 function makeSnowMountain(x,z,h){
   const g=new THREE.Group();const baseR=h*0.9;
-  const rock=new THREE.Mesh(new THREE.ConeGeometry(baseR,h,8),new THREE.MeshStandardMaterial({color:0x7a7580,roughness:0.95,flatShading:true}));
+  const rock=new THREE.Mesh(new THREE.ConeGeometry(baseR,h,6),new THREE.MeshStandardMaterial({color:0x7a7580,roughness:0.95,flatShading:true}));
   rock.position.y=h/2;rock.castShadow=true;rock.receiveShadow=true;g.add(rock);
   const midR=baseR*0.75;const midH=h*0.7;
-  const midRock=new THREE.Mesh(new THREE.ConeGeometry(midR,midH,8),new THREE.MeshStandardMaterial({color:0x6a6570,roughness:0.95,flatShading:true}));
+  const midRock=new THREE.Mesh(new THREE.ConeGeometry(midR,midH,6),new THREE.MeshStandardMaterial({color:0x6a6570,roughness:0.95,flatShading:true}));
   midRock.position.y=midH/2;midRock.castShadow=true;g.add(midRock);
   const snowR=baseR*0.35;const snowH=h*0.35;
-  const snow=new THREE.Mesh(new THREE.ConeGeometry(snowR,snowH,8),new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.85,flatShading:true}));
+  const snow=new THREE.Mesh(new THREE.ConeGeometry(snowR,snowH,6),new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.85,flatShading:true}));
   snow.position.y=h-snowH/2;g.add(snow);
-  const snowBand=new THREE.Mesh(new THREE.ConeGeometry(baseR*0.5,h*0.15,8),new THREE.MeshStandardMaterial({color:0xf0f0f5,roughness:0.9}));
+  const snowBand=new THREE.Mesh(new THREE.ConeGeometry(baseR*0.5,h*0.15,6),new THREE.MeshStandardMaterial({color:0xf0f0f5,roughness:0.9}));
   snowBand.position.y=h*0.6;g.add(snowBand);
   for(let i=0;i<3;i++){
     const a=Math.random()*Math.PI*2;const d=baseR*0.5+Math.random()*baseR*0.3;
     const stone=new THREE.Mesh(new THREE.DodecahedronGeometry(1+Math.random()*2,0),new THREE.MeshStandardMaterial({color:0x5a5560,roughness:0.95,flatShading:true}));
     stone.position.set(Math.cos(a)*d,0.5+Math.random(),Math.sin(a)*d);stone.rotation.set(Math.random(),Math.random(),Math.random());stone.castShadow=true;g.add(stone);
   }
-  g.position.set(x,0,z);scene.add(g);obstacles.push({type:'circle',x,z,r:baseR*0.8});
+  g.position.set(x,0,z);scene.add(g);
+  obstacles.push({type:'circle',x,z,r:baseR*0.8});
+}
+
+function buildRivers(){
+  const riverCount=4;
+  for(let r=0;r<riverCount;r++){
+    const startX=(Math.random()-0.5)*3000;const startZ=(Math.random()-0.5)*3000;
+    const segments=6+Math.floor(Math.random()*4);const segLength=80+Math.random()*60;
+    let angle=Math.random()*Math.PI*2;let cx=startX,cz=startZ;
+    const riverMat=new THREE.MeshStandardMaterial({color:0xadd8e6,roughness:0.3,metalness:0.4,transparent:true,opacity:0.85});
+    const bankMat=new THREE.MeshStandardMaterial({color:0x8b7355,roughness:0.95});
+    for(let s=0;s<segments;s++){
+      angle+=(Math.random()-0.5)*0.8;
+      const nx=cx+Math.cos(angle)*segLength;const nz=cz+Math.sin(angle)*segLength;
+      const mx=(cx+nx)/2;const mz=(cz+nz)/2;
+      const len=Math.hypot(nx-cx,nz-cz);const rot=Math.atan2(nz-cz,nx-cx);
+      let canPlace=true;
+      for(const obs of obstacles){
+        if(obs.type==='circle'){const d=Math.hypot(mx-obs.x,mz-obs.z);if(d<obs.r+10){canPlace=false;break;}}
+      }
+      if(canPlace){
+        const river=new THREE.Mesh(new THREE.BoxGeometry(len,0.1,12),riverMat);
+        river.position.set(mx,0.05,mz);river.rotation.y=-rot;river.receiveShadow=true;scene.add(river);
+        const bankL=new THREE.Mesh(new THREE.BoxGeometry(len,0.3,2),bankMat);bankL.position.set(mx+Math.cos(rot+Math.PI/2)*7,0.15,mz+Math.sin(rot+Math.PI/2)*7);bankL.rotation.y=-rot;scene.add(bankL);
+        const bankR=new THREE.Mesh(new THREE.BoxGeometry(len,0.3,2),bankMat);bankR.position.set(mx-Math.cos(rot+Math.PI/2)*7,0.15,mz-Math.sin(rot+Math.PI/2)*7);bankR.rotation.y=-rot;scene.add(bankR);
+      }
+      cx=nx;cz=nz;
+    }
+  }
+}
+
+function buildHills(){
+  const hillCount=20;
+  const hillMat=new THREE.MeshStandardMaterial({color:0xd8e0d8,roughness:0.95});
+  const snowMat=new THREE.MeshStandardMaterial({color:0xf5f8ff,roughness:0.9});
+  for(let h=0;h<hillCount;h++){
+    const x=(Math.random()-0.5)*3000;const z=(Math.random()-0.5)*3000;
+    if(Math.abs(x-playerPos.x)<150&&Math.abs(z-playerPos.z)<150)continue;
+    const radius=20+Math.random()*30;const height=5+Math.random()*10;
+    const hill=new THREE.Mesh(new THREE.SphereGeometry(radius,6,5,0,Math.PI*2,0,Math.PI/2),hillMat);
+    hill.position.set(x,height*0.3,z);hill.scale.y=height/radius;hill.castShadow=true;hill.receiveShadow=true;scene.add(hill);
+    if(height>8){
+      const snowCap=new THREE.Mesh(new THREE.SphereGeometry(radius*0.5,6,5,0,Math.PI*2,0,Math.PI/2),snowMat);
+      snowCap.position.set(x,height*0.7,z);snowCap.scale.y=(height*0.3)/(radius*0.5);scene.add(snowCap);
+    }
+    obstacles.push({type:'circle',x,z,r:radius*0.7});
+  }
 }
 
 function createBanditCamps(){
@@ -958,13 +752,12 @@ function createBanditCamps(){
       const a=(b/strength)*Math.PI*2;const r=5+Math.random()*3;const bx=Math.cos(a)*r,bz=Math.sin(a)*r;
       const body=new THREE.Mesh(new THREE.BoxGeometry(0.6,1.2,0.4),new THREE.MeshStandardMaterial({color:0x4a2f1a}));body.position.set(bx,0.6,bz);body.castShadow=true;g.add(body);
       const head=new THREE.Mesh(new THREE.SphereGeometry(0.25,6,6),new THREE.MeshStandardMaterial({color:0xffdbac}));head.position.set(bx,1.4,bz);g.add(head);
-      const enemy={mesh:body,hp:60,x:p.x+bx,z:p.z+bz,camp,faction:'bandit',dmg:15,speed:2.5,attackCd:0,walkPhase:Math.random()*Math.PI*2};
+      const enemy={mesh:body,hp:60,maxHp:60,x:p.x+bx,z:p.z+bz,camp,faction:'bandit',dmg:15,speed:2.5,attackCd:0,walkPhase:Math.random()*Math.PI*2,attackAnim:0,lastAttackTime:0};
       enemies.push(enemy);camp.bandits.push(enemy);
     }
     g.position.set(p.x,0,p.z);scene.add(g);camp.mesh=g;banditCamps.push(camp);
   });
 }
-
 function makeLabelSprite(text){
   const c=document.createElement('canvas');c.width=256;c.height=96;const x=c.getContext('2d');
   x.fillStyle='rgba(20,18,28,0.92)';roundRect(x,8,8,240,80,12);x.fill();
@@ -975,9 +768,7 @@ function makeLabelSprite(text){
   const sp=new THREE.Sprite(mat);sp.scale.set(20,7.5,1);return sp;
 }
 function roundRect(x,X,Y,W,H,R){x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+W,Y,X+W,Y+H,R);x.arcTo(X+W,Y+H,X,Y+H,R);x.arcTo(X,Y+H,X,Y,R);x.arcTo(X,Y,X+W,Y,R);x.closePath();}
-function createMarkers(){
-  banditCamps.forEach(c=>{const sp=makeLabelSprite('🏕️ '+c.name);sp.position.set(c.x,12,c.z);sp.visible=false;scene.add(sp);markers.push({sprite:sp,x:c.x,z:c.z});});
-}
+function createMarkers(){banditCamps.forEach(c=>{const sp=makeLabelSprite('🏕️ '+c.name);sp.position.set(c.x,12,c.z);sp.visible=false;scene.add(sp);markers.push({sprite:sp,x:c.x,z:c.z});});}
 function updateMarkers(){markers.forEach(m=>{const d=Math.hypot(playerPos.x-m.x,playerPos.z-m.z);m.sprite.visible=d<400;});}
 
 function createPlayerKnight(){
@@ -992,18 +783,15 @@ function createPlayerKnight(){
   const mk=(w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;lordMesh.add(o);return o;};
   mk(0.26,0.55,0.26,-0.18,0.275,0,dark); mk(0.26,0.55,0.26,0.18,0.275,0,dark);
   mk(0.28,0.18,0.34,-0.18,0.09,0.04,bootM); mk(0.28,0.18,0.34,0.18,0.09,0.04,bootM);
-  mk(0.82,0.14,0.5,0,0.86,0,beltM);
-  mk(0.78,0.95,0.46,0,1.4,0,armor);
-  mk(0.6,0.5,0.1,0,1.55,0.24,dark);
-  mk(0.7,0.18,0.5,0,1.95,0,dark);
+  mk(0.82,0.14,0.5,0,0.86,0,beltM);mk(0.78,0.95,0.46,0,1.4,0,armor);
+  mk(0.6,0.5,0.1,0,1.55,0.24,dark);mk(0.7,0.18,0.5,0,1.95,0,dark);
   const cape=mk(0.95,1.5,0.12,0,1.35,-0.3,dark); cape.rotation.x=0.08;
   mk(0.22,0.85,0.22,-0.5,1.45,0,armor); mk(0.22,0.85,0.22,0.5,1.45,0,armor);
   mk(0.24,0.2,0.24,-0.5,0.95,0,black); mk(0.24,0.2,0.24,0.5,0.95,0,black);
   mk(0.5,0.5,0.45,0,2.3,0,skin);
   mk(0.08,0.08,0.04,-0.12,2.35,0.23,black); mk(0.08,0.08,0.04,0.12,2.35,0.23,black);
   mk(0.06,0.1,0.08,0,2.25,0.25,skin);
-  mk(0.5,0.22,0.1,0,2.15,0.22,black);
-  mk(0.52,0.2,0.47,0,2.62,0,black);
+  mk(0.5,0.22,0.1,0,2.15,0.22,black);mk(0.52,0.2,0.47,0,2.62,0,black);
   mk(0.12,0.35,0.12,-0.1,2.85,0.1,black); mk(0.12,0.4,0.12,0.05,2.9,0,black); mk(0.12,0.3,0.12,0.15,2.8,-0.05,black);
   mk(0.45,0.4,0.1,0,2.4,-0.25,black);
   const sheath=mk(0.12,1.1,0.12,0.25,1.6,-0.32,beltM); sheath.rotation.z=-0.3;
@@ -1013,7 +801,6 @@ function createPlayerKnight(){
   const grip=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.28,0.08),new THREE.MeshStandardMaterial({color:0x3a2818}));grip.position.y=-0.1;swordMesh.add(grip);
   swordMesh.position.set(0.6,1.2,0.25);swordMesh.rotation.z=-0.4;swordMesh.visible=false;lordMesh.add(swordMesh);
   playerGroup.add(lordMesh);
-
   horseMesh=new THREE.Group();
   const hMat=new THREE.MeshStandardMaterial({color:0xf5f5f5,roughness:0.75});
   const hoofM=new THREE.MeshStandardMaterial({color:0x1a1208,roughness:0.9});
@@ -1043,39 +830,23 @@ function createPlayerKnight(){
   scene.add(playerGroup);
   applyRideState();
 }
-
 function applyRideState(){
   if(game.playerOnHorse){horseMesh.visible=true;horseMesh.position.set(0,0,0);lordMesh.position.set(0,1.4,0);lordMesh.scale.set(0.85,0.85,0.85);}
   else{horseMesh.visible=true;horseMesh.position.set(1.5,0,0);lordMesh.position.set(0,0,0);lordMesh.scale.set(1,1,1);}
 }
 window.toggleHorse=function(){game.playerOnHorse=!game.playerOnHorse;applyRideState();document.getElementById('horseBtn').classList.toggle('on',game.playerOnHorse);toast(game.playerOnHorse?'🐎 Вы сели на коня':'🚶 Вы слезли с коня');};
 window.toggleSword=function(){game.swordDrawn=!game.swordDrawn;swordMesh.visible=game.swordDrawn;document.getElementById('swordBtn').classList.toggle('on',game.swordDrawn);document.getElementById('strikeBtn').disabled=!game.swordDrawn;toast(game.swordDrawn?'🗡️ Меч достанут!':'🗡️ Меч убран');};
-
 window.strike=function(){
   if(!game.swordDrawn){toast('Сначала достаньте меч 🗡️');return;}
-  strikeAnim=1.0;
-  setTimeout(()=>{strikeAnim=0;},500);
+  strikeAnim=1.0;setTimeout(()=>{strikeAnim=0;},500);
   let best=null,bd=6;
-  enemies.forEach(e=>{
-    if(e.hp<=0)return;
-    const d=Math.hypot(e.x-playerPos.x,e.z-playerPos.z);
-    if(d<bd){bd=d;best=e;}
-  });
+  enemies.forEach(e=>{if(e.hp<=0)return;const d=Math.hypot(e.x-playerPos.x,e.z-playerPos.z);if(d<bd){bd=d;best=e;}});
   if(best){
     best.hp-=40;
     if(best.hp<=0){
-      scene.remove(best.mesh);
-      const idx=enemies.indexOf(best);
-      if(idx>-1)enemies.splice(idx,1);
+      scene.remove(best.mesh);const idx=enemies.indexOf(best);if(idx>-1)enemies.splice(idx,1);
       addXP(20);game.gold+=30;
-      if(best.camp){
-        const alive=best.camp.bandits.filter(b=>b.hp>0).length;
-        if(alive===0&&!best.camp.captured){
-          best.camp.captured=true;game.banditIncome+=best.camp.income;
-          best.camp.mesh.children[0].material.color.setHex(0x4ade80);
-          toast('🏕️ '+best.camp.name+' зачищен! +'+best.camp.income+'/с');
-        }
-      }
+      if(best.camp){const alive=best.camp.bandits.filter(b=>b.hp>0).length;if(alive===0&&!best.camp.captured){best.camp.captured=true;game.banditIncome+=best.camp.income;best.camp.mesh.children[0].material.color.setHex(0x4ade80);toast('🏕️ '+best.camp.name+' зачищен! +'+best.camp.income+'/с');}}
     }
     toast('⚔️ Удар! Враг ранен');
   }else{toast('💨 Мимо — врагов рядом нет');}
@@ -1093,48 +864,49 @@ function pushBox(pos,cx,cz,hw,hh,r){const dx=pos.x-cx,dz=pos.z-cz;const ox=(hw+r
 
 function makeUnitMesh(type,color){
   const g=new THREE.Group();const size=0.7;
-  const skin=new THREE.MeshStandardMaterial({color:0xffdbac});
-  const metal=new THREE.MeshStandardMaterial({color:0x808080,metalness:0.7});
-  const bootM=new THREE.MeshStandardMaterial({color:0x1a1208});
-  const gloveM=new THREE.MeshStandardMaterial({color:0x3a2818});
-  const mk=(w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;g.add(o);return o;};
+  const skin=new THREE.MeshStandardMaterial({color:0xffdbac});const metal=new THREE.MeshStandardMaterial({color:0x808080,metalness:0.7});
+  const bootM=new THREE.MeshStandardMaterial({color:0x1a1208});const gloveM=new THREE.MeshStandardMaterial({color:0x3a2818});
+  const mk=(w,h,d,x,y,z,m)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;g.add(o);o.userData.isLimb=true;return o;};
   if(type==='swordsmen'){
     mk(size*0.8,size*1.2,size*0.5,0,size*1.4,0,new THREE.MeshStandardMaterial({color:0xc0c0c0}));
     mk(size*0.7,size*0.5,size*0.45,0,size*0.75,0,new THREE.MeshStandardMaterial({color:0xd4a017}));
-    mk(0.22,0.25,0.28,-0.15,0.12,0,bootM);mk(0.22,0.25,0.28,0.15,0.12,0,bootM);
+    const leftLeg=mk(0.22,0.5,0.22,-0.15,0.25,0,bootM);leftLeg.userData.isLeg=true;leftLeg.userData.side='left';
+    const rightLeg=mk(0.22,0.5,0.22,0.15,0.25,0,bootM);rightLeg.userData.isLeg=true;rightLeg.userData.side='right';
     const head=new THREE.Mesh(new THREE.SphereGeometry(size*0.3,8,8),skin);head.position.y=size*2.2;head.castShadow=true;g.add(head);
     const helm=new THREE.Mesh(new THREE.CylinderGeometry(size*0.32,size*0.35,size*0.3,8),metal);helm.position.y=size*2.35;helm.castShadow=true;g.add(helm);
     const shield=new THREE.Mesh(new THREE.CylinderGeometry(0.45,0.45,0.1,16),new THREE.MeshStandardMaterial({color:0x8b4513}));shield.rotation.x=Math.PI/2;shield.position.set(-0.55,1.3,0.3);shield.castShadow=true;g.add(shield);
     const shieldCenter=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.2,0.12,16),new THREE.MeshStandardMaterial({color:0xffd700}));shieldCenter.rotation.x=Math.PI/2;shieldCenter.position.set(-0.55,1.3,0.36);g.add(shieldCenter);
-    const sword=new THREE.Mesh(new THREE.BoxGeometry(0.08,1.1,0.03),new THREE.MeshStandardMaterial({color:0xd8d8e0,metalness:0.9}));sword.position.set(0.55,1.4,0.3);sword.rotation.z=-0.3;sword.castShadow=true;g.add(sword);
-    mk(0.2,0.7,0.2,-0.5,1.4,0,new THREE.MeshStandardMaterial({color:0xc0c0c0}));
-    mk(0.2,0.7,0.2,0.5,1.4,0,new THREE.MeshStandardMaterial({color:0xc0c0c0}));
+    const sword=new THREE.Mesh(new THREE.BoxGeometry(0.08,1.1,0.03),new THREE.MeshStandardMaterial({color:0xd8d8e0,metalness:0.9}));sword.position.set(0.55,1.4,0.3);sword.rotation.z=-0.3;sword.castShadow=true;g.add(sword);sword.userData.isWeapon=true;
+    const leftArm=mk(0.2,0.7,0.2,-0.5,1.4,0,new THREE.MeshStandardMaterial({color:0xc0c0c0}));leftArm.userData.isArm=true;leftArm.userData.side='left';
+    const rightArm=mk(0.2,0.7,0.2,0.5,1.4,0,new THREE.MeshStandardMaterial({color:0xc0c0c0}));rightArm.userData.isArm=true;rightArm.userData.side='right';rightArm.userData.hasWeapon=true;
   }
   else if(type==='spearmen'){
     mk(size*0.8,size*1.2,size*0.5,0,size*1.4,0,new THREE.MeshStandardMaterial({color:0x2e7d32}));
     mk(size*0.7,size*0.5,size*0.45,0,size*0.75,0,new THREE.MeshStandardMaterial({color:0x5c4033}));
-    mk(0.22,0.25,0.28,-0.15,0.12,0,bootM);mk(0.22,0.25,0.28,0.15,0.12,0,bootM);
+    const leftLeg=mk(0.22,0.5,0.22,-0.15,0.25,0,bootM);leftLeg.userData.isLeg=true;leftLeg.userData.side='left';
+    const rightLeg=mk(0.22,0.5,0.22,0.15,0.25,0,bootM);rightLeg.userData.isLeg=true;rightLeg.userData.side='right';
     const head=new THREE.Mesh(new THREE.SphereGeometry(size*0.3,8,8),skin);head.position.y=size*2.2;head.castShadow=true;g.add(head);
     const helm=new THREE.Mesh(new THREE.ConeGeometry(size*0.3,size*0.35,8),metal);helm.position.y=size*2.4;helm.castShadow=true;g.add(helm);
     const shield=new THREE.Mesh(new THREE.CylinderGeometry(0.4,0.4,0.1,16),new THREE.MeshStandardMaterial({color:0x6b4423}));shield.rotation.x=Math.PI/2;shield.position.set(-0.55,1.3,0.3);shield.castShadow=true;g.add(shield);
     const shieldCenter=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.18,0.12,16),new THREE.MeshStandardMaterial({color:0x2e7d32}));shieldCenter.rotation.x=Math.PI/2;shieldCenter.position.set(-0.55,1.3,0.36);g.add(shieldCenter);
-    const spear=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,2.8,6),new THREE.MeshStandardMaterial({color:0x6b4423}));spear.position.set(0.5,1.8,0.2);spear.castShadow=true;g.add(spear);
-    const spearTip=new THREE.Mesh(new THREE.ConeGeometry(0.1,0.3,6),new THREE.MeshStandardMaterial({color:0xc0c0c0,metalness:0.8}));spearTip.position.set(0.5,3.2,0.2);g.add(spearTip);
-    mk(0.2,0.7,0.2,-0.5,1.4,0,new THREE.MeshStandardMaterial({color:0x2e7d32}));
-    mk(0.2,0.7,0.2,0.5,1.4,0,new THREE.MeshStandardMaterial({color:0x2e7d32}));
+    const spear=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,2.8,6),new THREE.MeshStandardMaterial({color:0x6b4423}));spear.position.set(0.5,1.8,0.2);spear.castShadow=true;g.add(spear);spear.userData.isWeapon=true;
+    const spearTip=new THREE.Mesh(new THREE.ConeGeometry(0.1,0.3,6),new THREE.MeshStandardMaterial({color:0xc0c0c0,metalness:0.8}));spearTip.position.set(0.5,3.2,0.2);g.add(spearTip);spearTip.userData.isWeapon=true;
+    const leftArm=mk(0.2,0.7,0.2,-0.5,1.4,0,new THREE.MeshStandardMaterial({color:0x2e7d32}));leftArm.userData.isArm=true;leftArm.userData.side='left';
+    const rightArm=mk(0.2,0.7,0.2,0.5,1.4,0,new THREE.MeshStandardMaterial({color:0x2e7d32}));rightArm.userData.isArm=true;rightArm.userData.side='right';rightArm.userData.hasWeapon=true;
     mk(0.22,0.18,0.22,-0.5,0.95,0,gloveM);mk(0.22,0.18,0.22,0.5,0.95,0,gloveM);
   }
   else if(type==='archers'){
     mk(size*0.8,size*1.2,size*0.5,0,size*1.4,0,new THREE.MeshStandardMaterial({color:0x556b2f}));
     mk(size*0.7,size*0.5,size*0.45,0,size*0.75,0,new THREE.MeshStandardMaterial({color:0x4a3728}));
-    mk(0.22,0.25,0.28,-0.15,0.12,0,bootM);mk(0.22,0.25,0.28,0.15,0.12,0,bootM);
+    const leftLeg=mk(0.22,0.5,0.22,-0.15,0.25,0,bootM);leftLeg.userData.isLeg=true;leftLeg.userData.side='left';
+    const rightLeg=mk(0.22,0.5,0.22,0.15,0.25,0,bootM);rightLeg.userData.isLeg=true;rightLeg.userData.side='right';
     const head=new THREE.Mesh(new THREE.SphereGeometry(size*0.3,8,8),skin);head.position.y=size*2.2;head.castShadow=true;g.add(head);
     const helm=new THREE.Mesh(new THREE.SphereGeometry(size*0.32,8,8,0,Math.PI*2,0,Math.PI/2),metal);helm.position.y=size*2.25;helm.castShadow=true;g.add(helm);
     const quiver=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.18,0.9,8),new THREE.MeshStandardMaterial({color:0x6b4423}));quiver.position.set(0,1.6,-0.35);quiver.rotation.x=0.2;quiver.castShadow=true;g.add(quiver);
     for(let i=0;i<3;i++){const arrow=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.7,4),new THREE.MeshStandardMaterial({color:0x8b6914}));arrow.position.set(-0.08+i*0.08,2.0,-0.35);g.add(arrow);}
-    const bow=new THREE.Mesh(new THREE.TorusGeometry(0.4,0.04,6,12,Math.PI),new THREE.MeshStandardMaterial({color:0x4a2f1a}));bow.position.set(0.55,1.4,0.3);bow.rotation.y=Math.PI/2;g.add(bow);
-    mk(0.2,0.7,0.2,-0.5,1.4,0,new THREE.MeshStandardMaterial({color:0x556b2f}));
-    mk(0.2,0.7,0.2,0.5,1.4,0,new THREE.MeshStandardMaterial({color:0x556b2f}));
+    const bow=new THREE.Mesh(new THREE.TorusGeometry(0.4,0.04,6,12,Math.PI),new THREE.MeshStandardMaterial({color:0x4a2f1a}));bow.position.set(0.55,1.4,0.3);bow.rotation.y=Math.PI/2;g.add(bow);bow.userData.isWeapon=true;
+    const leftArm=mk(0.2,0.7,0.2,-0.5,1.4,0,new THREE.MeshStandardMaterial({color:0x556b2f}));leftArm.userData.isArm=true;leftArm.userData.side='left';
+    const rightArm=mk(0.2,0.7,0.2,0.5,1.4,0,new THREE.MeshStandardMaterial({color:0x556b2f}));rightArm.userData.isArm=true;rightArm.userData.side='right';rightArm.userData.hasWeapon=true;
   }
   else if(type==='horsemen'){
     const horseMat=new THREE.MeshStandardMaterial({color:0xf5f5f5});
@@ -1148,8 +920,8 @@ function makeUnitMesh(type,color){
     const riderHelm=new THREE.Mesh(new THREE.SphereGeometry(size*0.3,8,8,0,Math.PI*2,0,Math.PI/2),metal);riderHelm.position.y=2.45;riderHelm.castShadow=true;g.add(riderHelm);
     const shield=new THREE.Mesh(new THREE.CylinderGeometry(0.35,0.35,0.08,16),new THREE.MeshStandardMaterial({color:0x8b4513}));shield.rotation.x=Math.PI/2;shield.position.set(-0.5,1.7,0.25);shield.castShadow=true;g.add(shield);
     const shieldCenter=new THREE.Mesh(new THREE.CylinderGeometry(0.15,0.15,0.1,16),new THREE.MeshStandardMaterial({color:color}));shieldCenter.rotation.x=Math.PI/2;shieldCenter.position.set(-0.5,1.7,0.3);g.add(shieldCenter);
-    const lance=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,2.2,6),new THREE.MeshStandardMaterial({color:0x6b4423}));lance.position.set(0.5,1.8,0.5);lance.rotation.x=-0.5;lance.rotation.z=0.3;lance.castShadow=true;g.add(lance);
-    const lanceTip=new THREE.Mesh(new THREE.ConeGeometry(0.08,0.25,6),new THREE.MeshStandardMaterial({color:0xc0c0c0,metalness:0.8}));lanceTip.position.set(0.85,2.7,1.1);lanceTip.rotation.x=-0.5;lanceTip.rotation.z=0.3;g.add(lanceTip);
+    const lance=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,2.2,6),new THREE.MeshStandardMaterial({color:0x6b4423}));lance.position.set(0.5,1.8,0.5);lance.rotation.x=-0.5;lance.rotation.z=0.3;lance.castShadow=true;g.add(lance);lance.userData.isWeapon=true;
+    const lanceTip=new THREE.Mesh(new THREE.ConeGeometry(0.08,0.25,6),new THREE.MeshStandardMaterial({color:0xc0c0c0,metalness:0.8}));lanceTip.position.set(0.85,2.7,1.1);lanceTip.rotation.x=-0.5;lanceTip.rotation.z=0.3;g.add(lanceTip);lanceTip.userData.isWeapon=true;
   }
   return g;
 }
@@ -1160,7 +932,10 @@ function spawnUnitModels(type,count){
     const mesh=makeUnitMesh(type,r?r.color:0x4169e1);
     const angle=Math.random()*Math.PI*2;const radius=25+Math.random()*15;
     mesh.position.set(playerPos.x+Math.cos(angle)*radius,0,playerPos.z+Math.sin(angle)*radius);
-    scene.add(mesh);unitModels.push({mesh,type,state:'home',target:null,walkPhase:Math.random()*Math.PI*2});
+    scene.add(mesh);
+    const hpBar=createHPBar();
+    mesh.add(hpBar);
+    unitModels.push({mesh,type,state:'home',target:null,walkPhase:Math.random()*Math.PI*2,homeX:playerPos.x,homeZ:playerPos.z,patrolTarget:null,hp:r.hp,maxHp:r.hp,hpBar:hpBar,attackAnim:0,lastAttackTime:0,attackCd:0,dmg:r.dmg});
   }
   syncUnitStates(type);
 }
@@ -1174,6 +949,85 @@ function formationOffset(i,n,f){
   return{ox,oz};
 }
 
+// === АНИМАЦИЯ НОГ И АТАКИ ===
+function animateUnitLimbs(u,isMoving,isAttacking){
+  if(!u.mesh)return;
+  const children=u.mesh.children;
+  children.forEach((child)=>{
+    if(child.userData.isLeg){
+      // Ноги двигаются при ходьбе
+      if(isMoving){
+        const phase=child.userData.side==='left'?1:-1;
+        child.rotation.x=Math.sin(u.walkPhase)*0.4*phase;
+      }else{
+        child.rotation.x=0;
+      }
+    }
+    if(child.userData.isArm && child.userData.hasWeapon){
+      // Рука с оружием двигается при атаке
+      if(isAttacking && u.attackAnim>0){
+        // Замах: рука поднимается вверх и вперёд
+        child.rotation.x=-u.attackAnim*1.5;
+        child.rotation.z=u.attackAnim*0.5;
+      }else{
+        child.rotation.x=0;
+        child.rotation.z=0;
+      }
+    }
+    if(child.userData.isWeapon){
+      // Оружие следует за рукой
+      if(isAttacking && u.attackAnim>0){
+        child.rotation.x=-u.attackAnim*1.5;
+        child.rotation.z=u.attackAnim*0.5;
+      }else{
+        child.rotation.x=0;
+        child.rotation.z=0;
+      }
+    }
+  });
+}
+
+// === ПОИСК БЛИЖАЙШЕГО ВРАГА ===
+function findNearestEnemy(unit,range=3){
+  let nearest=null;
+  let minDist=range;
+  // Ищем среди врагов (enemies)
+  enemies.forEach(e=>{
+    if(e.hp<=0)return;
+    const d=Math.hypot(e.x-unit.mesh.position.x,e.z-unit.mesh.position.z);
+    if(d<minDist){minDist=d;nearest=e;}
+  });
+  return nearest;
+}
+
+// === АТАКА ЮНИТА ===
+function unitAttack(attacker,target){
+  const now=performance.now()/1000;
+  if(now-attacker.lastAttackTime<1.0)return; // Кулдаун 1 секунда
+  attacker.lastAttackTime=now;
+  attacker.attackAnim=1.0; // Запуск анимации
+  target.hp-=attacker.dmg;
+  // Обновляем HP бар
+  if(target.hpBar)updateHPBar(target);
+  if(target.hp<=0){
+    // Враг умер
+    if(target.mesh)scene.remove(target.mesh);
+    const idx=enemies.indexOf(target);
+    if(idx>-1)enemies.splice(idx,1);
+    addXP(10);
+    game.gold+=15;
+    if(target.camp){
+      const alive=target.camp.bandits.filter(b=>b.hp>0).length;
+      if(alive===0&&!target.camp.captured){
+        target.camp.captured=true;
+        game.banditIncome+=target.camp.income;
+        target.camp.mesh.children[0].material.color.setHex(0x4ade80);
+        toast('🏕️ '+target.camp.name+' зачищен! +'+target.camp.income+'/с');
+      }
+    }
+  }
+}
+
 function updateUnits(dt){
   const followers=unitModels.filter(u=>u.state==='follow');
   const n=followers.length;
@@ -1182,11 +1036,63 @@ function updateUnits(dt){
     if(game.order==='follow'){const{ox,oz}=formationOffset(i,n,game.formation);const c=Math.cos(playerAngle),s=Math.sin(playerAngle);tx=playerPos.x+(ox*c-oz*s);tz=playerPos.z+(ox*s+oz*c);}
     else if(game.order==='defend'){const{ox,oz}=formationOffset(i,n,game.formation);tx=playerPos.x+ox*1.5;tz=playerPos.z+20+oz*1.5;}
     else if(game.order==='attack'){const{ox,oz}=formationOffset(i,n,game.formation);const c=Math.cos(playerAngle),s=Math.sin(playerAngle);tx=playerPos.x+(ox*c-oz*s)+c*40;tz=playerPos.z+(ox*s+oz*c)+s*40;}
-    if(tx!==null){const dx=tx-u.mesh.position.x,dz=tz-u.mesh.position.z;const d=Math.hypot(dx,dz);if(d>0.6){u.mesh.position.x+=dx/d*5*dt;u.mesh.position.z+=dz/d*5*dt;u.mesh.rotation.y=Math.atan2(dx,dz);u.walkPhase+=dt*8;}}
+    if(tx!==null){
+      const dx=tx-u.mesh.position.x,dz=tz-u.mesh.position.z;
+      const d=Math.hypot(dx,dz);
+      if(d>0.6){
+        u.mesh.position.x+=dx/d*5*dt;
+        u.mesh.position.z+=dz/d*5*dt;
+        u.mesh.rotation.y=Math.atan2(dx,dz);
+        u.walkPhase+=dt*8;
+        animateUnitLimbs(u,true,false);
+      }else{
+        animateUnitLimbs(u,false,false);
+      }
+    }
+    // === БОЙ: ищем врага рядом ===
+    const enemy=findNearestEnemy(u,3);
+    if(enemy){
+      u.mesh.rotation.y=Math.atan2(enemy.x-u.mesh.position.x,enemy.z-u.mesh.position.z);
+      unitAttack(u,enemy);
+    }
+    // Обновляем анимацию атаки
+    if(u.attackAnim>0){
+      u.attackAnim-=dt*3;
+      if(u.attackAnim<0)u.attackAnim=0;
+      animateUnitLimbs(u,false,true);
+    }
     const p={x:u.mesh.position.x,z:u.mesh.position.z};resolveCollisions(p,0.6);u.mesh.position.x=p.x;u.mesh.position.z=p.z;
   });
-  checkCampCapture(dt);
-  updateEnemyAI(dt);
+  const homers=unitModels.filter(u=>u.state==='home');
+  homers.forEach(u=>{
+    if(!u.patrolTarget||Math.hypot(u.mesh.position.x-u.patrolTarget.x,u.mesh.position.z-u.patrolTarget.z)<2){
+      const angle=Math.random()*Math.PI*2;const radius=10+Math.random()*35;
+      u.patrolTarget={x:u.homeX+Math.cos(angle)*radius,z:u.homeZ+Math.sin(angle)*radius};
+    }
+    const dx=u.patrolTarget.x-u.mesh.position.x;const dz=u.patrolTarget.z-u.mesh.position.z;const d=Math.hypot(dx,dz);
+    if(d>1){
+      u.mesh.position.x+=dx/d*3*dt;
+      u.mesh.position.z+=dz/d*3*dt;
+      u.mesh.rotation.y=Math.atan2(dx,dz);
+      u.walkPhase+=dt*5;
+      animateUnitLimbs(u,true,false);
+    }else{
+      animateUnitLimbs(u,false,false);
+    }
+    // Домашние юниты тоже защищают замок — атакуют врагов рядом
+    const enemy=findNearestEnemy(u,3);
+    if(enemy){
+      u.mesh.rotation.y=Math.atan2(enemy.x-u.mesh.position.x,enemy.z-u.mesh.position.z);
+      unitAttack(u,enemy);
+    }
+    if(u.attackAnim>0){
+      u.attackAnim-=dt*3;
+      if(u.attackAnim<0)u.attackAnim=0;
+      animateUnitLimbs(u,false,true);
+    }
+    const p={x:u.mesh.position.x,z:u.mesh.position.z};resolveCollisions(p,0.6);u.mesh.position.x=p.x;u.mesh.position.z=p.z;
+  });
+  checkCampCapture(dt);updateEnemyAI(dt);
 }
 
 function updateEnemyAI(dt){
@@ -1195,28 +1101,59 @@ function updateEnemyAI(dt){
     e.attackCd-=dt;
     const distToPlayer=Math.hypot(e.x-playerPos.x,e.z-playerPos.z);
     let isAlly=false;
-    if(e.factionName){
-      const bot=bots.find(b=>b.name===e.factionName);
-      if(bot&&bot.alliance==='player')isAlly=true;
-    }
-    if(!isAlly&&distToPlayer<30){
-      if(distToPlayer<3&&e.attackCd<=0){
-        e.attackCd=1;
-        toast('⚔️ '+e.factionName+' атакует!');
+    if(e.factionName){const bot=bots.find(b=>b.name===e.factionName);if(bot&&bot.alliance==='player')isAlly=true;}
+    // Ищем ближайшего юнита игрока
+    let nearestUnit=null;
+    let minUnitDist=10;
+    unitModels.forEach(u=>{
+      const d=Math.hypot(u.mesh.position.x-e.x,u.mesh.position.z-e.z);
+      if(d<minUnitDist){minUnitDist=d;nearestUnit=u;}
+    });
+    if(!isAlly){
+      // Атакуем юнитов игрока если они рядом
+      if(nearestUnit&&minUnitDist<3){
+        const now=performance.now()/1000;
+        if(now-e.lastAttackTime>1.0){
+          e.lastAttackTime=now;
+          e.attackAnim=1.0;
+          nearestUnit.hp-=e.dmg;
+          if(nearestUnit.hpBar)updateHPBar(nearestUnit);
+          if(nearestUnit.hp<=0){
+            scene.remove(nearestUnit.mesh);
+            const idx=unitModels.indexOf(nearestUnit);
+            if(idx>-1){
+              game.units[nearestUnit.type]=Math.max(0,(game.units[nearestUnit.type]||0)-1);
+              if(nearestUnit.state==='follow')game.withMe[nearestUnit.type]=Math.max(0,(game.withMe[nearestUnit.type]||0)-1);
+              unitModels.splice(idx,1);
+              updateVS();
+            }
+          }
+        }
       }
-      const dx=playerPos.x-e.x,dz=playerPos.z-e.z;
-      const d=Math.hypot(dx,dz);
-      if(d>3){
-        e.x+=dx/d*e.speed*dt;e.z+=dz/d*e.speed*dt;
-        e.mesh.position.x=e.x;e.mesh.position.z=e.z;
-        e.mesh.rotation.y=Math.atan2(dx,dz);
-        e.walkPhase+=dt*6;
+      // Иначе идём к игроку
+      else if(distToPlayer<30){
+        if(distToPlayer<3&&e.attackCd<=0){e.attackCd=1;toast('⚔️ '+e.factionName+' атакует!');}
+        const dx=playerPos.x-e.x,dz=playerPos.z-e.z;const d=Math.hypot(dx,dz);
+        if(d>3){
+          e.x+=dx/d*e.speed*dt;e.z+=dz/d*e.speed*dt;
+          e.mesh.position.x=e.x;e.mesh.position.z=e.z;
+          e.mesh.rotation.y=Math.atan2(dx,dz);
+          e.walkPhase+=dt*6;
+          animateUnitLimbs(e,true,false);
+        }
+      }else{
+        animateUnitLimbs(e,false,false);
       }
+    }else{
+      animateUnitLimbs(e,false,false);
     }
-    if(e.mesh){
-      const bob=Math.abs(Math.sin(e.walkPhase))*0.08;
-      e.mesh.position.y=bob;
+    // Обновляем анимацию атаки врага
+    if(e.attackAnim>0){
+      e.attackAnim-=dt*3;
+      if(e.attackAnim<0)e.attackAnim=0;
+      animateUnitLimbs(e,false,true);
     }
+    if(e.mesh){const bob=Math.abs(Math.sin(e.walkPhase))*0.08;e.mesh.position.y=bob;}
   });
 }
 
@@ -1273,12 +1210,6 @@ function updatePlayer(dt){
     if(game.playerOnHorse&&horseMesh){
       const bob=Math.abs(Math.sin(t*2))*0.12;horseMesh.position.y=bob;
       if(tailGroup)tailGroup.rotation.x=Math.sin(t*2)*0.15;
-      horseMesh.children.forEach((child,i)=>{
-        if(child.geometry&&child.geometry.type==='BoxGeometry'){
-          const params=child.geometry.parameters;
-          if(params.width<0.35&&params.height>0.4){child.rotation.x=Math.sin(t*3+i)*0.3;}
-        }
-      });
     }
     if(!game.playerOnHorse&&lordMesh){lordMesh.position.y=Math.abs(Math.sin(t))*0.1;}
   }
@@ -1330,8 +1261,6 @@ window.closeBuildMode=function(){buildMode=false;selectedBuildType=null;if(ghost
 function renderBuildMenu(){const menu=document.getElementById('buildMenu');menu.innerHTML='';Object.keys(BUILDING_TYPES).forEach(key=>{const bt=BUILDING_TYPES[key];const btn=document.createElement('div');btn.className='buildBtn'+(selectedBuildType===key?' selected':'');btn.innerHTML='<div class="icon">'+bt.icon+'</div><div class="name">'+bt.name+'</div><div class="cost">💰'+bt.cost+'</div>';btn.onclick=()=>selectBuildType(key);menu.appendChild(btn);});}
 function selectBuildType(type){selectedBuildType=type;renderBuildMenu();if(ghostBuilding){scene.remove(ghostBuilding);ghostBuilding=null;}const mesh=makeBuildingMesh3D(type);mesh.traverse(c=>{if(c.isMesh){c.material.transparent=true;c.material.opacity=0.5;}});scene.add(mesh);ghostBuilding=mesh;}
 function makeBuildingMesh3D(type){let mesh;if(type==='gold_mine'){mesh=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(4,2,4),new THREE.MeshStandardMaterial({color:0x8b6914}));b.position.y=1;mesh.add(b);const r=new THREE.Mesh(new THREE.ConeGeometry(3,2,4),new THREE.MeshStandardMaterial({color:0x4a2f1a}));r.position.y=3;mesh.add(r);}else if(type==='barracks'){mesh=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(6,3,5),new THREE.MeshStandardMaterial({color:0xe8e0d0}));b.position.y=1.5;mesh.add(b);const r=new THREE.Mesh(new THREE.ConeGeometry(4.5,2.5,4),new THREE.MeshStandardMaterial({color:0x3a3550}));r.position.y=4;r.rotation.y=Math.PI/4;mesh.add(r);}else if(type==='archery_range'){mesh=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(5,2.5,4),new THREE.MeshStandardMaterial({color:0xd4c4a8}));b.position.y=1.25;mesh.add(b);const r=new THREE.Mesh(new THREE.ConeGeometry(3.5,2,4),new THREE.MeshStandardMaterial({color:0x4a3520}));r.position.y=3.5;r.rotation.y=Math.PI/4;mesh.add(r);}else if(type==='stable'){mesh=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(7,3,5),new THREE.MeshStandardMaterial({color:0x8b6f47}));b.position.y=1.5;mesh.add(b);const r=new THREE.Mesh(new THREE.ConeGeometry(5,2.5,4),new THREE.MeshStandardMaterial({color:0x3a2510}));r.position.y=4.25;r.rotation.y=Math.PI/4;mesh.add(r);}return mesh;}
-
-// ИСПРАВЛЕННАЯ ПРОВЕРКА СТЕН
 document.addEventListener('click',e=>{
   if(!buildMode||!selectedBuildType)return;
   if(e.target.closest('#buildModeUI')||e.target.closest('#gameUI'))return;
@@ -1342,22 +1271,11 @@ document.addEventListener('click',e=>{
   for(let hit of intersects){
     if(hit.object.geometry&&hit.object.geometry.type==='PlaneGeometry'){
       const x=hit.point.x,z=hit.point.z;
-      
-      // Проверка стен (реальные координаты)
       const S=70;
-      const nearWall = 
-        (Math.abs(z-(-S))<8 && Math.abs(x)<S) ||
-        (Math.abs(z-S)<8 && (Math.abs(x+39)>8 && Math.abs(x-39)>8 && Math.abs(x)<S)) ||
-        (Math.abs(x-(-S))<8 && Math.abs(z)<S) ||
-        (Math.abs(x-S)<8 && Math.abs(z)<S);
+      const nearWall=(Math.abs(z-(-S))<8&&Math.abs(x)<S)||(Math.abs(z-S)<8&&(Math.abs(x+39)>8&&Math.abs(x-39)>8&&Math.abs(x)<S))||(Math.abs(x-(-S))<8&&Math.abs(z)<S)||(Math.abs(x-S)<8&&Math.abs(z)<S);
       if(nearWall){showBuildWarning('Слишком близко к стене');return;}
-      
-      // Проверка замка
       if(Math.hypot(x-0,z-0)<25){showBuildWarning('Слишком близко к замку');return;}
-      
-      // Проверка других зданий
       for(let b of game.placedBuildings){if(Math.hypot(b.x-x,b.z-z)<10){showBuildWarning('Слишком близко к зданию');return;}}
-      
       const bt=BUILDING_TYPES[selectedBuildType];
       if(game.gold<bt.cost){showBuildWarning('Недостаточно золота (нужно '+fmt(bt.cost)+')');return;}
       game.gold-=bt.cost;
@@ -1369,7 +1287,6 @@ document.addEventListener('click',e=>{
     }
   }
 });
-
 function showBuildWarning(msg){const w=document.getElementById('buildWarning');w.textContent=msg;w.classList.add('show');setTimeout(()=>w.classList.remove('show'),2000);}
 
 setInterval(()=>{if(game.income>0){game.gold+=game.income;updateHUD();}},1000);
